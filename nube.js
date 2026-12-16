@@ -200,10 +200,13 @@ async function enviarPlano(b){
     }
     const { error } = await SB.from("planos").insert({ id, empresa: d.id, titulo: tit, tipo: $("pltip").value, nota: $("plnot").value.trim() || null, archivos: paths });
     if (error) throw error;
+    avisa("planos", id, d.name);
     $("plform").innerHTML = `<div class="nb nbp"><p><b>Plano enviado · pendiente de validar.</b></p></div>`;
     pintaPlanos(d);
   } catch (e) { msg.textContent = "No se pudo enviar: " + errTxt(e); b.disabled = false; }
 }
+
+const avisa = (tabla, id, nombre) => { try { SB.functions.invoke("aviso", { body: { tabla, id, nombre } }).catch(() => {}); } catch (e) {} };
 
 // ---------- visor ----------
 async function visor(t, archivos){
@@ -262,6 +265,7 @@ async function enviarRevision(b){
     const resumen = { si, no, na, total: all.length, fecha: mt.fecha || null, texto: A.report() };
     const { error } = await SB.from("revisiones").insert({ id, empresa: d.id, grupo: mt.dot || null, datos, resumen, fotos });
     if (error) throw error;
+    avisa("revisiones", id, d.name);
     box.innerHTML = `<div class="nb nbp"><p><b>Enviada · pendiente de validar.</b> Ya está guardada en el parque: aunque se borre el móvil, no se pierde.</p></div>`;
     pintaUltRev(d);
   } catch (e) { msg.textContent = "No se pudo enviar: " + errTxt(e) + ". Revisa la cobertura y vuelve a intentarlo."; }

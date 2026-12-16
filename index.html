@@ -86,6 +86,7 @@ footer{color:var(--mut);font-size:13px;margin-top:28px;border-top:1px solid var(
 .ph input[type=file]{position:absolute;width:1px;height:1px;opacity:0}.ph .up{font-size:13px;color:var(--mut)}.nophoto .ph{display:none}
 .cq{background:#fff;border-radius:6px;padding:4px;overflow:hidden}.cq svg{display:block;width:100%;height:auto}.cqn{font-size:13px;color:var(--mut);margin:6px 0 0}
 .mat{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0}.mat h4{margin:0 0 6px;font-size:16px}.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}.mg ul{margin:4px 0 0;padding-left:18px}.mp{color:var(--r)}.mn{color:var(--g)}
+.btn.jump.mtog{background:#b26a00!important;border-color:#b26a00!important;color:#fff!important}.matsec{margin-top:6px}
 .jump{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important;cursor:pointer;font:700 16px Inter,sans-serif}
 </style>
 <section id="det"></section>
@@ -310,13 +311,13 @@ function loadCq(id){
 }
 function drawDet(d){
   const r = d.routes;
-  const btns = r.map(x => `<a class="btn go" href="${x.nav}">Navegar desde el parque${r.length>1?" · "+esc(x.label):""}</a><a class="btn" href="${x.alt}">Ver rutas alternativas${r.length>1?" · "+esc(x.label):""}</a><a class="btn" href="${x.loc}">Ubicación en el mapa</a>`).join("") + `<button class="btn jump" id="bJump">Revisión física (checklist)</button>`;
+  const btns = r.map(x => `<a class="btn go" href="${x.nav}">Navegar desde el parque${r.length>1?" · "+esc(x.label):""}</a><a class="btn" href="${x.alt}">Ver rutas alternativas${r.length>1?" · "+esc(x.label):""}</a><a class="btn" href="${x.loc}">Ubicación en el mapa</a>`).join("") + `<button class="btn jump" id="bJump">Revisión física (checklist)</button><button class="btn jump mtog" id="bMat" aria-expanded="false" aria-controls="matsec">Materiales y cómo atacarlos ▾</button>`;
   det.innerHTML = `<a class="back" href="#">← Todas las empresas</a>
   <div class="hero sem-${esc(d.sem)}"><span class="lvl">Riesgo ${esc(d.sem)}${({"ROJO":" (alto)","ÁMBAR":" (medio)","VERDE":" (bajo)"})[d.sem]||""} · ${esc(d.group)}</span><h2>${esc(d.name)}</h2><p>${esc(d.zoneName)}</p></div>
   <div class="btns">${btns}</div>
+  <div id="matsec" class="matsec" hidden>${sec("Materiales: peligro y cómo atacarlo", `<p class="cqn">Materiales propios de la actividad; los marcados (I) se infieren del sector y hay que confirmarlos en la visita.</p>` + (d.mat||[]).map(([n,p,q]) => `<div class="mat"><h4>${rich(n)}</h4><div class="mg"><div><b class="mp">Peligro</b>${ul(p)}</div><div><b class="mn">Cómo atacarlo y neutralizarlo</b>${ul(q)}</div></div></div>`).join(""))}</div>
   <div class="kv"><div><span>Dirección</span>${rich(d.addr)}</div><div><span>Teléfono (oficina, no 24 h)</span><b>${rich(d.tel)}</b></div></div>
   ${sec("Croquis a escala (Catastro)", `<div class="cq" id="cq"><p class="cqn" style="padding:8px">Cargando croquis…</p></div><p class="cqn" id="cqn"></p>`)}
-  ${sec("Materiales: peligro y cómo se neutraliza", `<p class="cqn">Materiales propios de la actividad; los marcados (I) se infieren del sector y hay que confirmarlos en la visita.</p>` + (d.mat||[]).map(([n,p,q]) => `<div class="mat"><h4>${rich(n)}</h4><div class="mg"><div><b class="mp">Peligro</b>${ul(p)}</div><div><b class="mn">Cómo se neutraliza</b>${ul(q)}</div></div></div>`).join(""))}
   ${sec("Propagación: viento y edificios cercanos", ul(d.prop||[]) + `<details><summary>Viento en Arnedo y criterio general</summary>${ul(GENV)}</details>`)}
   ${sec("Peligros principales", `<div class="warn">${ul(d.pel)}</div>`)}
   ${sec("Protocolo de actuación (método europeo)", ul(d.pro))}
@@ -337,7 +338,8 @@ function drawDet(d){
   <li>Colapso: vigilar estructura; zona de colapso de 1,5 veces la altura.</li>
   <li>Descontaminación: EPI y FFP3 en la fase posterior, EPI en bolsa y nunca en cabina, ducha.</li></ul></details>
   <details><summary>Rutas: cómo usarlas</summary><p>«Navegar desde el parque» abre Google Maps en modo navegación con la ruta más rápida para turismo. «Ver rutas alternativas» muestra las opciones que ofrece Google para comparar. Ninguna tiene en cuenta gálibo, peso ni radio de giro del camión: validar recorriéndolas.</p></details>`;
-  cur = d; lock = true; bindCk(); loadCq(d.id); document.getElementById("bJump").addEventListener("click", () => document.getElementById("rev").scrollIntoView({behavior:"smooth"})); attach(d);
+  cur = d; lock = true; bindCk(); loadCq(d.id); document.getElementById("bJump").addEventListener("click", () => document.getElementById("rev").scrollIntoView({behavior:"smooth"}));
+  document.getElementById("bMat").addEventListener("click", e => { const s = document.getElementById("matsec"), b = e.currentTarget, open = s.hidden; s.hidden = !open; b.setAttribute("aria-expanded", open); b.textContent = open ? "Ocultar materiales ▴" : "Materiales y cómo atacarlos ▾"; if (open) s.scrollIntoView({behavior: "smooth", block: "start"}); }); attach(d);
 }
 function route(){
   const id = location.hash.replace("#","");

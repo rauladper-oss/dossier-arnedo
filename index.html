@@ -69,6 +69,7 @@ footer{color:var(--mut);font-size:13px;margin-top:28px;border-top:1px solid var(
 #rev input[type=text],#rev input[type=date],#rev textarea{width:100%;font:16px Inter,sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
 #rev textarea{min-height:80px}
 .prog{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--pan);margin:6px 0 4px}.prog i{display:block;height:100%}
+.ckband{margin:22px 0 4px;padding:10px 12px;border-radius:6px;background:var(--ink);color:var(--bg);font:800 16px Inter,sans-serif}
 .ckg{margin-top:16px}.ckg h4{margin:0 0 6px;font-size:16px;background:var(--pan);padding:8px 10px;border-radius:6px}
 .row{padding:10px 2px;border-bottom:1px solid var(--line)}.row p{margin:0 0 6px;font-weight:600}.row p em{color:var(--red);font-style:normal}
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.seg button{flex:1 1 90px;min-height:44px;font:600 14px Inter,sans-serif;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
@@ -117,58 +118,16 @@ const ul = a => `<ul>${a.map(x=>`<li>${rich(x)}</li>`).join("")}</ul>`;
 const TODO = ["Acceso real de vehículos pesados (puerta, gálibo, giro) y si coincide con el punto del mapa","Ruta validada con el camión y tiempo de llegada cronometrado","Contacto 24 h (nombre y móvil) y empresa de seguridad / CRA","Hidrante más cercano: ubicación y distancia a la fachada de ataque","Cortes: cuadro eléctrico, fotovoltaica, gas, aceite térmico","Sectorización y medianeras con colindantes","Inventario de químicos y fichas de seguridad disponibles","Sistemas PCI instalados y fecha del último mantenimiento"];
 // ---- Revisión física (checklist compartido) ----
 const CK = [
- ["Accesos y llegada", [
-  ["acc1","Acceso principal para vehículo pesado (ancho ≥ 5 m, gálibo ≥ 4 m)","Acceso libre de al menos 5 m de ancho y 4 m de altura, firme para camión (CTE DB-SI 5 / RSCIEI).",1],
-  ["acc2","Acceso alternativo por otra fachada","Segundo acceso de vehículos o peatonal desde la fachada opuesta.",0],
-  ["acc3","Espacio de maniobra y estacionamiento del camión junto a la fachada","Zona de maniobra libre de mercancía y vehículos, señalizada.",0],
-  ["acc4","Caja de llaves / apertura nocturna","Caja de llaves para bomberos o persona con llaves localizable 24 h.",1],
-  ["acc5","Contacto 24 h (nombre y móvil) y empresa de seguridad o CRA","Lista de contactos 24 h actualizada y comunicada al parque.",1]]],
- ["Abastecimiento de agua", [
-  ["agu1","Hidrante exterior a menos de 100 m","Hidrante exterior a menos de 100 m de la fachada de ataque (RSCIEI anexo III).",1],
-  ["agu2","Aljibe o depósito PCI con grupo de bombeo","Reserva de agua PCI dimensionada para el riesgo, con grupo de bombeo.",0],
-  ["agu3","Toma de alimentación / conexión para bomberos señalizada","Toma de alimentación exterior accesible y señalizada.",0]]],
- ["Cortes de suministros", [
-  ["cor1","Cuadro eléctrico general localizado y señalizado","Cuadro general señalizado, accesible desde el exterior o junto a la entrada.",1],
-  ["cor2","Centro de transformación propio","Señalizar el CT y anotar quién puede cortarlo (compañía o mantenedor).",0],
-  ["cor3","Fotovoltaica en cubierta: inversores y corte de corriente continua","Señalizar la instalación FV y disponer corte de CC en cubierta o sistema de desconexión rápida.",1],
-  ["cor4","Llave de corte de gas, GLP o gasóleo","Llave de corte exterior señalizada; depósitos fuera de la nave.",1],
-  ["cor5","Aceite térmico, vapor o aire comprimido: corte localizado","Corte de emergencia señalizado y conocido por el personal.",0]]],
- ["Estructura y sectorización", [
-  ["est1","Tipo de estructura y cubierta (¿panel sándwich? ¿núcleo?)","Conocer el tipo de panel; con núcleo PUR/PIR o EPS, marcarlo en el preplan.",1],
-  ["est2","Sectores de incendio y muros cortafuegos","Sectorización según RSCIEI, sobre todo entre almacén y producción.",1],
-  ["est3","Puertas cortafuegos con cierre automático operativo","Puertas RF con cierre automático y sin calzos.",0],
-  ["est4","Medianera resistente al fuego con colindantes","Medianera RF hasta cubierta, con franja de cubierta protegida.",1],
-  ["est5","Exutorios o lucernarios para evacuación de humos","Sistema de evacuación de humos y calor en naves grandes (RSCIEI).",0]]],
- ["Productos peligrosos", [
-  ["qui1","Almacén de inflamables separado y ventilado","Armario o almacén según APQ (RD 656/2017) con cubeto de retención.",1],
-  ["qui2","Inventario de químicos y fichas de seguridad para bomberos","Carpeta con fichas de seguridad y plano de ubicación a la entrada.",1],
-  ["qui3","Cubetos y contención de aguas de extinción","Cubetos y medios para retener aguas contaminadas (barreras, válvula en red).",0],
-  ["qui4","Botellas de gas a presión (acetileno, propano…)","Botellas en jaula exterior ventilada y señalizada.",1],
-  ["qui5","Señalización de riesgos en puertas (pictogramas)","Pictogramas de peligro en los accesos a zonas con productos.",0]]],
- ["Procesos y máquinas", [
-  ["maq1","Hornos, prensas, calderas u otros equipos calientes","Localizarlos en el preplan con su corte de energía.",1],
-  ["maq2","Polvo combustible: aspiración, filtros o silos (ATEX)","Clasificación ATEX, venteos de explosión y supresión en filtros y silos.",1],
-  ["maq3","Cabina de pintura con extinción automática","Extinción automática en cabina y conductos, y limpieza de filtros.",1],
-  ["maq4","Carga de baterías de litio o de carretillas","Zona de carga separada, ventilada, con detección y lejos de material combustible.",0]]],
- ["Protección contra incendios", [
-  ["pci1","Detección automática con central","Detección automática en almacén y producción (RSCIEI según carga de fuego).",1],
-  ["pci2","Transmisión de alarma a CRA 24 h","Conexión de la central a CRA con aviso al 112.",1],
-  ["pci3","Rociadores automáticos","Rociadores en almacenes de alta carga de fuego.",0],
-  ["pci4","BIE (bocas de incendio equipadas)","BIE operativas, señalizadas y despejadas.",0],
-  ["pci5","Extintores adecuados y revisados","Extintores del tipo adecuado al riesgo, revisados y accesibles.",0],
-  ["pci6","Pulsadores de alarma y sirenas","Pulsadores junto a salidas y sirena audible en toda la nave.",0],
-  ["pci7","Señalización e iluminación de emergencia","Señalización fotoluminiscente y alumbrado de emergencia.",0],
-  ["pci8","Mantenimiento PCI al día (fecha y empresa)","Revisiones trimestrales y anuales por empresa mantenedora (RIPCI, RD 513/2017).",1]]],
- ["Evacuación y organización", [
-  ["eva1","Salidas de emergencia libres y señalizadas","Salidas despejadas, con apertura hacia el exterior y señalizadas.",1],
-  ["eva2","Punto de reunión definido","Punto de reunión señalizado fuera de la zona de intervención.",0],
-  ["eva3","Plan de autoprotección o de emergencia con jefe de emergencia","Plan de emergencia con jefe de emergencia y teléfonos actualizados.",1],
-  ["eva4","Equipo de primera intervención formado","Personal designado y formado en lucha contra incendios (art. 20 LPRL).",0],
-  ["eva5","Simulacro en el último año","Simulacro anual, si es posible con el parque.",0],
-  ["eva6","Planos para bomberos a la entrada","Plano de sectores, cortes, químicos e hidrantes en la entrada.",0]]],
- ["Entorno", [
-  ["ent1","Colindantes con riesgo (naves, viviendas, río)","Anotar distancias y colindantes en el preplan.",0],
-  ["ent2","Imbornales o red de saneamiento cercanos para contener vertidos","Identificar imbornales para taparlos en caso de vertido.",0]]]];
+ ["1. Llegada y accesos", [["acc1", "Acceso principal para vehículo pesado (ancho ≥ 5 m, gálibo ≥ 4 m)", "Acceso libre de al menos 5 m de ancho y 4 m de altura, firme para camión (CTE DB-SI 5 / RSCIEI).", 1],["acc3", "Espacio de maniobra y estacionamiento del camión junto a la fachada", "Zona de maniobra libre de mercancía y vehículos, señalizada.", 0],["acc2", "Acceso alternativo por otra fachada", "Segundo acceso de vehículos o peatonal desde la fachada opuesta.", 0],["acc4", "Caja de llaves / apertura nocturna", "Caja de llaves para bomberos o persona con llaves localizable 24 h.", 1],["acc5", "Contacto 24 h (nombre y móvil) y empresa de seguridad o CRA", "Lista de contactos 24 h actualizada y comunicada al parque.", 1]], "EXTERIOR"],
+ ["2. Agua para extinción", [["agu1", "Hidrante exterior a menos de 100 m", "Hidrante exterior a menos de 100 m de la fachada de ataque (RSCIEI anexo III).", 1],["agu3", "Toma de alimentación / conexión para bomberos señalizada", "Toma de alimentación exterior accesible y señalizada.", 0],["agu2", "Aljibe o depósito PCI con grupo de bombeo", "Reserva de agua PCI dimensionada para el riesgo, con grupo de bombeo.", 0]], null],
+ ["3. Fachadas, cubierta y colindantes", [["est1", "Tipo de estructura y cubierta vista desde fuera (¿panel sándwich?, ¿núcleo?)", "Conocer el tipo de panel; con núcleo PUR/PIR o EPS, marcarlo en el preplan.", 1],["cor3", "Fotovoltaica en cubierta: inversores y corte de corriente continua", "Señalizar la instalación FV y disponer corte de CC en cubierta o sistema de desconexión rápida.", 1],["est5", "Exutorios o lucernarios para evacuación de humos", "Sistema de evacuación de humos y calor en naves grandes (RSCIEI).", 0],["est4", "Medianera resistente al fuego con colindantes", "Medianera RF hasta cubierta, con franja de cubierta protegida.", 1],["ent1", "Colindantes con riesgo (naves, viviendas, río)", "Anotar distancias y colindantes en el preplan.", 0],["ent2", "Imbornales o red de saneamiento cercanos para contener vertidos", "Identificar imbornales para taparlos en caso de vertido.", 0]], null],
+ ["4. Instalaciones y gases en el exterior", [["cor2", "Centro de transformación propio", "Señalizar el CT y anotar quién puede cortarlo (compañía o mantenedor).", 0],["cor4", "Llave de corte de gas, GLP o gasóleo", "Llave de corte exterior señalizada; depósitos fuera de la nave.", 1],["qui4", "Botellas de gas a presión (acetileno, propano…)", "Botellas en jaula exterior ventilada y señalizada.", 1],["eva2", "Punto de reunión definido y señalizado", "Punto de reunión señalizado fuera de la zona de intervención.", 0]], null],
+ ["5. Entrada: control y documentación", [["eva6", "Planos para bomberos a la entrada", "Plano de sectores, cortes, químicos e hidrantes en la entrada.", 0],["pci1", "Detección automática con central", "Detección automática en almacén y producción (RSCIEI según carga de fuego).", 1],["pci2", "Transmisión de alarma a CRA 24 h", "Conexión de la central a CRA con aviso al 112.", 1],["cor1", "Cuadro eléctrico general localizado y señalizado", "Cuadro general señalizado, accesible desde el exterior o junto a la entrada.", 1],["eva3", "Plan de autoprotección o de emergencia con jefe de emergencia", "Plan de emergencia con jefe de emergencia y teléfonos actualizados.", 1]], "INTERIOR"],
+ ["6. Producción y procesos", [["maq1", "Hornos, prensas, calderas u otros equipos calientes", "Localizarlos en el preplan con su corte de energía.", 1],["maq2", "Polvo combustible: aspiración, filtros o silos (ATEX)", "Clasificación ATEX, venteos de explosión y supresión en filtros y silos.", 1],["maq3", "Cabina de pintura con extinción automática", "Extinción automática en cabina y conductos, y limpieza de filtros.", 1],["cor5", "Aceite térmico, vapor o aire comprimido: corte localizado", "Corte de emergencia señalizado y conocido por el personal.", 0],["maq4", "Carga de baterías de litio o de carretillas", "Zona de carga separada, ventilada, con detección y lejos de material combustible.", 0]], null],
+ ["7. Almacenes y productos peligrosos", [["qui1", "Almacén de inflamables separado y ventilado", "Armario o almacén según APQ (RD 656/2017) con cubeto de retención.", 1],["qui3", "Cubetos y contención de aguas de extinción", "Cubetos y medios para retener aguas contaminadas (barreras, válvula en red).", 0],["qui5", "Señalización de riesgos en puertas (pictogramas)", "Pictogramas de peligro en los accesos a zonas con productos.", 0],["qui2", "Inventario de químicos y fichas de seguridad para bomberos", "Carpeta con fichas de seguridad y plano de ubicación a la entrada.", 1]], null],
+ ["8. Sectorización y protección contra incendios", [["est2", "Sectores de incendio y muros cortafuegos", "Sectorización según RSCIEI, sobre todo entre almacén y producción.", 1],["est3", "Puertas cortafuegos con cierre automático operativo", "Puertas RF con cierre automático y sin calzos.", 0],["pci3", "Rociadores automáticos", "Rociadores en almacenes de alta carga de fuego.", 0],["pci4", "BIE (bocas de incendio equipadas)", "BIE operativas, señalizadas y despejadas.", 0],["pci5", "Extintores adecuados y revisados", "Extintores del tipo adecuado al riesgo, revisados y accesibles.", 0],["pci6", "Pulsadores de alarma y sirenas", "Pulsadores junto a salidas y sirena audible en toda la nave.", 0],["pci7", "Señalización e iluminación de emergencia", "Señalización fotoluminiscente y alumbrado de emergencia.", 0]], null],
+ ["9. Evacuación y organización (con el responsable, al final)", [["eva1", "Salidas de emergencia libres, señalizadas y con apertura hacia fuera", "Salidas despejadas, con apertura hacia el exterior y señalizadas.", 1],["eva4", "Equipo de primera intervención formado", "Personal designado y formado en lucha contra incendios (art. 20 LPRL).", 0],["eva5", "Simulacro en el último año", "Simulacro anual, si es posible con el parque.", 0],["pci8", "Mantenimiento PCI al día (fecha y empresa)", "Revisiones trimestrales y anuales por empresa mantenedora (RIPCI, RD 513/2017).", 1]], null]];
+const BANDS = {"EXTERIOR":"EXTERIOR · recorrido perimetral, sin entrar en la nave","INTERIOR":"INTERIOR · de la entrada al fondo de la nave"};
 const ALLIT = CK.flatMap(g => g[1]);
 const META = [["fecha","Fecha de la visita","date"],["dot","Dotación"],["jefe","Jefe de dotación"],["aten","Persona que atiende (empresa)"],["c24","Contacto 24 h confirmado"]];
 let DB = null, dbTried = false, unsub = [], cur = null, st = {}, mt = {}, lock = true, mode = "";
@@ -234,7 +193,7 @@ function ckHtml(){
   <p class="rst" id="rst">Conectando…</p>
   <div class="prog" id="prog"></div><p class="rst" id="cnt"></p>
   <div class="meta">${META.map(([k,l,t]) => `<div><label for="m_${k}">${l}</label><input type="${t||"text"}" id="m_${k}" data-m="${k}"></div>`).join("")}</div>
-  ${CK.map(([g, it]) => `<div class="ckg"><h4>${g}</h4>${it.map(([id,l,r,c]) => `<div class="row" id="r_${id}"><p>${c?"<em>! </em>":""}${l}</p>
+  ${CK.map(([g, it, band]) => (band ? `<div class="ckband">${BANDS[band]}</div>` : "") + `<div class="ckg"><h4>${g}</h4>${it.map(([id,l,r,c]) => `<div class="row" id="r_${id}"><p>${c?"<em>! </em>":""}${l}</p>
    <div class="seg"><button class="si" data-i="${id}" data-s="si" aria-pressed="false">Tiene</button><button class="no" data-i="${id}" data-s="no" aria-pressed="false">No tiene</button><button class="na" data-i="${id}" data-s="na" aria-pressed="false">No aplica</button></div>
    <div class="rec"><b>Conveniente:</b> ${r}</div>
    <label for="d_${id}">Dónde está / detalle</label><input type="text" id="d_${id}" data-d="${id}">${phHtml(id)}</div>`).join("")}</div>`).join("")}

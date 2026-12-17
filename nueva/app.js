@@ -34,9 +34,9 @@ const svg = (k, c = "currentColor", s = 24, w = 2.2) => `<svg width="${s}" heigh
 
 // ---------- datos ----------
 const ZS = {A:["El Raposal","Avda. de Quel"],B:["El Renocal","Casco urbano"],C:["Planarresano","Entreviñas"],D:["La Maja","LR-134"],E:["El Campillo","Entrada de Arnedo"],F:["Otras","Fuera de polígono"],
-  CA:["Tejerías Norte","Ctra. de Zaragoza"],CB:["Tejerías Sur","Torrecilla"],CC:["Neinver y Azucarera","Viacampo · norte"],CD:["El Recuenco","N-232"],CE:["Casco y carreteras","Otras"]};
+  CA:["Tejerías Norte","Ctra. de Zaragoza"],CB:["Tejerías Sur","Torrecilla"],CC:["Neinver y Azucarera","Viacampo · norte"],CD:["El Recuenco","N-232"],CE:["Casco y carreteras","Otras"],CF:["Sorbán","Ctra. de Logroño"]};
 if (typeof ZN_CAL !== "undefined") Object.assign(ZN, ZN_CAL);
-const MUNI = {arnedo:{n:"Arnedo",z:["A","B","C","D","E","F"]},calahorra:{n:"Calahorra",z:["CA","CB","CC","CD","CE"]}};
+const MUNI = {arnedo:{n:"Arnedo",z:["A","B","C","D","E","F"]},calahorra:{n:"Calahorra",z:["CA","CB","CC","CD","CE","CF"]}};
 const muniDe = d => d.muni || "arnedo";
 let MU = (() => { try { const v = JSON.parse(localStorage.getItem("muni")); return MUNI[v] ? v : "arnedo"; } catch (e) { return "arnedo"; } })();
 const genvDe = d => muniDe(d) === "calahorra" && typeof GENV_CAL !== "undefined" ? GENV_CAL : GENV;

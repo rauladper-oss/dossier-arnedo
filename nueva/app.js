@@ -1,4 +1,4 @@
-// Empresas Arnedo · versión sencilla (prueba)
+// Empresas Arnedo y Calahorra · versión sencilla (prueba)
 (() => {
 "use strict";
 const SB_URL = "https://rzlacqdswxjegrhswcyt.supabase.co";
@@ -33,7 +33,13 @@ const IC = {
 const svg = (k, c = "currentColor", s = 24, w = 2.2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 
 // ---------- datos ----------
-const ZS = {A:["El Raposal","Avda. de Quel"],B:["El Renocal","Casco urbano"],C:["Planarresano","Entreviñas"],D:["La Maja","LR-134"],E:["El Campillo","Entrada de Arnedo"],F:["Otras","Fuera de polígono"]};
+const ZS = {A:["El Raposal","Avda. de Quel"],B:["El Renocal","Casco urbano"],C:["Planarresano","Entreviñas"],D:["La Maja","LR-134"],E:["El Campillo","Entrada de Arnedo"],F:["Otras","Fuera de polígono"],
+  CA:["Tejerías Norte","Ctra. de Zaragoza"],CB:["Tejerías Sur","Torrecilla"],CC:["Neinver y Azucarera","Viacampo · norte"],CD:["El Recuenco","N-232"],CE:["Casco y carreteras","Otras"]};
+if (typeof ZN_CAL !== "undefined") Object.assign(ZN, ZN_CAL);
+const MUNI = {arnedo:{n:"Arnedo",z:["A","B","C","D","E","F"]},calahorra:{n:"Calahorra",z:["CA","CB","CC","CD","CE"]}};
+const muniDe = d => d.muni || "arnedo";
+let MU = (() => { try { const v = JSON.parse(localStorage.getItem("muni")); return MUNI[v] ? v : "arnedo"; } catch (e) { return "arnedo"; } })();
+const genvDe = d => muniDe(d) === "calahorra" && typeof GENV_CAL !== "undefined" ? GENV_CAL : GENV;
 const SEMS = ["ROJO","ÁMBAR","VERDE","SIN DATOS"];
 const SEMC = {"ROJO":"#c62828","ÁMBAR":"#f2a516","VERDE":"#2e7d32","SIN DATOS":"#b0bcc5"};
 const SEML = {"ROJO":"Riesgo alto","ÁMBAR":"Riesgo medio","VERDE":"Riesgo bajo","SIN DATOS":"Sin evaluar"};
@@ -141,14 +147,15 @@ function vHome(){
     <span style="display:flex;justify-content:space-between;font-size:14px"><span><b>${it.length}</b> ${it.length === 1 ? "empresa" : "empresas"}</span><b style="color:#c62828">${c("ROJO")} alto</b></span></a>`;
   };
   const conn = ses ? (miembro() ? `<span><b style="color:#2e7d32">● Conectado</b> · ${esc(perfil.email)}</span>` : `<a href="#/mis"><b style="color:#c62828">● Correo no autorizado</b></a>`) : `<a href="#/mis" style="font-weight:800;color:#1a5c8a">${svg("lock", "#1a5c8a", 18)} Entrar</a>`;
-  app.innerHTML = `<div class="hdr"><div class="home-h"><span class="esc"><img src="${LOGO}" alt="Escudo del CEIS-Rioja"></span><div><div class="sub" style="font-weight:700">CEIS-Rioja · Parque de Arnedo</div><h1>Empresas Arnedo</h1><div class="sub">${D.length} empresas · ${Object.keys(ZS).length} polígonos</div></div></div></div>
+  app.innerHTML = `<div class="hdr"><div class="home-h"><span class="esc"><img src="${LOGO}" alt="Escudo del CEIS-Rioja"></span><div><div class="sub" style="font-weight:700">CEIS-Rioja · Rioja Baja</div><h1>Empresas ${MUNI[MU].n}</h1><div class="sub">${D.filter(d => muniDe(d) === MU).length} empresas · ${MUNI[MU].z.filter(z => D.some(d => d.zone === z)).length} polígonos</div></div></div></div>
   <div class="pad">
+  <div class="row2 muni" role="group" aria-label="Municipio">${Object.keys(MUNI).map(k => `<button type="button" class="btn ${k === MU ? "blu" : ""}" data-act="muni" data-m="${k}" aria-pressed="${k === MU}">${MUNI[k].n}</button>`).join("")}</div>
   <form class="sbar" id="sform" role="search">${svg("search", "#4a4a4a", 26)}<label for="q" class="sr">Buscar empresa</label><input id="q" placeholder="Buscar empresa…" autocomplete="off"><button class="btn blu sm" style="min-height:48px">Buscar</button></form>
   <div id="sres"></div>
   <div id="homebody">
   ${pend.map(d => `<a class="alert" href="#/e/${d.id}/r/fin" style="display:flex;gap:10px;align-items:center;margin-bottom:10px">${svg("alert", "#c62828", 28, 2.4)}<span><b style="color:#a11d1d">Revisión sin enviar</b><br><span style="font-size:15px">${esc(d.name)} · Pulsa para enviarla</span></span></a>`).join("")}
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b style="font-size:17px">Polígonos</b><span style="display:flex;gap:10px;font-size:12.5px"><span><b style="color:#c62828">■</b> alto</span><span><b style="color:#f2a516">■</b> medio</span><span><b style="color:#2e7d32">■</b> bajo</span></span></div>
-  <div class="row2">${Object.keys(ZS).map(tile).join("")}</div>
+  <div class="row2">${MUNI[MU].z.map(tile).join("")}</div>
   ${rec.length ? `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px"><span class="lbl">Recientes</span>${rec.map(d => `<a class="chip" href="#/e/${d.id}"><span class="dot" style="background:${SEMC[d.sem]}"></span>${esc(d.name.replace(/\s*\(.*\)$/, ""))}</a>`).join("")}</div>` : ""}
   <div class="row2" style="margin-top:12px"><a class="btn" href="#/mis" style="font-size:16px;padding:0 8px">${svg("rev")} Mis revisiones</a><a class="btn" href="tel:112" style="border-color:#c62828;color:#c62828">112 Emergencias</a></div>
   <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-top:12px;padding:0 4px">${conn}<a href="../" class="muted" style="font-size:14px">Versión anterior ›</a></div>
@@ -158,25 +165,26 @@ function vHome(){
   const run = () => {
     const t = q.value.trim().toLowerCase(), box = $("sres"), hb = $("homebody");
     if (!t) { box.innerHTML = ""; hb.hidden = false; return; }
-    const res = D.filter(d => (d.name + " " + d.group + " " + d.addr).toLowerCase().includes(t));
+    const res = D.filter(d => (d.name + " " + d.group + " " + d.addr + " " + MUNI[muniDe(d)].n).toLowerCase().includes(t));
     hb.hidden = true;
     box.innerHTML = res.length ? `<div style="display:flex;flex-direction:column;gap:8px">${res.map(entCard).join("")}</div>` : `<p class="muted">No hay ninguna empresa con «${esc(q.value)}».</p>`;
   };
   q.addEventListener("input", run);
   $("sform").addEventListener("submit", e => { e.preventDefault(); run(); q.blur(); });
 }
-const entCard = d => `<a class="ent" href="#/e/${d.id}"><span class="bar" style="background:${SEMC[d.sem]}"></span><span style="flex:1"><b>${esc(d.name)}</b><span class="s">${SEML[d.sem]} · ${esc(d.group)}</span></span><span style="font-size:24px;color:#4a4a4a">›</span></a>`;
+const entCard = d => `<a class="ent" href="#/e/${d.id}"><span class="bar" style="background:${SEMC[d.sem]}"></span><span style="flex:1"><b>${esc(d.name)}</b><span class="s">${SEML[d.sem]} · ${esc(d.group)}${muniDe(d) !== MU ? " · " + MUNI[muniDe(d)].n : ""}</span></span><span style="font-size:24px;color:#4a4a4a">›</span></a>`;
 
 // ---------- LISTA ----------
 function vZona(z){
   setTabs(null);
   const it = D.filter(d => d.zone === z);
-  app.innerHTML = hdr(ZS[z] ? ZS[z][0] : "Empresas", ["#/", "Inicio"], "blu", ZN[z] ? esc(ZN[z].replace(/^Zona \w · /, "")) : "") + `<div class="pad">
+  app.innerHTML = hdr(ZS[z] ? ZS[z][0] : "Empresas", ["#/", "Inicio"], "blu", ZN[z] ? esc(ZN[z].replace(/^Zona \w+ · /, "")) : "") + `<div class="pad">
   ${SEMS.map(s => { const g = it.filter(d => d.sem === s); return g.length ? `<div class="zh">${SEML[s]} (${g.length})</div>${g.map(entCard).join("")}` : ""; }).join("")}</div>`;
 }
 
 // ---------- FICHA ----------
 function ficha(d, tab, rest){
+  if (muniDe(d) !== MU) { MU = muniDe(d); try { localStorage.setItem("muni", JSON.stringify(MU)); } catch (x) {} }
   const rec = ls.get("recientes", []).filter(x => x !== d.id); rec.unshift(d.id); ls.set("recientes", rec.slice(0, 6));
   if (tab === "int") return vInt(d);
   if (tab === "planos") return vPlanos(d);
@@ -195,7 +203,7 @@ function vEmp(d){
     <a class="btn grn" href="${esc(r.nav)}" target="_blank" rel="noopener">${svg("go", "#fff")} Ir${rts.length > 1 ? " · " + esc(r.label) : ""}</a>
     ${i === 0 ? (tn ? `<a class="btn" href="tel:${tn}">${svg("tel")} Llamar</a>` : `<span class="btn" style="opacity:.5">Sin teléfono</span>`) : `<a class="btn" href="${esc(r.loc)}" target="_blank" rel="noopener">Mapa</a>`}</div>`).join("")}
   ${rts[0] ? `<div class="row2"><a class="btn sm" href="${esc(rts[0].alt)}" target="_blank" rel="noopener">Rutas alternativas</a><a class="btn sm" href="${esc(rts[0].loc)}" target="_blank" rel="noopener">Ver en el mapa</a></div>` : ""}
-  <p class="muted" style="margin:-4px 0 0">Teléfono de oficina (no 24 h): ${rich(d.tel)}. Las rutas son de turismo: validar gálibo y giro del camión.</p>
+  <p class="muted" style="margin:-4px 0 0">Teléfono de oficina (no 24 h): ${rich(d.tel)}. Las rutas son de turismo: validar gálibo y giro del camión.${muniDe(d) === "calahorra" ? " Primera ruta desde el parque de Calahorra; la otra, desde Arnedo." : ""}</p>
   <div id="ultrev"></div>
   <details class="card" id="dcq"><summary>Croquis (Catastro)</summary><div class="cq" id="cq"><p class="muted">Cargando…</p></div><p class="muted" id="cqn"></p></details>
   <details class="card"><summary>Ficha de la empresa</summary><p>${rich(d.datos)}</p><p><b>Materiales confirmados:</b> ${rich(d.matC)}</p><p><b>Probables:</b> ${rich(d.matI)}</p></details>
@@ -242,7 +250,7 @@ function onu(n){ const k = Object.keys(ONU).find(x => String(n).startsWith(x)); 
 function vInt(d){
   setTabs(d, "int");
   app.innerHTML = fhdr(d) + `<div class="pad">
-  <div class="warn"><b style="font-size:17px">Viento y propagación</b>${ul(d.prop)}<details><summary style="font-weight:700;cursor:pointer">Viento en Arnedo y criterio general</summary>${ul(GENV)}</details></div>
+  <div class="warn"><b style="font-size:17px">Viento y propagación</b>${ul(d.prop)}<details><summary style="font-weight:700;cursor:pointer">Viento en ${MUNI[muniDe(d)].n} y criterio general</summary>${ul(genvDe(d))}</details></div>
   <div class="alert"><b style="font-size:17px">Peligros principales</b>${ul(d.pel)}</div>
   <b class="h2">Materiales y cómo atacarlos</b>
   ${(d.mat || []).map(([n, p, q]) => `<div class="card mat"><b style="font-size:18px">${rich(n)}</b>${onu(n)}
@@ -359,7 +367,7 @@ async function enviar(b){
     if (error) throw error;
     avisa("revisiones", id, d.name);
     ls.set("sent:" + d.id, Date.now() + 1000);
-    app.innerHTML = hdr("Empresas Arnedo") + `<div class="pad" style="align-items:center;text-align:center;padding-top:30px">
+    app.innerHTML = hdr("Empresas " + MUNI[muniDe(d)].n) + `<div class="pad" style="align-items:center;text-align:center;padding-top:30px">
     <div style="width:120px;height:120px;border-radius:60px;background:#2e7d32;display:flex;align-items:center;justify-content:center">${svg("check", "#fff", 70, 2.8)}</div>
     <b style="font-size:27px;line-height:1.2">Revisión enviada al parque</b>
     <span style="font-size:18px;color:#3a3a3a">${esc(d.name)} · ${fday(Date.now())}<br>Raúl la revisará. Cuando la valide, la verá toda la dotación.</span>
@@ -488,6 +496,7 @@ document.addEventListener("click", async e => {
     const it = $("it_" + id); it.className = "it " + (v.s || ""); it.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x.dataset.s === v.s)); return; }
   if (a === "rmph") { const id = b.dataset.i, v = Object.assign({}, R.st[id] || {}); v.p = (v.p || []).filter(p => p.id !== b.dataset.p); v.t = Date.now(); R.st[id] = v; revSave(RD.id, R); idbDel(b.dataset.p); paintPh(id); return; }
   if (a === "send") return enviar(b);
+  if (a === "muni") { MU = b.dataset.m; try { localStorage.setItem("muni", JSON.stringify(MU)); } catch (x) {} return vHome(); }
   if (a === "rep") { const p = $("rep"); p.hidden = !p.hidden; p.textContent = report(RD, R); return; }
   if (a === "share") { const txt = report(RD, R); try { if (navigator.share) await navigator.share({title: "Revisión " + RD.name, text: txt}); else location.href = "https://wa.me/?text=" + encodeURIComponent(txt); } catch (x) {} return; }
   if (a === "clr") { if (b.dataset.c !== "1") { b.dataset.c = "1"; b.textContent = "Pulsa otra vez para borrarla del móvil"; return; }

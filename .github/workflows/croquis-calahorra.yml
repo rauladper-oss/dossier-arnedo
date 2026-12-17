@@ -1,0 +1,28 @@
+name: Croquis Catastro Calahorra
+on:
+  push:
+    paths:
+      - tools/cal_coords.json
+      - tools/croquis_cal.py
+      - .github/workflows/croquis-calahorra.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  croquis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pyproj shapely
+      - run: python tools/croquis_cal.py
+      - name: Guardar resultados
+        run: |
+          git config user.name "rauladper-oss"
+          git config user.email "rauladper@users.noreply.github.com"
+          git add croquis.json tools/cal_prop.json tools/cal_log.txt
+          git diff --cached --quiet || git commit -m "Croquis del Catastro de Calahorra (automático)"
+          git push

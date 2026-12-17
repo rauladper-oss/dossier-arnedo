@@ -1,0 +1,1773 @@
+{
+"cal-biodiesel": {
+"pc": "26036A01600268",
+"ldt": "CL RIBARROYA 41 Polígono 16 Parcela 268 PLANTA DE BIODIESEL RECUENCO. CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": false,
+"naves_propias": 0,
+"vecinas": [
+[
+3.7,
+""
+]
+],
+"parque_m": 5358,
+"ok": true,
+"nP": 15,
+"nB": 47
+},
+"cal-aquapool": {
+"pc": "5951130WM8855S",
+"ldt": "CL FALFARRACIN 32 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"5951131WM8855S"
+],
+[
+2.2,
+"5951106WM8855S"
+],
+[
+16.1,
+"5951108WM8855S"
+],
+[
+16.1,
+"5951109WM8855S"
+]
+],
+"parque_m": 3616,
+"ok": true,
+"nP": 72,
+"nB": 64
+},
+"cal-nasika": {
+"pc": "6528017WM8862N",
+"ldt": "CL TORRECILLA 8 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 6,
+"vecinas": [
+[
+6.8,
+"6528014WM8862N"
+],
+[
+10.3,
+"6528003WM8862N"
+],
+[
+12.4,
+"6528007WM8862N"
+],
+[
+47.6,
+"6829005WM8862N"
+]
+],
+"parque_m": 3681,
+"ok": true,
+"nP": 35,
+"nB": 51
+},
+"cal-metalcolor": {
+"pc": "7027014WM8872N",
+"ldt": "CL RIFONDO 33 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"7027013WM8872N"
+],
+[
+8.7,
+"7027011WM8872N"
+],
+[
+9.4,
+"7027016WM8872N"
+],
+[
+12.2,
+"7027017WM8872N"
+]
+],
+"parque_m": 4198,
+"ok": true,
+"nP": 22,
+"nB": 30
+},
+"cal-santorroman": {
+"pc": null,
+"ldt": "",
+"dist_punto": null,
+"parcela": false,
+"naves_propias": 0,
+"vecinas": [
+[
+0.0,
+"6825001WM8862N"
+],
+[
+35.0,
+"6825002WM8862N"
+],
+[
+35.6,
+"7027001WM8872N"
+],
+[
+37.6,
+"6829013WM8862N"
+]
+],
+"parque_m": 3851,
+"ok": true,
+"nP": 33,
+"nB": 47
+},
+"cal-castillo": {
+"pc": "6724012WM8862S",
+"ldt": "CL TORRECILLA 38 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+5.5,
+"6724011WM8862S"
+],
+[
+11.2,
+"6724024WM8862S"
+],
+[
+21.0,
+"6724025WM8862S"
+],
+[
+63.3,
+"7326905WM8872N"
+]
+],
+"parque_m": 4388,
+"ok": true,
+"nP": 25,
+"nB": 12
+},
+"cal-calatayud": {
+"pc": "6052705WM8865S",
+"ldt": "CL BLANQUILLO 11 CALAHORRA (LA RIOJA)",
+"dist_punto": 3.44,
+"parcela": true,
+"naves_propias": 0,
+"vecinas": [],
+"parque_m": 3696,
+"ok": true,
+"nP": 61,
+"nB": 0
+},
+"cal-adelfas": {
+"pc": null,
+"ldt": "",
+"dist_punto": null,
+"parcela": false,
+"naves_propias": 0,
+"vecinas": [
+[
+0.0,
+""
+],
+[
+60.2,
+"6249714WM8864N"
+],
+[
+62.5,
+"6249707WM8864N"
+],
+[
+86.2,
+"6249723WM8864N"
+]
+],
+"parque_m": 3913,
+"ok": true,
+"nP": 45,
+"nB": 36
+},
+"cal-broquetas": {
+"pc": "6724026WM8862S",
+"ldt": "CL MONTE PERDIGUERO 10 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"6724018WM8862S"
+],
+[
+4.0,
+"6724005WM8862S"
+],
+[
+32.7,
+"6528016WM8862N"
+],
+[
+36.8,
+"6825001WM8862N"
+]
+],
+"parque_m": 3594,
+"ok": true,
+"nP": 24,
+"nB": 23
+},
+"cal-ballujera": {
+"pc": "6047013WM8864N",
+"ldt": "CL HOYA DE MELERO 3 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 2,
+"vecinas": [
+[
+5.3,
+"6047005WM8864N"
+],
+[
+5.4,
+"6047027WM8864N"
+],
+[
+28.7,
+"6045007WM8864N"
+],
+[
+35.7,
+"6047021WM8864N"
+]
+],
+"parque_m": 3565,
+"ok": true,
+"nP": 38,
+"nB": 24
+},
+"cal-iberosolve": {
+"pc": "6528016WM8862N",
+"ldt": "CL MONTE PERDIGUERO 5 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+13.3,
+"6528008WM8862N"
+],
+[
+17.0,
+"6528009WM8862N"
+],
+[
+23.5,
+"6528014WM8862N"
+],
+[
+32.7,
+"6724026WM8862S"
+]
+],
+"parque_m": 3614,
+"ok": true,
+"nP": 20,
+"nB": 26
+},
+"cal-martinezcarra": {
+"pc": "5954307WM8855S",
+"ldt": "TR DE ALCANADRE 7 R-6 UE-3 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"5954306WM8855S"
+],
+[
+0.0,
+"5954308WM8855S"
+],
+[
+0.0,
+"5954309WM8855S"
+],
+[
+13.5,
+"5954305WM8855S"
+]
+],
+"parque_m": 3661,
+"ok": true,
+"nP": 60,
+"nB": 50
+},
+"cal-drlimp": {
+"pc": "7129004WM8872N",
+"ldt": "CL VILLANUEVA-TEJERIAS 22 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 0,
+"vecinas": [
+[
+2.7,
+"7129003WM8872N"
+],
+[
+3.1,
+"7129005WM8872N"
+],
+[
+6.3,
+"7129019WM8872N"
+],
+[
+6.6,
+"7129017WM8872N"
+]
+],
+"parque_m": 4099,
+"ok": true,
+"nP": 40,
+"nB": 36
+},
+"cal-formatt": {
+"pc": null,
+"ldt": "",
+"dist_punto": null,
+"parcela": false,
+"naves_propias": 0,
+"vecinas": [
+[
+167.6,
+""
+]
+],
+"parque_m": 6794,
+"ok": true,
+"nP": 18,
+"nB": 2
+},
+"cal-fmoreno": {
+"pc": "7027024WM8872N",
+"ldt": "CL RIFONDO 27 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 6,
+"vecinas": [
+[
+4.4,
+"7027025WM8872N"
+],
+[
+8.4,
+"7027001WM8872N"
+],
+[
+8.5,
+"7027002WM8872N"
+],
+[
+9.2,
+"7027020WM8872N"
+]
+],
+"parque_m": 4006,
+"ok": true,
+"nP": 26,
+"nB": 38
+},
+"cal-tecnocarnico": {
+"pc": "7129012WM8872N",
+"ldt": "CL LOS HUERTOS 33 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+10.4,
+"7129011WM8872N"
+],
+[
+23.8,
+"7129013WM8872N"
+],
+[
+35.6,
+"7129014WM8872N"
+],
+[
+42.2,
+"7129018WM8872N"
+]
+],
+"parque_m": 4314,
+"ok": true,
+"nP": 25,
+"nB": 22
+},
+"cal-compre": {
+"pc": "6724011WM8862S",
+"ldt": "CL TORRECILLA 36 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"6724024WM8862S"
+],
+[
+5.5,
+"6724012WM8862S"
+],
+[
+20.9,
+"6724025WM8862S"
+],
+[
+27.6,
+"6724010WM8862S"
+]
+],
+"parque_m": 4289,
+"ok": true,
+"nP": 21,
+"nB": 19
+},
+"cal-virto": {
+"pc": "002110200WM88G",
+"ldt": "DS CALAHORRA 163 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": false,
+"naves_propias": 0,
+"vecinas": [
+[
+0.0,
+""
+],
+[
+103.5,
+"5252906WM8855S"
+],
+[
+119.4,
+"5252701WM8855S"
+],
+[
+131.4,
+"5252702WM8855S"
+]
+],
+"parque_m": 3080,
+"ok": true,
+"nP": 42,
+"nB": 9
+},
+"cal-jimenez": {
+"pc": "5543001WM8854S",
+"ldt": "PS DEL MERCADAL 49 CALAHORRA (LA RIOJA)",
+"dist_punto": 8.3,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"5543002WM8854S"
+],
+[
+13.8,
+"5543003WM8854S"
+],
+[
+13.9,
+"5543004WM8854S"
+],
+[
+20.5,
+"5544601WM8854S"
+]
+],
+"parque_m": 2960,
+"ok": true,
+"nP": 66,
+"nB": 74
+},
+"cal-serrano": {
+"pc": "5954309WM8855S",
+"ldt": "CL CAMINO DE LA RIBERA 44 R-7 UE-3 CALAHORRA (LA RIOJA)",
+"dist_punto": 1.22,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"5954307WM8855S"
+],
+[
+0.0,
+"5954308WM8855S"
+],
+[
+13.5,
+"5954306WM8855S"
+],
+[
+20.7,
+"5954302WM8855S"
+]
+],
+"parque_m": 3658,
+"ok": true,
+"nP": 56,
+"nB": 40
+},
+"cal-vegagel": {
+"pc": "6049712WM8864N",
+"ldt": "CL VIACAMPO 12 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"6049711WM8864N"
+],
+[
+0.0,
+"6049713WM8864N"
+],
+[
+14.6,
+"5847503WM8854N"
+],
+[
+15.6,
+"5948503WM8854N"
+]
+],
+"parque_m": 3445,
+"ok": true,
+"nP": 60,
+"nB": 76
+},
+"cal-ramiro": {
+"pc": "5245709WM8854N",
+"ldt": "CL GENERAL GALLARZA 38 CALAHORRA (LA RIOJA)",
+"dist_punto": 0.0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"5245704WM8854N"
+],
+[
+0.0,
+"5245708WM8854N"
+],
+[
+0.0,
+"5245710WM8854N"
+],
+[
+0.0,
+"5245715WM8854N"
+]
+],
+"parque_m": 2595,
+"ok": true,
+"nP": 138,
+"nB": 146
+},
+"cal-calrioja": {
+"pc": "7027005WM8872N",
+"ldt": "CL LOS HUERTOS 22 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"7027019WM8872N"
+],
+[
+7.3,
+"7027021WM8872N"
+],
+[
+13.7,
+"7027018WM8872N"
+],
+[
+28.5,
+"7027004WM8872N"
+]
+],
+"parque_m": 4014,
+"ok": true,
+"nP": 51,
+"nB": 55
+},
+"cal-barnimetal": {
+"pc": null,
+"ldt": "",
+"dist_punto": null,
+"parcela": false,
+"naves_propias": 0,
+"vecinas": [
+[
+0.0,
+"6637004WM8863N"
+],
+[
+0.0,
+"6730006WM8863S"
+],
+[
+9.8,
+"6730001WM8863S"
+],
+[
+14.1,
+"6730002WM8863S"
+]
+],
+"parque_m": 3658,
+"ok": true,
+"nP": 24,
+"nB": 29
+},
+"cal-ptcelorrio": {
+"pc": "5141120WM8854S",
+"ldt": "AV NUMANCIA 32 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 2,
+"vecinas": [
+[
+0.0,
+"5141118WM8854S"
+],
+[
+0.0,
+"5141119WM8854S"
+],
+[
+0.0,
+"5141121WM8854S"
+],
+[
+12.4,
+"5141117WM8854S"
+]
+],
+"parque_m": 2405,
+"ok": true,
+"nP": 161,
+"nB": 170
+},
+"cal-lopezinyectados": {
+"pc": "6724004WM8862S",
+"ldt": "CL MONTE PERDIGUERO 6 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+2.2,
+"6724002WM8862S"
+],
+[
+8.2,
+"6724018WM8862S"
+],
+[
+25.8,
+"6724001WM8862S"
+],
+[
+34.6,
+"6724003WM8862S"
+]
+],
+"parque_m": 3395,
+"ok": true,
+"nP": 21,
+"nB": 20
+},
+"cal-goncal": {
+"pc": "6825001WM8862N",
+"ldt": "CL TORRECILLA 14 CALAHORRA (LA RIOJA)",
+"dist_punto": 4.53,
+"parcela": true,
+"naves_propias": 3,
+"vecinas": [
+[
+5.9,
+"6825006WM8862N"
+],
+[
+21.2,
+"6724006WM8862S"
+],
+[
+21.2,
+"6724022WM8864N"
+],
+[
+22.1,
+"6724017WM8864N"
+]
+],
+"parque_m": 3765,
+"ok": true,
+"nP": 23,
+"nB": 23
+},
+"cal-dunviro": {
+"pc": "26036A02600293",
+"ldt": "Polígono 26 Parcela 293 0019003 00WM88E PLANA. CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": false,
+"naves_propias": 0,
+"vecinas": [
+[
+0.0,
+""
+]
+],
+"parque_m": 2450,
+"ok": true,
+"nP": 13,
+"nB": 7
+},
+"cal-vcarmen": {
+"pc": "26036A03900199",
+"ldt": "DS CALAHORRA  Polígono 39 Parcela 199 002100400WM88F - SORBAN. CALAHORRA (LA RIOJA)",
+"dist_punto": 0.0,
+"parcela": false,
+"naves_propias": 0,
+"vecinas": [
+[
+0.0,
+""
+],
+[
+92.9,
+"5252701WM8855S"
+],
+[
+106.3,
+"5252702WM8855S"
+],
+[
+114.7,
+"5252704WM8855S"
+]
+],
+"parque_m": 3196,
+"ok": true,
+"nP": 65,
+"nB": 12
+},
+"cal-ivlia": {
+"pc": "5346718WM8854N",
+"ldt": "AV NUESTRA SRA DE VALVANERA 52 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"5346723WM8854N"
+],
+[
+13.5,
+"5245702WM8854N"
+],
+[
+19.0,
+"5346717WM8854N"
+],
+[
+24.2,
+"5245703WM8854N"
+]
+],
+"parque_m": 2660,
+"ok": true,
+"nP": 153,
+"nB": 171
+},
+"cal-duaner": {
+"pc": "7027005WM8872N",
+"ldt": "CL LOS HUERTOS 22 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"7027019WM8872N"
+],
+[
+7.3,
+"7027021WM8872N"
+],
+[
+13.7,
+"7027018WM8872N"
+],
+[
+28.5,
+"7027004WM8872N"
+]
+],
+"parque_m": 4014,
+"ok": true,
+"nP": 51,
+"nB": 54
+},
+"cal-lormy": {
+"pc": "6151201WM8865S",
+"ldt": "AV EBRO 13 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"6151202WM8865S"
+],
+[
+9.3,
+"6151227WM8865S"
+],
+[
+21.6,
+"6151219WM8865S"
+],
+[
+22.7,
+"6151211WM8865S"
+]
+],
+"parque_m": 3803,
+"ok": true,
+"nP": 44,
+"nB": 46
+},
+"cal-jwest": {
+"pc": "6829009WM8862N",
+"ldt": "CL VILLANUEVA-TEJERIAS 9 S-1BA-1E CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"6829019WM8862N"
+],
+[
+4.6,
+"6829002WM8862N"
+],
+[
+6.1,
+"6829010WM8862N"
+],
+[
+13.6,
+"6829015WM8862N"
+]
+],
+"parque_m": 3918,
+"ok": true,
+"nP": 53,
+"nB": 64
+},
+"cal-vulmas": {
+"pc": "7132218WM8873S",
+"ldt": "CL SAN LAZARO 33 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"7132217WM8873S"
+],
+[
+6.5,
+"7132219WM8873S"
+],
+[
+17.5,
+"7132216WM8873S"
+],
+[
+22.0,
+"7132220WM8873S"
+]
+],
+"parque_m": 4155,
+"ok": true,
+"nP": 54,
+"nB": 37
+},
+"cal-berten": {
+"pc": "7132210WM8873S",
+"ldt": "CL SAN LAZARO 17 P.1-I03 CALAHORRA (LA RIOJA)",
+"dist_punto": 0.0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"7132209WM8873S"
+],
+[
+0.0,
+"7132211WM8873S"
+],
+[
+18.0,
+"7132208WM8873S"
+],
+[
+18.0,
+"7132212WM8873S"
+]
+],
+"parque_m": 4053,
+"ok": true,
+"nP": 39,
+"nB": 35
+},
+"cal-pasfor": {
+"pc": "6825001WM8862N",
+"ldt": "CL TORRECILLA 14 CALAHORRA (LA RIOJA)",
+"dist_punto": 5.77,
+"parcela": false,
+"naves_propias": 3,
+"vecinas": [
+[
+5.9,
+"6825006WM8862N"
+],
+[
+21.2,
+"6724006WM8862S"
+],
+[
+21.2,
+"6724022WM8864N"
+],
+[
+22.1,
+"6724017WM8864N"
+]
+],
+"parque_m": 3663,
+"ok": true,
+"nP": 0,
+"nB": 24
+},
+"cal-boss": {
+"pc": "6724001WM8862S",
+"ldt": "CL MONTE PERDIGUERO 2 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"6724002WM8862S"
+],
+[
+21.4,
+"6724013WM8862S"
+],
+[
+25.8,
+"6724004WM8862S"
+],
+[
+50.5,
+""
+]
+],
+"parque_m": 3287,
+"ok": true,
+"nP": 28,
+"nB": 14
+},
+"cal-garridomuro": {
+"pc": "6528014WM8862N",
+"ldt": "CL MARCU 5 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 3,
+"vecinas": [
+[
+6.8,
+"6528017WM8862N"
+],
+[
+7.9,
+"6528008WM8862N"
+],
+[
+12.0,
+"6528009WM8862N"
+],
+[
+13.3,
+"6528007WM8862N"
+]
+],
+"parque_m": 3609,
+"ok": true,
+"nP": 14,
+"nB": 28
+},
+"cal-viguera": {
+"pc": "6724001WM8862S",
+"ldt": "CL MONTE PERDIGUERO 2 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"6724002WM8862S"
+],
+[
+21.4,
+"6724013WM8862S"
+],
+[
+25.8,
+"6724004WM8862S"
+],
+[
+50.5,
+""
+]
+],
+"parque_m": 3287,
+"ok": true,
+"nP": 27,
+"nB": 14
+},
+"cal-jperez": {
+"pc": "6047005WM8864N",
+"ldt": "AV ESTACION 48 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 2,
+"vecinas": [
+[
+1.5,
+"6047006WM8864N"
+],
+[
+2.2,
+"6047002WM8864N"
+],
+[
+2.2,
+"6047004WM8864N"
+],
+[
+2.2,
+"6047025WM8864N"
+]
+],
+"parque_m": 3548,
+"ok": true,
+"nP": 43,
+"nB": 40
+},
+"cal-perezlosantos": {
+"pc": "7132209WM8873S",
+"ldt": "CL SAN LAZARO 15 P.1-I04 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"7132208WM8873S"
+],
+[
+0.0,
+"7132210WM8873S"
+],
+[
+18.0,
+"7132207WM8873S"
+],
+[
+18.0,
+"7132211WM8873S"
+]
+],
+"parque_m": 4040,
+"ok": true,
+"nP": 44,
+"nB": 40
+},
+"cal-mcidacos": {
+"pc": null,
+"ldt": "",
+"dist_punto": null,
+"parcela": false,
+"naves_propias": 0,
+"vecinas": [
+[
+2.3,
+"7129017WM8872N"
+],
+[
+5.7,
+"7027022WM8872N"
+],
+[
+9.7,
+"7027021WM8872N"
+],
+[
+10.0,
+"7129016WM8872N"
+]
+],
+"parque_m": 4080,
+"ok": true,
+"nP": 39,
+"nB": 43
+},
+"cal-lasheras": {
+"pc": "6825014WM8862N",
+"ldt": "CL TORRECILLA 22(A) CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+8.5,
+"6825005WM8862N"
+],
+[
+9.2,
+"6825011WM8862N"
+],
+[
+13.0,
+"6825003WM8862N"
+],
+[
+13.3,
+"6825006WM8862N"
+]
+],
+"parque_m": 3914,
+"ok": true,
+"nP": 22,
+"nB": 37
+},
+"cal-luppi": {
+"pc": "7326902WM8872N",
+"ldt": "CL RIFONDO 39 PARC. J2-A CALAHORRA (LA RIOJA)",
+"dist_punto": 0.0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+23.8,
+"7326907WM8872N"
+],
+[
+26.8,
+"7326904WM8872N"
+],
+[
+44.8,
+"7326908WM8872N"
+],
+[
+44.9,
+"7326901WM8872N"
+]
+],
+"parque_m": 4348,
+"ok": true,
+"nP": 18,
+"nB": 18
+},
+"cal-cmcm": {
+"pc": "6825008WM8862N",
+"ldt": "CL MONTE PERDIGUERO 17 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+9.3,
+"6825013WM8862N"
+],
+[
+10.2,
+"6825012WM8862N"
+],
+[
+22.0,
+"6724009WM8862S"
+],
+[
+27.6,
+"6724010WM8862S"
+]
+],
+"parque_m": 4107,
+"ok": true,
+"nP": 24,
+"nB": 17
+},
+"cal-ona": {
+"pc": "26036A02501010",
+"ldt": "DS CALAHORRA  Polígono 25 Parcela 1010 001800400WM88E- PLANA. CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": false,
+"naves_propias": 0,
+"vecinas": [
+[
+0.0,
+""
+]
+],
+"parque_m": 2469,
+"ok": true,
+"nP": 20,
+"nB": 1
+},
+"cal-ochoa": {
+"pc": "7027006WM8872N",
+"ldt": "CL LOS HUERTOS 36 CALAHORRA (LA RIOJA)",
+"dist_punto": 0.0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"7027020WM8872N"
+],
+[
+7.5,
+"7027008WM8872N"
+],
+[
+9.1,
+"7027025WM8872N"
+],
+[
+14.1,
+"7027017WM8872N"
+]
+],
+"parque_m": 4182,
+"ok": true,
+"nP": 26,
+"nB": 30
+},
+"cal-hardi": {
+"pc": "6330901WM8863S",
+"ldt": "CL PADRE JOSE AGUIRRE 1(A) CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"6330902WM8863S"
+],
+[
+49.1,
+""
+],
+[
+95.8,
+"6528012WM8862N"
+],
+[
+98.7,
+"6528013WM8862N"
+]
+],
+"parque_m": 3372,
+"ok": true,
+"nP": 47,
+"nB": 29
+},
+"cal-maturana": {
+"pc": "40503A6WM8845S",
+"ldt": "DS CALAHORRA CALAHORRA (LA RIOJA)",
+"dist_punto": 0.0,
+"parcela": false,
+"naves_propias": 0,
+"vecinas": [
+[
+0.0,
+""
+],
+[
+72.2,
+"4252704WM8864N"
+],
+[
+73.2,
+"4252703WM8864N"
+],
+[
+78.6,
+"4348801WM8844N"
+]
+],
+"parque_m": 2382,
+"ok": true,
+"nP": 56,
+"nB": 39
+},
+"cal-molete": {
+"pc": "7520005WM8872S",
+"ldt": "CL TORRECILLA 48 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+13.4,
+"7520007WM8872S"
+]
+],
+"parque_m": 4725,
+"ok": true,
+"nP": 52,
+"nB": 2
+},
+"cal-mainorte": {
+"pc": "6724019WM8862S",
+"ldt": "CL MONTE PERDIGUERO 26 P.6F01C CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"6724008WM8862S"
+],
+[
+4.4,
+"6724007WM8862S"
+],
+[
+13.1,
+"6724016WM8862S"
+],
+[
+37.8,
+"6724021WM8862S"
+]
+],
+"parque_m": 3871,
+"ok": true,
+"nP": 35,
+"nB": 18
+},
+"cal-intervap": {
+"pc": "6249704WM8864N",
+"ldt": "AV EBRO 8 CALAHORRA (LA RIOJA)",
+"dist_punto": 0.0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"6249711WM8864N"
+],
+[
+1.7,
+"6249702WM8864N"
+],
+[
+2.1,
+"6249709WM8864N"
+],
+[
+3.8,
+"6249701WM8864N"
+]
+],
+"parque_m": 3728,
+"ok": true,
+"nP": 49,
+"nB": 33
+},
+"cal-villarruz": {
+"pc": null,
+"ldt": "",
+"dist_punto": null,
+"parcela": false,
+"naves_propias": 0,
+"vecinas": [
+[
+1.2,
+"7132207WM8873S"
+],
+[
+2.6,
+"7132208WM8873S"
+],
+[
+7.1,
+"7132206WM8873S"
+],
+[
+13.1,
+"6931003WM8863S"
+]
+],
+"parque_m": 3994,
+"ok": true,
+"nP": 44,
+"nB": 39
+},
+"cal-norcal": {
+"pc": "7132220WM8873S",
+"ldt": "CL SAN LAZARO 37 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"7132219WM8873S"
+],
+[
+0.0,
+"7132221WM8873S"
+],
+[
+17.5,
+"7132222WM8873S"
+],
+[
+22.0,
+"7132218WM8873S"
+]
+],
+"parque_m": 4184,
+"ok": true,
+"nP": 51,
+"nB": 33
+},
+"cal-oxicor": {
+"pc": "6151201WM8865S",
+"ldt": "AV EBRO 13 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"6151202WM8865S"
+],
+[
+9.3,
+"6151227WM8865S"
+],
+[
+21.6,
+"6151219WM8865S"
+],
+[
+22.7,
+"6151211WM8865S"
+]
+],
+"parque_m": 3803,
+"ok": true,
+"nP": 45,
+"nB": 46
+},
+"cal-gilma": {
+"pc": "6052703WM8865S",
+"ldt": "CL BLANQUILLO 15 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"6052704WM8865S"
+],
+[
+0.0,
+"6052711WM8865S"
+],
+[
+10.1,
+"6052702WM8865S"
+],
+[
+13.0,
+"6052705WM8865S"
+]
+],
+"parque_m": 3691,
+"ok": true,
+"nP": 68,
+"nB": 68
+},
+"cal-rsfernando": {
+"pc": null,
+"ldt": "",
+"dist_punto": null,
+"parcela": false,
+"naves_propias": 0,
+"vecinas": [
+[
+0.0,
+"7132202WM8873S"
+],
+[
+0.0,
+"7132203WM8873S"
+],
+[
+0.0,
+"7132204WM8873S"
+],
+[
+15.5,
+"7132205WM8873S"
+]
+],
+"parque_m": 3946,
+"ok": true,
+"nP": 46,
+"nB": 42
+},
+"cal-oxinox": {
+"pc": "7923709WM8872S",
+"ldt": "CL RIBARROYA 25 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+52.2,
+"7526808WM8872S"
+],
+[
+106.6,
+"7923705WM8872S"
+],
+[
+151.3,
+""
+]
+],
+"parque_m": 4885,
+"ok": true,
+"nP": 26,
+"nB": 4
+},
+"cal-fsolano": {
+"pc": "26036A04609002",
+"ldt": "Polígono 46 Parcela 9002 CTRA LOGROÑO ZARAGOZ. CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": false,
+"naves_propias": 0,
+"vecinas": [
+[
+57.0,
+""
+],
+[
+210.8,
+"7520005WM8872S"
+]
+],
+"parque_m": 4952,
+"ok": true,
+"nP": 59,
+"nB": 5
+},
+"cal-frucosol": {
+"pc": "7027006WM8872N",
+"ldt": "CL LOS HUERTOS 36 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+0.0,
+"7027020WM8872N"
+],
+[
+7.5,
+"7027008WM8872N"
+],
+[
+9.1,
+"7027025WM8872N"
+],
+[
+14.1,
+"7027017WM8872N"
+]
+],
+"parque_m": 4182,
+"ok": true,
+"nP": 25,
+"nB": 30
+},
+"cal-ayrtac": {
+"pc": "7822407WM8872S",
+"ldt": "CL RIBARROYA 28 R-2D7 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+15.8,
+"7822406WM8872S"
+],
+[
+34.2,
+"7923708WM8872S"
+],
+[
+34.3,
+"7923707WM8872S"
+],
+[
+65.7,
+"7923705WM8872S"
+]
+],
+"parque_m": 5085,
+"ok": true,
+"nP": 25,
+"nB": 48
+},
+"cal-valerio": {
+"pc": "7129009WM8872N",
+"ldt": "CL SAN LAZARO 34 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 1,
+"vecinas": [
+[
+5.6,
+"7129021WM8872N"
+],
+[
+11.5,
+"7129019WM8872N"
+],
+[
+18.2,
+"7129017WM8872N"
+],
+[
+46.7,
+"7129020WM8872N"
+]
+],
+"parque_m": 4192,
+"ok": true,
+"nP": 31,
+"nB": 22
+},
+"cal-bacalaopuerta": {
+"pc": "26036A03801014",
+"ldt": "Polígono 38 Parcela 1014 0025021 00WM88E Y PARCE98 VALDEDADO. CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": false,
+"naves_propias": 0,
+"vecinas": [
+[
+0.0,
+""
+],
+[
+186.2,
+"4252703WM8864N"
+]
+],
+"parque_m": 2624,
+"ok": true,
+"nP": 50,
+"nB": 22
+},
+"cal-estanca": {
+"pc": "6528012WM8862N",
+"ldt": "CL ESTANCA 3 CALAHORRA (LA RIOJA)",
+"dist_punto": 0,
+"parcela": true,
+"naves_propias": 4,
+"vecinas": [
+[
+0.0,
+"6528013WM8862N"
+],
+[
+4.7,
+"6528011WM8862N"
+],
+[
+6.8,
+"6528001WM8862N"
+],
+[
+60.9,
+"6528002WM8862N"
+]
+],
+"parque_m": 3457,
+"ok": true,
+"nP": 30,
+"nB": 32
+},
+"cal-numancia": {
+"pc": "6829023WM8862N",
+"ldt": "CL LOS HUERTOS 12 CALAHORRA (LA RIOJA)",
+"dist_punto": 0.0,
+"parcela": true,
+"naves_propias": 0,
+"vecinas": [],
+"parque_m": 3885,
+"ok": true,
+"nP": 41,
+"nB": 0
+}
+}

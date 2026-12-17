@@ -4,6 +4,7 @@ on:
     paths:
       - tools/cal_coords.json
       - tools/croquis_cal.py
+      - tools/cal_redo.txt
       - .github/workflows/croquis-calahorra.yml
   workflow_dispatch:
 permissions:

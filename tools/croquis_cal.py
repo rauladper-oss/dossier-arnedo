@@ -15,7 +15,7 @@ PX, PY = T.transform(plon, plat)
 LOG = []
 
 def get(url, **kw):
-    for i in range(3):
+    for i in range(6):
         try:
             r = requests.get(url, headers=H, timeout=60, **kw)
             if r.status_code == 200:
@@ -23,7 +23,7 @@ def get(url, **kw):
             LOG.append(f"HTTP {r.status_code} {url[:140]}")
         except Exception as e:
             LOG.append(f"ERR {e} {url[:140]}")
-        time.sleep(2 + i * 3)
+        time.sleep(4 + i * 6)
     return ""
 
 def rc_at(lat, lon):
@@ -57,7 +57,7 @@ def polys(gml, kind):
         if feat is None:
             continue
         fid = feat.attrib.get("{http://www.opengis.net/gml/3.2}id", "") or feat.attrib.get("gml:id", "")
-        m = re.search(r"(\d{7}[A-Z]{2}\d{4}[A-Z])", fid)
+        m = re.search(r"(\d{7}[A-Z]{2}\d{4}[A-Z]|\d{5}[A-Z]\d{8})", fid)
         ref = m.group(1) if m else ""
         for pl in feat.iter():
             if pl.tag.endswith("}posList") and pl.text:
@@ -84,12 +84,21 @@ def fixorder(pts, cx, cy):
         return [(b, a) for a, b in pts]
     return pts
 
-out, prop = {}, {}
+import os
+REDO = [x for x in open("tools/cal_redo.txt").read().split() if x] if os.path.exists("tools/cal_redo.txt") else []
+try:
+    prop0 = json.load(open("tools/cal_prop.json"))
+except Exception:
+    prop0 = {}
+out, prop = {}, dict(prop0)
 for cid, (lat, lon) in C["emp"].items():
+    if REDO and cid not in REDO:
+        continue
     cx, cy = T.transform(lon, lat)
     rc, ldt, dist = rc_at(lat, lon)
     pc = rc[:14] if rc else None
     hw, hh = W / PXM / 2, HGT / PXM / 2
+    pc = pc if (pc and re.fullmatch(r"\d{7}[A-Z]{2}\d{4}[A-Z]|\d{5}[A-Z]\d{8}", pc)) else (rc[:14] if rc else None)
     bb = (cx - hw, cy - hh, cx + hw, cy + hh)
     P = [(r, fixorder(p, cx, cy)) for r, p in polys(wfs("wfsCP", ["CP.CadastralParcel", "cp:CadastralParcel"], bb), "CP")]
     B = [(r, fixorder(p, cx, cy)) for r, p in polys(wfs("wfsBU", ["BU.Building", "bu:Building"], bb), "BU")]
@@ -158,7 +167,7 @@ for cid, (lat, lon) in C["emp"].items():
     prop[cid] = {"pc": pc, "ldt": ldt, "dist_punto": dist, "parcela": bool(mine_p), "naves_propias": len(own_b),
                  "vecinas": near, "parque_m": round(dd), "ok": ok, "nP": len(P), "nB": len(B)}
     print(cid, pc, len(P), len(B), near[:2], flush=True)
-    time.sleep(0.6)
+    time.sleep(1.5)
 
 try:
     cq = json.load(open("croquis.json"))

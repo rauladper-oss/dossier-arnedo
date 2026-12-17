@@ -158,7 +158,7 @@ function vHome(){
   <div class="row2">${MUNI[MU].z.map(tile).join("")}</div>
   ${rec.length ? `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px"><span class="lbl">Recientes</span>${rec.map(d => `<a class="chip" href="#/e/${d.id}"><span class="dot" style="background:${SEMC[d.sem]}"></span>${esc(d.name.replace(/\s*\(.*\)$/, ""))}</a>`).join("")}</div>` : ""}
   <div class="row2" style="margin-top:12px"><a class="btn" href="#/mis" style="font-size:16px;padding:0 8px">${svg("rev")} Mis revisiones</a><a class="btn" href="tel:112" style="border-color:#c62828;color:#c62828">112 Emergencias</a></div>
-  <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-top:12px;padding:0 4px">${conn}<a href="../" class="muted" style="font-size:14px">Versión anterior ›</a></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-top:12px;padding:0 4px">${conn}<a href="antigua/" class="muted" style="font-size:14px">Versión anterior ›</a></div>
   </div></div>
   <div class="foot">Versión de prueba · no es una publicación oficial del CEIS-Rioja</div>`;
   const q = $("q");
@@ -226,7 +226,7 @@ function loadCq(d){
     if (!v) { b.innerHTML = '<p class="muted">Sin croquis: dibujar en la visita.</p>'; return; }
     b.innerHTML = v.svg; n.textContent = (v.pc ? "Ref. catastral " + v.pc + ". " : "") + "Rojo: la empresa · gris: colindantes · azul: dirección al parque. Fuente: Catastro."; };
   if (CQ) return put();
-  fetch("../croquis.json").then(r => r.json()).then(j => { CQ = j; put(); }).catch(() => { const b = $("cq"); if (b) b.innerHTML = '<p class="muted">Sin conexión.</p>'; });
+  fetch("croquis.json").then(r => r.json()).then(j => { CQ = j; put(); }).catch(() => { const b = $("cq"); if (b) b.innerHTML = '<p class="muted">Sin conexión.</p>'; });
 }
 async function pintaUltRev(d){
   const box = $("ultrev"); if (!box) return;
@@ -561,6 +561,7 @@ document.addEventListener("change", async e => {
 let lastHash = "";
 function render(){
   const h = location.hash.replace(/^#\/?/, ""), p = h.split("/");
+  if (h && !h.includes("/") && !h.includes("=")) { location.replace("#/" + (byId(h) ? "e/" + h : "")); return; }
   if (/access_token=/.test(h)) { history.replaceState(null, "", location.pathname + "#/"); return render(); }
   const same = h === lastHash; lastHash = h;
   R = null; RD = null;

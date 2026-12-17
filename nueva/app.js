@@ -151,7 +151,7 @@ function vHome(){
   <div class="pad">
   <div class="row2 muni" role="group" aria-label="Municipio">${Object.keys(MUNI).map(k => `<button type="button" class="btn ${k === MU ? "blu" : ""}" data-act="muni" data-m="${k}" aria-pressed="${k === MU}">${MUNI[k].n}</button>`).join("")}</div>
   <form class="sbar" id="sform" role="search">${svg("search", "#4a4a4a", 26)}<label for="q" class="sr">Buscar empresa</label><input id="q" placeholder="Buscar empresa…" autocomplete="off"><button class="btn blu sm" style="min-height:48px">Buscar</button></form>
-  <div id="sres"></div>
+  <p class="muted" style="margin:-4px 2px 2px;font-size:15px">Escribe el nombre de la empresa o la calle, por ejemplo «nasika» o «torrecilla».</p><div id="sres"></div>
   <div id="homebody">
   ${pend.map(d => `<a class="alert" href="#/e/${d.id}/r/fin" style="display:flex;gap:10px;align-items:center;margin-bottom:10px">${svg("alert", "#c62828", 28, 2.4)}<span><b style="color:#a11d1d">Revisión sin enviar</b><br><span style="font-size:15px">${esc(d.name)} · Pulsa para enviarla</span></span></a>`).join("")}
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b style="font-size:17px">Polígonos</b><span style="display:flex;gap:10px;font-size:12.5px"><span><b style="color:#c62828">■</b> alto</span><span><b style="color:#f2a516">■</b> medio</span><span><b style="color:#2e7d32">■</b> bajo</span></span></div>
@@ -165,7 +165,9 @@ function vHome(){
   const run = () => {
     const t = q.value.trim().toLowerCase(), box = $("sres"), hb = $("homebody");
     if (!t) { box.innerHTML = ""; hb.hidden = false; return; }
-    const res = D.filter(d => (d.name + " " + d.group + " " + d.addr + " " + MUNI[muniDe(d)].n).toLowerCase().includes(t));
+    const nz = x => String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""), tn = nz(t);
+    const sc = d => { const n = nz(d.name); return (n.startsWith(tn) ? 0 : (" " + n).includes(" " + tn) ? 1 : n.includes(tn) ? 2 : 3) * 2 + (muniDe(d) === MU ? 0 : 1); };
+    const res = D.filter(d => nz(d.name + " " + d.group + " " + d.addr + " " + MUNI[muniDe(d)].n).includes(tn)).sort((x, y) => sc(x) - sc(y));
     hb.hidden = true;
     box.innerHTML = res.length ? `<div style="display:flex;flex-direction:column;gap:8px">${res.map(entCard).join("")}</div>` : `<p class="muted">No hay ninguna empresa con «${esc(q.value)}».</p>`;
   };

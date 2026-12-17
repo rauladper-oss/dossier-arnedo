@@ -175,11 +175,14 @@ function vHome(){
 const entCard = d => `<a class="ent" href="#/e/${d.id}"><span class="bar" style="background:${SEMC[d.sem]}"></span><span style="flex:1"><b>${esc(d.name)}</b><span class="s">${SEML[d.sem]} · ${esc(d.group)}${muniDe(d) !== MU ? " · " + MUNI[muniDe(d)].n : ""}</span></span><span style="font-size:24px;color:#4a4a4a">›</span></a>`;
 
 // ---------- LISTA ----------
-function vZona(z){
+function vZona(z, t){
   setTabs(null);
-  const it = D.filter(d => d.zone === z);
+  const it = D.filter(d => d.zone === z), alt = it.filter(d => d.sem === "ROJO"), res = it.filter(d => d.sem !== "ROJO");
+  const tab = t === "m" || (!t && !alt.length) ? "m" : "a", lst = tab === "a" ? alt : res;
+  const tb = (k, l, n, c, tx = "#fff") => `<a class="ztab${tab === k ? " on" : ""}" href="#/z/${z}${k === "m" ? "/m" : ""}" ${tab === k ? 'aria-current="page"' : ""} style="--c:${c};--t:${tx}"><b>${n}</b><span>${l}</span></a>`;
   app.innerHTML = hdr(ZS[z] ? ZS[z][0] : "Empresas", ["#/", "Inicio"], "blu", ZN[z] ? esc(ZN[z].replace(/^Zona \w+ · /, "")) : "") + `<div class="pad">
-  ${SEMS.map(s => { const g = it.filter(d => d.sem === s); return g.length ? `<div class="zh">${SEML[s]} (${g.length})</div>${g.map(entCard).join("")}` : ""; }).join("")}</div>`;
+  <div class="ztabs" role="tablist">${tb("a", "Riesgo alto", alt.length, "#c62828")}${tb("m", "Medio y bajo", res.length, "#f2a516", "#1a1a1a")}</div>
+  ${lst.length ? (tab === "a" ? lst.map(entCard).join("") : SEMS.filter(s => s !== "ROJO").map(s => { const g = lst.filter(d => d.sem === s); return g.length ? `<div class="zh">${SEML[s]} (${g.length})</div>${g.map(entCard).join("")}` : ""; }).join("")) : `<p class="muted">${tab === "a" ? "No hay empresas de riesgo alto en este polígono." : "No hay empresas de riesgo medio ni bajo en este polígono."}</p>`}</div>`;
 }
 
 // ---------- FICHA ----------
@@ -559,7 +562,7 @@ function render(){
   if (/access_token=/.test(h)) { history.replaceState(null, "", location.pathname + "#/"); return render(); }
   const same = h === lastHash; lastHash = h;
   R = null; RD = null;
-  if (p[0] === "z" && ZS[p[1]]) vZona(p[1]);
+  if (p[0] === "z" && ZS[p[1]]) vZona(p[1], p[2]);
   else if (p[0] === "e" && byId(p[1])) { const d = byId(p[1]); if (p[2] === "r") { vRev(d, p[3]); } else { if (p[2] === "planos") RDp = d; ficha(d, p[2], p[3]); } }
   else if (p[0] === "mis") vMis();
   else vHome();

@@ -102,7 +102,7 @@ async function cargaPerfil(){
   if (!SB) return;
   try {
     const { data } = await SB.auth.getSession(); ses = data.session; perfil = null;
-    if (ses) { const em = (ses.user.email || "").toLowerCase(); const r = await SB.from("autorizados").select("email,rol").eq("email", em).maybeSingle(); perfil = r.data || { email: em, rol: null }; }
+    if (ses) { const em = (ses.user.email || "").toLowerCase(); const r = await SB.from("autorizados").select("email,rol,nombre").eq("email", em).maybeSingle(); perfil = r.data || { email: em, rol: null }; }
   } catch (e) {}
 }
 if (SB) SB.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_IN" || ev === "SIGNED_OUT") setTimeout(() => cargaPerfil().then(render), 0); });
@@ -138,29 +138,35 @@ function setTabs(d, on){
 // ---------- INICIO ----------
 function vHome(){
   setTabs(null);
-  const pend = pendientes(), rec = ls.get("recientes", []).map(byId).filter(Boolean).slice(0, 3);
-  const tile = z => {
-    const it = D.filter(d => d.zone === z); if (!it.length) return "";
-    const c = s => it.filter(d => d.sem === s).length;
-    return `<a class="tile" href="#/z/${z}"><span style="display:flex;align-items:center;gap:8px">${svg("pin", "#1a5c8a", 22)}<b>${ZS[z][0]}</b></span><span class="s">${ZS[z][1]}</span>
-    <span class="rbar">${SEMS.map(s => c(s) ? `<span style="flex:${c(s)};background:${SEMC[s]}"></span>` : "").join("")}</span>
-    <span style="display:flex;justify-content:space-between;font-size:14px"><span><b>${it.length}</b> ${it.length === 1 ? "empresa" : "empresas"}</span><b style="color:#c62828">${c("ROJO")} alto</b></span></a>`;
+  const pend = pendientes();
+  const zs = MUNI[MU].z.filter(z => D.some(d => d.zone === z));
+  const nAlto = D.filter(d => muniDe(d) === MU && d.sem === "ROJO").length, nTot = D.filter(d => muniDe(d) === MU).length;
+  const fl = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC.int}</svg>`;
+  const tile = (z, i) => {
+    const it = D.filter(d => d.zone === z), r = it.filter(d => d.sem === "ROJO").length, mp = (typeof ZMAP !== "undefined" && ZMAP[z]) || "";
+    return `<a class="ht${i < 2 ? " big" : ""}" href="#/z/${z}">${mp ? `<svg class="map" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="${mp}" fill="none" stroke="#f5c518" stroke-width=".6"/></svg>` : ""}
+    <span class="tt"><b>${esc(ZS[z][0])}</b><span class="s">${esc(ZS[z][1])}</span></span>
+    <span class="bt"><span class="n">${it.length}<small>${it.length === 1 ? "empresa" : "empresas"}</small></span>${r ? `<span class="pill" aria-label="${r} de riesgo alto">${fl}${r}</span>` : ""}</span></a>`;
   };
-  const conn = ses ? (miembro() ? `<span><b style="color:#2e7d32">● Conectado</b> · ${esc(perfil.email)}</span>` : `<a href="#/mis"><b style="color:#c62828">● Correo no autorizado</b></a>`) : `<a href="#/mis" style="font-weight:800;color:#1a5c8a">${svg("lock", "#1a5c8a", 18)} Entrar</a>`;
-  app.innerHTML = `<div class="hdr"><div class="home-h"><span class="esc"><img src="${LOGO}" alt="Escudo del CEIS-Rioja"></span><div><div class="sub" style="font-weight:700">CEIS-Rioja · Rioja Baja</div><h1>Empresas ${MUNI[MU].n}</h1><div class="sub">${D.filter(d => muniDe(d) === MU).length} empresas · ${MUNI[MU].z.filter(z => D.some(d => d.zone === z)).length} polígonos</div></div></div></div>
-  <div class="pad">
-  <div class="row2 muni" role="group" aria-label="Municipio">${Object.keys(MUNI).map(k => `<button type="button" class="btn ${k === MU ? "blu" : ""}" data-act="muni" data-m="${k}" aria-pressed="${k === MU}">${MUNI[k].n}</button>`).join("")}</div>
-  <form class="sbar" id="sform" role="search">${svg("search", "#4a4a4a", 26)}<label for="q" class="sr">Buscar empresa</label><input id="q" placeholder="Buscar empresa…" autocomplete="off"><button class="btn blu sm" style="min-height:48px">Buscar</button></form>
-  <p class="muted" style="margin:-4px 2px 2px;font-size:15px">Escribe el nombre de la empresa o la calle, por ejemplo «nasika» o «torrecilla».</p><div id="sres"></div>
+  const nom = perfil && (perfil.nombre || perfil.email);
+  const who = !SB ? "" : ses ? (miembro()
+      ? `<div class="hw"><span class="dt" style="background:#43d36b"></span>${esc(nom)} · ${admin() ? "Administrador" : "Dotación"} · <button type="button" class="lk" data-act="out">Salir</button></div>`
+      : `<div class="hw"><span class="dt" style="background:#ff6b5e"></span>${esc(ses.user.email)} · no autorizado · <button type="button" class="lk" data-act="out">Salir</button></div>`)
+    : `<div class="hw"><span class="dt" style="background:#8fa3bd"></span>No has entrado · <a class="lk" href="#/mis">Entrar</a></div>`;
+  const pl = pend.length ? `<div class="hw pend"><span class="dt" style="background:#ff6b5e"></span><b>${pend.length === 1 ? "1 revisión sin enviar" : pend.length + " revisiones sin enviar"}</b> · ${pend.length === 1 ? esc(pend[0].name.replace(/\s*\(.*\)$/, "")) : "en este aparato"} · <a class="lk" style="color:#ff8a80" href="${pend.length === 1 ? `#/e/${pend[0].id}/r/fin` : "#/mis"}">Enviar ›</a></div>` : "";
+  app.innerHTML = `<div class="hm">
+  <div class="htop"><img src="${LOGO}" alt="Escudo del CEIS-Rioja"><div><div class="k">CEIS-Rioja · ${MU === "calahorra" ? "Parque de Calahorra" : "Parque de Arnedo"}</div><h1>Empresas ${esc(MUNI[MU].n)}</h1></div></div>
+  <div class="hstripe"></div>
+  <div class="hseg" role="group" aria-label="Municipio">${Object.keys(MUNI).map(k => `<button type="button" class="${k === MU ? "on" : ""}" data-act="muni" data-m="${k}" aria-pressed="${k === MU}">${MUNI[k].n}</button>`).join("")}</div>
+  <form class="hsr" id="sform" role="search">${svg("search", "#6b7a8f", 24)}<label for="q" class="sr">Buscar empresa</label><input id="q" placeholder="¿A qué empresa vamos?" autocomplete="off"><button>Buscar</button></form>
+  <div id="sres"></div>
   <div id="homebody">
-  ${pend.map(d => `<a class="alert" href="#/e/${d.id}/r/fin" style="display:flex;gap:10px;align-items:center;margin-bottom:10px">${svg("alert", "#c62828", 28, 2.4)}<span><b style="color:#a11d1d">Revisión sin enviar</b><br><span style="font-size:15px">${esc(d.name)} · Pulsa para enviarla</span></span></a>`).join("")}
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b style="font-size:17px">Polígonos</b><span style="display:flex;gap:10px;font-size:12.5px"><span><b style="color:#c62828">■</b> alto</span><span><b style="color:#f2a516">■</b> medio</span><span><b style="color:#2e7d32">■</b> bajo</span></span></div>
-  <div class="row2">${MUNI[MU].z.map(tile).join("")}</div>
-  ${rec.length ? `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px"><span class="lbl">Recientes</span>${rec.map(d => `<a class="chip" href="#/e/${d.id}"><span class="dot" style="background:${SEMC[d.sem]}"></span>${esc(d.name.replace(/\s*\(.*\)$/, ""))}</a>`).join("")}</div>` : ""}
-  <div class="row2" style="margin-top:12px"><a class="btn" href="#/mis" style="font-size:16px;padding:0 8px">${svg("rev")} Mis revisiones</a><a class="btn" href="tel:112" style="border-color:#c62828;color:#c62828">112 Emergencias</a></div>
-  <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-top:12px;padding:0 4px">${conn}<a href="antigua/" class="muted" style="font-size:14px">Versión anterior ›</a></div>
-  </div></div>
-  <div class="foot">Versión de prueba · no es una publicación oficial del CEIS-Rioja</div>`;
+  <div class="hsh"><b>Polígonos</b><span>${nTot} empresas · <b class="ra">${nAlto} riesgo alto</b></span></div>
+  <div class="hg">${zs.map(tile).join("")}</div>
+  </div>
+  <div class="hfoot">Versión de prueba · no es una publicación oficial del CEIS-Rioja</div>
+  </div>
+  <div class="hbot">${pl}${who}<div class="dock"><a href="#/mis">${svg("rev", "#fff", 22)}Revisiones<span class="bd" id="hbd"${pend.length ? "" : " hidden"}>${pend.length}</span></a><a class="sos" href="tel:112" aria-label="Llamar al 112">${svg("tel", "#fff", 24, 2.4)}112</a></div></div>`;
   const q = $("q");
   const run = () => {
     const t = q.value.trim().toLowerCase(), box = $("sres"), hb = $("homebody");
@@ -169,10 +175,12 @@ function vHome(){
     const sc = d => { const n = nz(d.name); return (n.startsWith(tn) ? 0 : (" " + n).includes(" " + tn) ? 1 : n.includes(tn) ? 2 : 3) * 2 + (muniDe(d) === MU ? 0 : 1); };
     const res = D.filter(d => nz(d.name + " " + d.group + " " + d.addr + " " + MUNI[muniDe(d)].n).includes(tn)).sort((x, y) => sc(x) - sc(y));
     hb.hidden = true;
-    box.innerHTML = res.length ? `<div style="display:flex;flex-direction:column;gap:8px">${res.map(entCard).join("")}</div>` : `<p class="muted">No hay ninguna empresa con «${esc(q.value)}».</p>`;
+    box.innerHTML = res.length ? `<div style="display:flex;flex-direction:column;gap:8px">${res.map(entCard).join("")}</div>` : `<p class="hmut">No hay ninguna empresa con «${esc(q.value)}». Prueba con parte del nombre o con la calle.</p>`;
   };
   q.addEventListener("input", run);
   $("sform").addEventListener("submit", e => { e.preventDefault(); run(); q.blur(); });
+  if (SB && ses && admin()) Promise.all([SB.from("revisiones").select("id", { count: "exact", head: true }).eq("estado", "pendiente"), SB.from("planos").select("id", { count: "exact", head: true }).eq("estado", "pendiente")])
+    .then(([a, b]) => { const n = pend.length + (a.count || 0) + (b.count || 0), el = $("hbd"); if (el && n) { el.textContent = n; el.hidden = false; } }).catch(() => {});
 }
 const entCard = d => `<a class="ent" href="#/e/${d.id}"><span class="bar" style="background:${SEMC[d.sem]}"></span><span style="flex:1"><b>${esc(d.name)}</b><span class="s">${SEML[d.sem]} · ${esc(d.group)}${muniDe(d) !== MU ? " · " + MUNI[muniDe(d)].n : ""}</span></span><span style="font-size:24px;color:#4a4a4a">›</span></a>`;
 

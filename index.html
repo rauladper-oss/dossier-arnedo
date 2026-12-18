@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#c62828">
+<meta name="theme-color" content="#0b1f3a">
 <title>Empresas Arnedo y Calahorra · CEIS-Rioja</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -95,6 +95,21 @@ pre.rp{white-space:pre-wrap;font:14px/1.45 Inter,sans-serif;background:#f6f8fa;p
 .sr{position:absolute;left:-9999px}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;z-index:60;font-weight:700}
 .ztabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:sticky;top:0;z-index:5;background:var(--bg,#f1f3f5);padding:4px 0 6px}.ztab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:64px;border-radius:12px;border:3px solid var(--c);background:#fff;color:#1a1a1a;text-decoration:none;font-size:17px;font-weight:800}.ztab b{font-size:24px;color:var(--c)}.ztab.on{background:var(--c);color:var(--t)}.ztab.on b{color:var(--t)}
+
+/* Identidad: franja del escudo; inicio en azul institucional, resto híbrido */
+.hdr,.hdr.blu,.hdr.ink{background:#0b1f3a;position:relative;padding-bottom:18px}
+.hdr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#c62828 0 50%,#f5c518 50% 100%)}
+.tabs{background:#0b1f3a;border-color:#0b1f3a}.tabs a{color:#b9c6d8}.tabs a.on{background:#1d3a66;color:#f5c518}
+.btn.blu{background:#c62828;border-color:#c62828}
+body.th-azul,body.th-azul #app{background:#0b1f3a;color:#f2f5f9}
+body.th-azul .hdr{border-bottom:1px solid #24406b}
+body.th-azul .sbar,body.th-azul .tile,body.th-azul .ent,body.th-azul .card,body.th-azul .chip{background:#13294b;box-shadow:none;border:1px solid #24406b;color:#f2f5f9}
+body.th-azul .sbar input{color:#fff}body.th-azul .sbar input::placeholder{color:#8fa3bd}body.th-azul .sbar svg{stroke:#a9b8cc}
+body.th-azul .btn{background:#13294b;border-color:#3a5a88;color:#fff}body.th-azul .btn.blu{background:#c62828;border-color:#c62828}
+body.th-azul .alert{background:#3a1519;border-color:#e05555;color:#f2f5f9}body.th-azul .alert b{color:#ff8a80!important}
+body.th-azul .rbar{background:#24406b}body.th-azul .lbl,body.th-azul .muted,body.th-azul .foot,body.th-azul .tile .s,body.th-azul .ent span.s,body.th-azul .zh{color:#a9b8cc}
+body.th-azul a[href="#/mis"][style*="1a5c8a"]{color:#7fb3ee!important}
+body.th-azul .tile svg{stroke:#f5c518}body.th-azul .btn[href^="tel"]{color:#ff8a80!important;border-color:#e05555!important}
 </style>
 </head>
 <body>

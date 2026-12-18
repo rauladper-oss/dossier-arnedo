@@ -372,6 +372,7 @@ async function enviar(b){
     if (error) throw error;
     avisa("revisiones", id, d.name);
     ls.set("sent:" + d.id, Date.now() + 1000);
+    document.body.className = "th-hib";
     app.innerHTML = hdr("Empresas " + MUNI[muniDe(d)].n) + `<div class="pad" style="align-items:center;text-align:center;padding-top:30px">
     <div style="width:120px;height:120px;border-radius:60px;background:#2e7d32;display:flex;align-items:center;justify-content:center">${svg("check", "#fff", 70, 2.8)}</div>
     <b style="font-size:27px;line-height:1.2">Revisión enviada al parque</b>
@@ -565,6 +566,7 @@ function render(){
   if (/access_token=/.test(h)) { history.replaceState(null, "", location.pathname + "#/"); return render(); }
   const same = h === lastHash; lastHash = h;
   R = null; RD = null;
+  document.body.className = ((p[0] === "z" && ZS[p[1]]) || (p[0] === "e" && byId(p[1])) || p[0] === "mis") ? "th-hib" : "th-azul";
   if (p[0] === "z" && ZS[p[1]]) vZona(p[1], p[2]);
   else if (p[0] === "e" && byId(p[1])) { const d = byId(p[1]); if (p[2] === "r") { vRev(d, p[3]); } else { if (p[2] === "planos") RDp = d; ficha(d, p[2], p[3]); } }
   else if (p[0] === "mis") vMis();

@@ -570,7 +570,7 @@ document.addEventListener("change", async e => {
 let lastHash = "";
 function render(){
   const h = location.hash.replace(/^#\/?/, ""), p = h.split("/");
-  if (h && !h.includes("/") && !h.includes("=")) { location.replace("#/" + (byId(h) ? "e/" + h : "")); return; }
+  if (h && h !== "mis" && !h.includes("/") && !h.includes("=")) { location.replace("#/" + (byId(h) ? "e/" + h : "")); return; }
   if (/access_token=/.test(h)) { history.replaceState(null, "", location.pathname + "#/"); return render(); }
   const same = h === lastHash; lastHash = h;
   R = null; RD = null;

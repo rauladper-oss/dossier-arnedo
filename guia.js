@@ -8,6 +8,7 @@ const P = {4:[["user-star","Mando","#1a5c8a",["Refuerzo pedido <b>desde la salid
 8:{a:[["user-star","Mando A","#1a5c8a",["Jefe de intervención y PMA"]],["user-shield","Mando B","#1a5c8a",["Acceso: aire, SOS y estructura"]],["users","Bomberos 1 y 2","#c62828",["Ataque o búsqueda"]],["lifebuoy","Bomberos 3 y 4","#c62828",["<b>SOS</b> en el acceso, sin otra tarea"]],["firetruck","Conductores","#7a5200",["1: bomba · 2: hidrante"]]],
 b:[["user-star","Mando A","#1a5c8a",["PMA y más medios"]],["user-shield","Mando B","#1a5c8a",["Colindantes: medianeras y cubierta"]],["users","Bomberos 1 y 2","#c62828",["Líneas exteriores"]],["firetruck","Bomberos 3 y 4","#c62828",["<b>Escala</b>: uno en cesta, otro en base"]],["droplet","Conductores","#7a5200",["1: bomba · 2: hidrante"]]]}};
 let n = 4, op = "a", sf = "", at = null;
+const Q45 = 250, Q70 = 500, AG = {tipo: "ext", a: "", m: "", t: "alta", l: "", h: "", f: 10};
 const who = a => a.map(([i, t, c, l]) => `<div class="gc" style="--c:${c}"><div class="gi">${ic(i, 40)}</div><div><b>${t}</b>${li(l)}</div></div>`).join("");
 const seg = (k, v, o) => `<div class="gseg" role="group">${o.map(([x, l]) => `<button type="button" data-g="${k}" data-v="${x}" aria-pressed="${String(v) === String(x)}">${l}</button>`).join("")}</div>`;
 const big = (i, t, s, c, l) => `<div class="gb" style="--c:${c}"><div class="gh">${ic(i, 44)}<div><b>${t}</b><span>${s}</span></div></div>${li(l)}</div>`;
@@ -15,7 +16,16 @@ const V = {
  puestos: () => seg("n", n, [[4, "Somos 4"], [8, "Somos 8"]]) + (n === 4 ? who(P[4]) + `<div class="alert"><b>Escala o línea, no las dos.</b> Con 4 no hay equipo SOS real.</div>` : seg("op", op, [["a", "Interior con SOS"], ["b", "Exterior con escala"]]) + who(P[8][op]) + `<div class="alert"><b>Para las dos cosas, tercera dotación.</b></div>`),
  entrar: () => big("flame", "ATAQUE RÁPIDO", "Fuego incipiente", "#2e7d32", ["Foco pequeño y localizado","Salida siempre a la vista","Línea cargada. Si no cede, fuera"]) + big("lifebuoy", "EXCEPCIÓN", "Víctima dentro", "#a85f00", ["Se sabe quién falta y dónde","Puede seguir con vida","La estructura aguanta"]) + big("building-warehouse", "NO SE ENTRA A EXTINGUIR", "Fuego desarrollado", "#c62828", ["Llama generalizada o panel ardiendo","Cubierta o estanterías afectadas","Primero, proteger la nave de al lado"]) + `<a class="btn red" href="#/guia/retirada${sf}">Ver señales de retirada</a>`,
  retirada: () => `<div class="gg">${[["line-dashed","Líneas negras en lo alto del panel"],["layers-subtract","Paneles que se abren o abomban"],["droplets","Goteo o material ardiendo en la base"],["flame","Llamas pulsantes"],["volume","Ruido de metal"],["building-warehouse","Estructura que se mueve"],["wind","Cambio brusco del humo"]].map(([i, t]) => `<div class="gs">${ic(i, 46)}<b>${t}</b></div>`).join("")}</div><div class="alert"><b>El panel puede caer sin avisar.</b> Los de dentro pueden no ver las señales: vigila alguien desde fuera.</div>`,
- agua: () => `<div class="card gf"><label>Metros cuadrados ardiendo<input id="ga" type="number" inputmode="numeric" min="0" placeholder="Ej. 200"></label><label>Metros de muro que proteger<input id="gm" type="number" inputmode="numeric" min="0" placeholder="Ej. 20"></label><label>Litros de la cisterna<input id="gl" type="number" inputmode="numeric" min="0" placeholder="Los de tu BUP"></label><label>Carga térmica<select id="gt"><option value="3">Alta</option><option value="2">Normal</option></select></label></div><div class="gres" id="gr" aria-live="polite"></div><p class="muted">Orientativo: 3 o 2 l/min por m² y 30 l/min por metro de muro. Criterio francés para grandes almacenes con fuego desarrollado.</p>`,
+ agua: () => { const v = k => AG[k] === "" ? "" : AG[k];
+  return seg("tipo", AG.tipo, [["int", "Interior (ofensivo)"], ["ext", "Exterior / nave grande"]]) + seg("n", n, [[4, "Somos 4"], [8, "Somos 8"]]) +
+  `<div class="card gf"><label>Metros cuadrados ardiendo<input id="ga" type="number" inputmode="numeric" min="0" placeholder="Ej. 200" value="${v("a")}"></label>
+  <label>Metros de fachada o medianera que proteger<input id="gm" type="number" inputmode="numeric" min="0" placeholder="Nave de al lado. Ej. 20" value="${v("m")}"></label>
+  <label>Carga térmica<select id="gt"><option value="alta"${AG.t === "alta" ? " selected" : ""}>Alta</option><option value="normal"${AG.t === "normal" ? " selected" : ""}>Normal</option></select></label>
+  <label>Litros de la cisterna<input id="gl" type="number" inputmode="numeric" min="0" placeholder="Los de tu BUP" value="${v("l")}"></label>
+  <label>Hidrante (l/min, vacío si no hay)<input id="gh" type="number" inputmode="numeric" min="0" placeholder="Ej. 1000" value="${v("h")}"></label>
+  <label>El refuerzo llega en (min)<input id="gf" type="number" inputmode="numeric" min="0" value="${v("f")}"></label></div>
+  <p class="muted"><b>Carga alta:</b> caucho, plástico, espuma, calzado, palés. <b>Normal:</b> metal, maquinaria, poco almacén.</p><div class="gres" id="gr" aria-live="polite"></div>
+  <p class="muted">Orientativo. Interior: 4 l/min/m² (6 con carga alta), Grimwood. Exterior: 2 l/min/m² (3 con carga alta) y 30 l/min por metro de fachada, criterio francés. Líneas calculadas con ${Q45} l/min por línea de 45 y ${Q70} por lanza de 500: <b>valores provisionales, pendientes de confirmar por la jefatura</b>.</p>`; },
  humo: () => big("cloud-up", "Exutorios", "Solo con orden del mando", "#5a4a8a", ["Línea cargada antes de abrir","Abrir arriba, sobre el foco","Nunca contra el viento","No meter líneas por la salida de humo"]) + big("bolt", "Cortes", "Luz, gas y depósitos", "#a85f00", ["Cortar solo desde sitio seguro","Placas solares: siguen con tensión de día"]),
  visita: () => `<div class="gg">${[["road","Accesos: ancho y altura"],["firetruck","Dónde va el BUP y la escala"],["fire-hydrant","Hidrante y otro alternativo"],["building-warehouse","Estructura, panel y naves pegadas"],["cloud-up","Exutorios: dónde está el mando"],["bolt","Cortes de luz y gas"],["flask","Productos y n.º ONU"],["phone-call","Contacto 24 h"]].map(([i, t]) => `<div class="gs v">${ic(i, 46)}<b>${t}</b></div>`).join("")}</div>`
 };
@@ -23,7 +33,25 @@ return { ic, view(app, hdr, k, id, nom){
   sf = id ? "/" + id : ""; at = () => this.view(app, hdr, k, id, nom);
   const t = T.find(x => x[0] === k), casa = id ? [`#/e/${id}/int`, nom] : ["#/", "Inicio"];
   app.innerHTML = hdr(t ? t[2] : "Guía rápida", t ? [`#/guia/menu${sf}`, "Guía"] : casa) + `<div class="pad"><div class="gdr">BORRADOR · sin validar por la jefatura</div>${t ? V[k]() + (k === "visita" && id ? `<a class="btn blu" href="#/e/${id}/r/0">Empezar la revisión</a>` : "") : `<div class="gg">${T.map(([a, i, b, s, c]) => `<a class="gt" style="--c:${c}" href="#/guia/${a}${sf}">${ic(i, 50)}<b>${b}</b><span>${s}</span></a>`).join("")}</div>`}</div>`;
-  app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { if (b.dataset.g === "n") n = +b.dataset.v; else op = b.dataset.v; at(); });
-  if (k === "agua") { const g = x => Math.max(0, +document.getElementById(x).value || 0), f = () => { const q = g("ga") * g("gt") + g("gm") * 30, l = g("gl"), m = q ? l / q : 0; document.getElementById("gr").innerHTML = q ? `<b>${q.toLocaleString("es-ES", {useGrouping:"always"})} l/min</b><span>${l ? `La cisterna dura <b class="${m < 10 ? "ma" : ""}">${m < 1 ? "menos de 1" : Math.floor(m)} min</b>${m < 10 ? " · el refuerzo tarda 10" : ""}` : "Pon los litros para ver los minutos"}</span>` : `<span>Rellena los metros</span>`; }; app.querySelectorAll("input,select").forEach(e => e.oninput = f); f(); }
+  app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { const g = b.dataset.g; if (g === "n") n = +b.dataset.v; else if (g === "tipo") AG.tipo = b.dataset.v; else op = b.dataset.v; at(); });
+  if (k === "agua") { const E = x => document.getElementById(x), g = x => Math.max(0, +E(x).value || 0), fmt = x => Math.round(x).toLocaleString("es-ES", {useGrouping: "always"});
+    const f = () => {
+      AG.a = E("ga").value; AG.m = E("gm").value; AG.t = E("gt").value; AG.l = E("gl").value; AG.h = E("gh").value; AG.f = E("gf").value;
+      const ext = AG.tipo === "ext", r = ext ? (AG.t === "alta" ? 3 : 2) : (AG.t === "alta" ? 6 : 4);
+      const A = g("ga"), M = g("gm"), L = g("gl"), H = g("gh"), F = g("gf"), q = A * r + M * 30;
+      let o = "";
+      if (q) {
+        const l45 = Math.ceil(q / Q45), l70 = Math.ceil(q / Q70), puedo = n === 4 ? 1 : (ext ? 2 : 1);
+        const nl = ext ? Math.min(l45, l70) : l45;
+        o += `<b>${fmt(q)} l/min</b><span>${ext ? `${l70} lanza${l70 > 1 ? "s" : ""} de 500 o ${l45} línea${l45 > 1 ? "s" : ""} de 45` : `${l45} línea${l45 > 1 ? "s" : ""} de 45`}</span>`;
+        if (nl > puedo) o += `<span class="ma"><br>Somos ${n}: podéis llevar ${puedo} línea${puedo > 1 ? "s" : ""}. Faltan manos, pide refuerzo</span>`;
+        if (H && H >= q) o += `<span><br>El hidrante da para todo: <b>se puede mantener</b></span>`;
+        else if (L) { const m = L / (q - H); o += `<span><br>${H ? "Con el hidrante, la" : "La"} cisterna dura <b class="${m < F ? "ma" : ""}">${m < 1 ? "menos de 1" : Math.floor(m)} min</b>${m < F ? ` · el refuerzo tarda ${F}` : ""}</span>`; }
+        else o += `<span><br>Pon los litros para ver los minutos</span>`;
+      } else o += `<span>Rellena los metros</span>`;
+      if (L && F) { const cap = (L / F + H - M * 30) / r; o += `<span><br><br>Con lo que llevas, hasta que llegue el refuerzo, controlas como mucho <b>${cap > 0 ? fmt(cap) : 0} m²</b>${M ? " protegiendo la fachada" : ""}</span>`; }
+      E("gr").innerHTML = o;
+    };
+    app.querySelectorAll("input,select").forEach(e => e.oninput = f); f(); }
 }};
 })();

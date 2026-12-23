@@ -217,6 +217,7 @@ function vEmp(d){
     ${i === 0 ? (tn ? `<a class="btn" href="tel:${tn}">${svg("tel")} Llamar</a>` : `<span class="btn" style="opacity:.5">Sin teléfono</span>`) : `<a class="btn" href="${esc(r.loc)}" target="_blank" rel="noopener">Mapa</a>`}</div>`).join("")}
   ${rts[0] ? `<div class="row2"><a class="btn sm" href="${esc(rts[0].alt)}" target="_blank" rel="noopener">Rutas alternativas</a><a class="btn sm" href="${esc(rts[0].loc)}" target="_blank" rel="noopener">Ver en el mapa</a></div>` : ""}
   <p class="muted" style="margin:-4px 0 0">Teléfono de oficina (no 24 h): ${rich(d.tel)}. Las rutas son de turismo: validar gálibo y giro del camión.${muniDe(d) === "calahorra" ? " Primera ruta desde el parque de Calahorra; la otra, desde Arnedo." : ""}</p>
+  ${VIENTO.html(d)}
   <div id="ultrev"></div>
   <details class="card" id="dcq"><summary>Croquis (Catastro)</summary><div class="cq" id="cq"><p class="muted">Cargando…</p></div><p class="muted" id="cqn"></p></details>
   <details class="card"><summary>Ficha de la empresa</summary><p>${rich(d.datos)}</p><p><b>Materiales confirmados:</b> ${rich(d.matC)}</p><p><b>Probables:</b> ${rich(d.matI)}</p></details>
@@ -264,6 +265,7 @@ function vInt(d){
   setTabs(d, "int");
   app.innerHTML = fhdr(d) + `<div class="pad">
   <a class="btn big gbt" href="#/guia/menu/${d.id}">${GUIA.ic("checklist", 32)}Guía rápida</a>
+  ${VIENTO.html(d)}
   <div class="warn"><b style="font-size:17px">Viento y propagación</b>${ul(d.prop)}<details><summary style="font-weight:700;cursor:pointer">Viento en ${MUNI[muniDe(d)].n} y criterio general</summary>${ul(genvDe(d))}</details></div>
   <div class="alert"><b style="font-size:17px">Peligros principales</b>${ul(d.pel)}</div>
   <b class="h2">Materiales y cómo atacarlos</b>

@@ -27,10 +27,18 @@ async function coords(d){
 }
 
 function brujula(dir, col){
-  const to = dir + 180;
-  return `<svg width="96" height="96" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46" fill="#fff" stroke="#0b1f3a" stroke-width="3"/>
-  ${[["N",0],["E",90],["S",180],["O",270]].map(([t, a]) => `<text x="${38 * Math.sin(a * Math.PI / 180)}" y="${-38 * Math.cos(a * Math.PI / 180) + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#0b1f3a">${t}</text>`).join("")}
-  <g transform="rotate(${to})"><path d="M0 -30 L11 -8 L4 -10 L4 26 L-4 26 L-4 -10 L-11 -8 Z" fill="${col}"/></g></svg>`;
+  const to = dir + 180, P = Math.PI / 180, pt = (a, r) => `${(r * Math.sin(a * P)).toFixed(1)},${(-r * Math.cos(a * P)).toFixed(1)}`;
+  let t = "";
+  for (let a = 0; a < 360; a += 5) { const L = a % 45 === 0 ? 8 : a % 15 === 0 ? 5 : 3;
+    t += `<line x1="${(56 * Math.sin(a * P)).toFixed(1)}" y1="${(-56 * Math.cos(a * P)).toFixed(1)}" x2="${((56 - L) * Math.sin(a * P)).toFixed(1)}" y2="${(-(56 - L) * Math.cos(a * P)).toFixed(1)}" stroke="#0b1f3a" stroke-width="${a % 45 === 0 ? 2 : 1}"/>`; }
+  const rosa = [0, 90, 180, 270].map(a => `<polygon points="0,0 ${pt(a - 8, 14)} ${pt(a, 34)}" fill="#0b1f3a" opacity=".18"/><polygon points="0,0 ${pt(a + 8, 14)} ${pt(a, 34)}" fill="#0b1f3a" opacity=".32"/>`).join("")
+    + [45, 135, 225, 315].map(a => `<polygon points="0,0 ${pt(a - 10, 9)} ${pt(a, 24)} ${pt(a + 10, 9)}" fill="#0b1f3a" opacity=".14"/>`).join("");
+  const let_ = [["N",0,15,"#c62828"],["E",90,13,"#0b1f3a"],["S",180,13,"#0b1f3a"],["O",270,13,"#0b1f3a"],["NE",45,9,"#55657a"],["SE",135,9,"#55657a"],["SO",225,9,"#55657a"],["NO",315,9,"#55657a"]]
+    .map(([l, a, f, c]) => `<text x="${(40 * Math.sin(a * P)).toFixed(1)}" y="${(-40 * Math.cos(a * P) + f * .36).toFixed(1)}" text-anchor="middle" font-size="${f}" font-weight="800" fill="${c}">${l}</text>`).join("");
+  return `<svg width="120" height="120" viewBox="-62 -62 124 124" role="img" aria-label="Brújula: el viento va hacia ${Math.round(to % 360)}°">
+  <circle r="60" fill="#0b1f3a"/><circle r="57" fill="#f7f4ea"/>${t}<circle r="47" fill="none" stroke="#0b1f3a" stroke-width=".6"/>${rosa}${let_}
+  <g transform="rotate(${to})"><path d="M0 -46 L9 -20 L3 -22 L3 30 L0 34 L-3 30 L-3 -22 L-9 -20 Z" fill="${col}" stroke="#fff" stroke-width="1.2"/></g>
+  <circle r="5" fill="#0b1f3a"/><circle r="2" fill="#f5c518"/><path d="M-6 -60 L6 -60 L0 -52 Z" fill="#c62828"/></svg>`;
 }
 
 function pinta(box, w, g, viejo){

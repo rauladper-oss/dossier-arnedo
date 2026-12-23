@@ -201,6 +201,7 @@ function ficha(d, tab, rest){
   const rec = ls.get("recientes", []).filter(x => x !== d.id); rec.unshift(d.id); ls.set("recientes", rec.slice(0, 6));
   if (tab === "int") return vInt(d);
   if (tab === "planos") return vPlanos(d);
+  if (tab === "mapa") { setTabs(d, "emp"); return MAPA.view(app, fhdr(d), d, esc); }
   if (tab === "r") return vRev(d, rest);
   return vEmp(d);
 }
@@ -218,7 +219,8 @@ function vEmp(d){
   ${(() => { const locs = [...new Map(rts.filter(r => r.loc).map(r => [r.loc, r.label.replace(/\s*·?\s*desde .*$/, "")])).entries()];
     const tb = tn ? `<a class="btn" href="tel:${tn}">${svg("tel")} Llamar</a>` : `<span class="btn" style="opacity:.5">Sin teléfono</span>`;
     const mb = ([u, l]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Ver en el mapa${locs.length > 1 && l ? " · " + esc(l) : ""}</a>`;
-    return locs.length > 1 ? `<div class="row2">${locs.map(mb).join("")}</div><div class="row2">${tb}</div>` : `<div class="row2">${tb}${locs[0] ? mb(locs[0]) : ""}</div>`; })()}
+    const vm = `<a class="btn blu" href="#/e/${d.id}/mapa">Mapa y viento</a>`;
+    return locs.length > 1 ? `<div class="row2">${locs.map(mb).join("")}</div><div class="row2">${tb}${vm}</div>` : `<div class="row2">${tb}${vm}</div>`; })()}
   <p class="muted" style="margin:-4px 0 0">Teléfono de oficina (no 24 h): ${rich(d.tel)}. Las rutas son de turismo: validar gálibo y giro del camión.${muniDe(d) === "calahorra" ? " Primera ruta desde el parque de Calahorra; la otra, desde Arnedo." : ""}</p>
   ${VIENTO.html(d)}
   <div id="ultrev"></div>
@@ -269,6 +271,7 @@ function vInt(d){
   app.innerHTML = fhdr(d) + `<div class="pad">
   <a class="btn big gbt" href="#/guia/menu/${d.id}">${GUIA.ic("checklist", 32)}Guía rápida</a>
   ${VIENTO.html(d)}
+  <a class="btn blu" href="#/e/${d.id}/mapa" style="margin-top:-4px">Ver el viento sobre el mapa</a>
   <div class="warn"><b style="font-size:17px">Viento y propagación</b>${ul(d.prop)}<details><summary style="font-weight:700;cursor:pointer">Viento en ${MUNI[muniDe(d)].n} y criterio general</summary>${ul(genvDe(d))}</details></div>
   <div class="alert"><b style="font-size:17px">Peligros principales</b>${ul(d.pel)}</div>
   <b class="h2">Materiales y cómo atacarlos</b>

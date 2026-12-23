@@ -1,5 +1,5 @@
-const C = "dossier-v16c";
-const FILES = ["./", "index.html", "croquis.json", "manifest.json", "icon-192.png", "icon-512.png", "supabase.js", "guia.js", "app.js", "data.js", "data-cal.js", "zmaps.js", "viento.js"];
+const C = "dossier-v17";
+const FILES = ["./", "index.html", "croquis.json", "manifest.json", "icon-192.png", "icon-512.png", "supabase.js", "guia.js", "app.js", "data.js", "data-cal.js", "zmaps.js", "viento.js", "mapa.js", "lib/leaflet.js", "lib/leaflet.css"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {

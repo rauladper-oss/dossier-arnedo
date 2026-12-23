@@ -23,10 +23,27 @@ async function coords(d){
       if (x && y) { const g = {lat: +y[1], lon: +x[1], src: "parcela"}; ls("geo:" + d.id, g); return g; }
     }
   } catch (e) {}
+  try {
+    const q = String(d.addr || "").replace(/<[^>]+>/g, "").replace(/\s*·\s*/g, ", ") + ", La Rioja";
+    const j = await tout(fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=es&q=${encodeURIComponent(q)}`).then(r => r.json()), 6000);
+    if (j && j[0]) { const z = ZC[d.zone] || ZC.F, g = {lat: +j[0].lat, lon: +j[0].lon, src: "dirección"};
+      if (Math.abs(g.lat - z[0]) < .05 && Math.abs(g.lon - z[1]) < .05) { ls("geo:" + d.id, g); return g; } }
+  } catch (e) {}
   const z = ZC[d.zone] || ZC.F; return {lat: z[0], lon: z[1], src: "polígono"};
 }
+const fija = (d, lat, lon) => ls("geo:" + d.id, {lat, lon, src: "marcada"});
+async function viento(d, forzar){
+  const g = await coords(d), k = "wind:" + d.id, viejo = ls(k);
+  if (viejo && !forzar && Date.now() - viejo._at < 5 * 60e3) return {w: viejo, g};
+  try {
+    const u = `https://api.open-meteo.com/v1/forecast?latitude=${g.lat.toFixed(4)}&longitude=${g.lon.toFixed(4)}&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=wind_speed_10m,wind_direction_10m&forecast_hours=4&wind_speed_unit=kmh&timezone=Europe%2FMadrid`;
+    const w = await tout(fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), 8000);
+    w._at = Date.now(); ls(k, w); return {w, g};
+  } catch (e) { if (viejo) return {w: viejo, g, viejo: true}; throw e; }
+}
+const DONDE = {parcela: "en la parcela", "dirección": "en la dirección", marcada: "en el punto marcado", "polígono": "en el centro del polígono"};
 
-function brujula(dir, col){
+function brujula(dir, col, fijo){
   const to = dir + 180, P = Math.PI / 180, pt = (a, r) => `${(r * Math.sin(a * P)).toFixed(1)},${(-r * Math.cos(a * P)).toFixed(1)}`;
   let t = "";
   for (let a = 0; a < 360; a += 5) { const L = a % 45 === 0 ? 8 : a % 15 === 0 ? 5 : 3;
@@ -36,9 +53,9 @@ function brujula(dir, col){
   const let_ = [["N",0,15,"#c62828"],["E",90,13,"#0b1f3a"],["S",180,13,"#0b1f3a"],["O",270,13,"#0b1f3a"],["NE",45,9,"#55657a"],["SE",135,9,"#55657a"],["SO",225,9,"#55657a"],["NO",315,9,"#55657a"]]
     .map(([l, a, f, c]) => `<text x="${(40 * Math.sin(a * P)).toFixed(1)}" y="${(-40 * Math.cos(a * P) + f * .36).toFixed(1)}" text-anchor="middle" font-size="${f}" font-weight="800" fill="${c}">${l}</text>`).join("");
   return `<svg width="120" height="120" viewBox="-62 -62 124 124" role="img" aria-label="Brújula: el viento va hacia ${Math.round(to % 360)}°">
-  <circle r="60" fill="#0b1f3a"/><g class="wrot" style="transform:rotate(${GIRO.on && GIRO.h != null ? -GIRO.h : 0}deg)"><circle r="57" fill="#f7f4ea"/>${t}<circle r="47" fill="none" stroke="#0b1f3a" stroke-width=".6"/>${rosa}${let_}
+  <circle r="60" fill="#0b1f3a"/><g class="wrot" style="transform:rotate(${!fijo && GIRO.on && GIRO.h != null ? -GIRO.h : 0}deg)"><circle r="57" fill="#f7f4ea"/>${t}<circle r="47" fill="none" stroke="#0b1f3a" stroke-width=".6"/>${rosa}${let_}
   <g transform="rotate(${to})"><path d="M0 -46 L9 -20 L3 -22 L3 30 L0 34 L-3 30 L-3 -22 L-9 -20 Z" fill="${col}" stroke="#fff" stroke-width="1.2"/></g></g>
-  <circle r="5" fill="#0b1f3a"/><circle r="2" fill="#f5c518"/>${GIRO.on ? `<path d="M-7 -62 L7 -62 L0 -51 Z" fill="#f5c518" stroke="#0b1f3a" stroke-width="1"/>` : ""}</svg>`;
+  <circle r="5" fill="#0b1f3a"/><circle r="2" fill="#f5c518"/>${!fijo && GIRO.on ? `<path d="M-7 -62 L7 -62 L0 -51 Z" fill="#f5c518" stroke="#0b1f3a" stroke-width="1"/>` : ""}</svg>`;
 }
 
 function pinta(box, w, g, viejo){
@@ -57,7 +74,7 @@ function pinta(box, w, g, viejo){
     ${nivel !== "bajo" ? `<div class="wal" style="background:${col}">${nivel === "alto" ? "Viento fuerte: propagación rápida a las naves a sotavento. Protege primero esas." : "Viento moderado: vigila la nave hacia donde va el humo."}</div>` : ""}
     ${giro ? `<div class="wal" style="background:#5a4a8a">Cambio de dirección en las próximas horas</div>` : ""}
     ${prox.length ? `<div class="wpx">${prox.map(i => `<span>${hm(h.time[i])}<b>${Math.round(h.wind_speed_10m[i])}</b><i style="display:inline-block;transform:rotate(${h.wind_direction_10m[i] + 180}deg)">↑</i> del ${r8(h.wind_direction_10m[i])}</span>`).join("")}</div>` : ""}
-    <p class="muted wft">${viejo ? "<b>Sin conexión.</b> Dato guardado de las " : "Actualizado a las "}${hm(w._at)} · modelo Open-Meteo, a 10 m, ${g.src === "parcela" ? "en la parcela" : "en el centro del polígono"}. Orientativo: manda lo que ves en el humo. <a href="#" data-wr>Actualizar</a></p>`;
+    <p class="muted wft">${viejo ? "<b>Sin conexión.</b> Dato guardado de las " : "Actualizado a las "}${hm(w._at)} · modelo Open-Meteo, a 10 m, ${DONDE[g.src] || ""}. Orientativo: manda lo que ves en el humo. <a href="#" data-wr>Actualizar</a></p>`;
   const bg = box.querySelector("[data-wg]"); if (bg) bg.onclick = () => GIRO.on ? para() : activa();
   aplica();
   const b = box.querySelector("[data-wr]"); if (b) b.onclick = e => { e.preventDefault(); carga(box.dataset.id, true); };
@@ -99,20 +116,11 @@ if (SOPORTA && ls("giro") && !(typeof DeviceOrientationEvent.requestPermission =
 let D0 = null;
 async function carga(id, forzar){
   const box = document.getElementById("wind"); if (!box || box.dataset.id !== id || !D0) return;
-  const d = D0, g = await coords(d), k = "wind:" + d.id, viejo = ls(k);
-  if (viejo && !forzar && Date.now() - viejo._at < 5 * 60e3) return pinta(box, viejo, g);
-  try {
-    const u = `https://api.open-meteo.com/v1/forecast?latitude=${g.lat.toFixed(4)}&longitude=${g.lon.toFixed(4)}&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=wind_speed_10m,wind_direction_10m&forecast_hours=4&wind_speed_unit=kmh&timezone=Europe%2FMadrid`;
-    const w = await tout(fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), 8000);
-    w._at = Date.now(); ls(k, w);
-    if (document.getElementById("wind") === box) pinta(box, w, g);
-  } catch (e) {
-    if (viejo) pinta(box, viejo, g, true);
-    else box.innerHTML = `<p class="muted">Sin conexión: no se puede ver el viento ahora. Mira el humo y una bandera o un árbol. <a href="#" data-wr>Reintentar</a></p>`, box.querySelector("[data-wr]").onclick = e => { e.preventDefault(); carga(id, true); };
-  }
+  try { const {w, g, viejo} = await viento(D0, forzar); if (document.getElementById("wind") === box) pinta(box, w, g, viejo); }
+  catch (e) { box.innerHTML = `<p class="muted">Sin conexión: no se puede ver el viento ahora. Mira el humo y una bandera o un árbol. <a href="#" data-wr>Reintentar</a></p>`; box.querySelector("[data-wr]").onclick = ev => { ev.preventDefault(); carga(id, true); }; }
 }
 
-return { html(d){
+return { viento, coords, fija, brujula, r8, NOM, DONDE, html(d){
   D0 = d; setTimeout(() => carga(d.id), 0);
   clearInterval(timer); timer = setInterval(() => { if (document.getElementById("wind")) carga(d.id, true); else clearInterval(timer); }, 5 * 60e3);
   return `<div class="card wind"><b class="wt">Viento ahora</b><div id="wind" data-id="${d.id}"><p class="muted">Cargando viento…</p></div></div>`;

@@ -149,6 +149,26 @@ body.th-azul{background:radial-gradient(120% 60% at 100% 0%,rgba(198,40,40,.33),
 .dock .bd[hidden]{display:none}
 .dock a.sos{background:#c62828;flex-direction:column;gap:0;font-size:11px;box-shadow:0 4px 14px rgba(198,40,40,.55)}
 body.th-azul #sres .ent{background:#13294b;border:1px solid #24406b;color:#f2f5f9;box-shadow:none}
+
+/* Volver: siempre a la vista */
+.bk{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;background:#0b1f3a;color:#fff;padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top))}
+.bk .bp{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px 0 12px;border-radius:12px;background:#fff;color:#0b1f3a;font-weight:800;font-size:18px;flex:none}
+.bk:active .bp{background:#f5c518}
+.bk .bd2{font-size:15px;font-weight:600;color:#c9d4e3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hdr.cb{padding-top:4px}
+.ztabs{top:calc(64px + env(safe-area-inset-top))}
+/* Guía rápida */
+.dock{grid-template-columns:1.25fr 1fr 64px}
+.gdr{background:#f5c518;color:#121212;font-weight:800;font-size:14px;border-radius:8px;padding:6px 10px;text-align:center}
+.gbt{background:#0b1f3a;border-color:#0b1f3a;color:#fff}
+.gg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gt{background:var(--c);color:#fff;border-radius:16px;padding:16px 12px;min-height:158px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}.gt svg{margin-bottom:auto}.gt b{font-size:20px;line-height:1.1;font-weight:800}.gt span{font-size:14px}
+.gc{display:flex;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12)}.gc .gi{background:var(--c);color:#fff;width:68px;display:flex;align-items:center;justify-content:center;flex:none}.gc>div:last-child{padding:10px 12px}.gc b{font-size:18px}.gc li b{font-size:inherit}.gc ul,.gb ul{margin:4px 0 0;padding-left:18px}
+.gb{background:#fff;border-radius:14px;overflow:hidden;border:3px solid var(--c)}.gb .gh{background:var(--c);color:#fff;display:flex;gap:12px;align-items:center;padding:12px}.gb .gh svg{flex:none}.gb .gh b{display:block;font-size:21px;line-height:1.1}.gb>ul{padding:8px 12px 10px 30px;margin:0;font-size:18px}
+.gseg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gseg button{min-height:56px;border-radius:12px;border:2px solid #0b1f3a;background:#fff;font-weight:800;font-size:17px}.gseg button[aria-pressed=true]{background:#0b1f3a;color:#fff}
+.gs{background:#c62828;color:#fff;border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-height:128px}.gs.v{background:#7a5200}.gs b{font-size:17px;line-height:1.2}
+.gf{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gf label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:15px;font-weight:700}.gf input,.gf select{min-height:56px;width:100%;border:2px solid #9aa5ae;border-radius:10px;padding:0 10px;font-size:19px;background:#fff}
+.gres{background:#0b1f3a;color:#fff;border-radius:14px;padding:16px;text-align:center}.gres>b{display:block;font-size:36px;line-height:1.1}.gres span{font-size:17px}.gres .ma{color:#f5c518}
 </style>
 </head>
 <body>
@@ -158,6 +178,7 @@ body.th-azul #sres .ent{background:#13294b;border:1px solid #24406b;color:#f2f5f
 <script src="data-cal.js"></script>
 <script src="supabase.js"></script>
 <script src="zmaps.js"></script>
+<script src="guia.js"></script>
 <script src="app.js"></script>
 <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>

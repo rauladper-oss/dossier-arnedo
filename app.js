@@ -126,7 +126,7 @@ function loginHtml(k, why){
 const noAut = () => `<div class="alert"><b>Tu correo no está autorizado.</b> Pide a Raúl que te dé de alta.<div style="margin-top:8px"><button class="btn sm" data-act="out">Salir</button></div></div>`;
 
 // ---------- cabecera y pestañas ----------
-const hdr = (title, back, cls = "", sub = "") => `<div class="hdr ${cls}">${back ? `<a class="back" href="${back[0]}">‹ ${esc(back[1])}</a>` : ""}<h1>${esc(title)}</h1>${sub ? `<div class="sub">${sub}</div>` : ""}</div>`;
+const hdr = (title, back, cls = "", sub = "") => `${back ? `<a class="bk" href="${back[0]}" aria-label="Volver a ${esc(back[1])}"><span class="bp"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>Volver</span><span class="bd2">${esc(back[1])}</span></a>` : ""}<div class="hdr ${cls}${back ? " cb" : ""}"><h1>${esc(title)}</h1>${sub ? `<div class="sub">${sub}</div>` : ""}</div>`;
 function setTabs(d, on){
   if (!d) { tabsEl.hidden = true; app.classList.add("notabs"); return; }
   tabsEl.hidden = false; app.classList.remove("notabs");
@@ -166,7 +166,7 @@ function vHome(){
   </div>
   <div class="hfoot">Versión de prueba · no es una publicación oficial del CEIS-Rioja</div>
   </div>
-  <div class="hbot">${pl}${who}<div class="dock"><a href="#/mis">${svg("rev", "#fff", 22)}Revisiones<span class="bd" id="hbd"${pend.length ? "" : " hidden"}>${pend.length}</span></a><a class="sos" href="tel:112" aria-label="Llamar al 112">${svg("tel", "#fff", 24, 2.4)}112</a></div></div>`;
+  <div class="hbot">${pl}${who}<div class="dock"><a href="#/mis">${svg("rev", "#fff", 22)}Revisiones<span class="bd" id="hbd"${pend.length ? "" : " hidden"}>${pend.length}</span></a><a href="#/guia">${GUIA.ic("checklist", 22)}Guía</a><a class="sos" href="tel:112" aria-label="Llamar al 112">${svg("tel", "#fff", 24, 2.4)}112</a></div></div>`;
   const q = $("q");
   const run = () => {
     const t = q.value.trim().toLowerCase(), box = $("sres"), hb = $("homebody");
@@ -263,6 +263,7 @@ function onu(n){ const k = Object.keys(ONU).find(x => String(n).startsWith(x)); 
 function vInt(d){
   setTabs(d, "int");
   app.innerHTML = fhdr(d) + `<div class="pad">
+  <a class="btn big gbt" href="#/guia/menu/${d.id}">${GUIA.ic("checklist", 32)}Guía rápida</a>
   <div class="warn"><b style="font-size:17px">Viento y propagación</b>${ul(d.prop)}<details><summary style="font-weight:700;cursor:pointer">Viento en ${MUNI[muniDe(d)].n} y criterio general</summary>${ul(genvDe(d))}</details></div>
   <div class="alert"><b style="font-size:17px">Peligros principales</b>${ul(d.pel)}</div>
   <b class="h2">Materiales y cómo atacarlos</b>
@@ -570,13 +571,14 @@ document.addEventListener("change", async e => {
 let lastHash = "";
 function render(){
   const h = location.hash.replace(/^#\/?/, ""), p = h.split("/");
-  if (h && h !== "mis" && !h.includes("/") && !h.includes("=")) { location.replace("#/" + (byId(h) ? "e/" + h : "")); return; }
+  if (h && h !== "mis" && h !== "guia" && !h.includes("/") && !h.includes("=")) { location.replace("#/" + (byId(h) ? "e/" + h : "")); return; }
   if (/access_token=/.test(h)) { history.replaceState(null, "", location.pathname + "#/"); return render(); }
   const same = h === lastHash; lastHash = h;
   R = null; RD = null;
-  document.body.className = ((p[0] === "z" && ZS[p[1]]) || (p[0] === "e" && byId(p[1])) || p[0] === "mis") ? "th-hib" : "th-azul";
+  document.body.className = ((p[0] === "z" && ZS[p[1]]) || (p[0] === "e" && byId(p[1])) || p[0] === "mis" || p[0] === "guia") ? "th-hib" : "th-azul";
   if (p[0] === "z" && ZS[p[1]]) vZona(p[1], p[2]);
   else if (p[0] === "e" && byId(p[1])) { const d = byId(p[1]); if (p[2] === "r") { vRev(d, p[3]); } else { if (p[2] === "planos") RDp = d; ficha(d, p[2], p[3]); } }
+  else if (p[0] === "guia") { setTabs(null); const g = p[2] && byId(p[2]); GUIA.view(app, hdr, p[1], g ? g.id : "", g ? g.name.replace(/\s*\(.*\)$/, "") : ""); }
   else if (p[0] === "mis") vMis();
   else vHome();
   if (!same) scrollTo(0, 0);

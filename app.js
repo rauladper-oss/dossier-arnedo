@@ -222,7 +222,6 @@ function vEmp(d){
     const vm = `<a class="btn blu" href="#/e/${d.id}/mapa">Mapa y viento</a>`;
     return locs.length > 1 ? `<div class="row2">${locs.map(mb).join("")}</div><div class="row2">${tb}${vm}</div>` : `<div class="row2">${tb}${vm}</div>`; })()}
   <p class="muted" style="margin:-4px 0 0">Teléfono de oficina (no 24 h): ${rich(d.tel)}. Las rutas son de turismo: validar gálibo y giro del camión.${muniDe(d) === "calahorra" ? " Primera ruta desde el parque de Calahorra; la otra, desde Arnedo." : ""}</p>
-  ${VIENTO.html(d)}
   <div id="ultrev"></div>
   <details class="card" id="dcq"><summary>Croquis (Catastro)</summary><div class="cq" id="cq"><p class="muted">Cargando…</p></div><p class="muted" id="cqn"></p></details>
   <details class="card"><summary>Ficha de la empresa</summary><p>${rich(d.datos)}</p><p><b>Materiales confirmados:</b> ${rich(d.matC)}</p><p><b>Probables:</b> ${rich(d.matI)}</p></details>

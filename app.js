@@ -212,10 +212,13 @@ function vEmp(d){
   app.innerHTML = fhdr(d) + `<div class="pad">
   <div class="risk ${semCls(d.sem)}"><b>${SEML[d.sem].toUpperCase()}</b><span>${esc(d.group)}</span></div>
   <div class="card" style="font-size:17px">${rich(d.addr)}<br><span class="muted">${esc(ZS[d.zone] ? ZS[d.zone][0] + " · " + ZS[d.zone][1] : "")}</span></div>
-  ${rts.map((r, i) => `<div class="row2">
+  ${rts.map(r => `<div class="row2">
     <a class="btn grn" href="${esc(r.nav)}" target="_blank" rel="noopener">${svg("go", "#fff")} Ir${rts.length > 1 ? " · " + esc(r.label) : ""}</a>
-    ${i === 0 ? (tn ? `<a class="btn" href="tel:${tn}">${svg("tel")} Llamar</a>` : `<span class="btn" style="opacity:.5">Sin teléfono</span>`) : `<a class="btn" href="${esc(r.loc)}" target="_blank" rel="noopener">Mapa</a>`}</div>`).join("")}
-  ${rts[0] ? `<div class="row2"><a class="btn sm" href="${esc(rts[0].alt)}" target="_blank" rel="noopener">Rutas alternativas</a><a class="btn sm" href="${esc(rts[0].loc)}" target="_blank" rel="noopener">Ver en el mapa</a></div>` : ""}
+    <a class="btn" href="${esc(r.alt)}" target="_blank" rel="noopener">Otras rutas</a></div>`).join("")}
+  ${(() => { const locs = [...new Map(rts.filter(r => r.loc).map(r => [r.loc, r.label.replace(/\s*·?\s*desde .*$/, "")])).entries()];
+    const tb = tn ? `<a class="btn" href="tel:${tn}">${svg("tel")} Llamar</a>` : `<span class="btn" style="opacity:.5">Sin teléfono</span>`;
+    const mb = ([u, l]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Ver en el mapa${locs.length > 1 && l ? " · " + esc(l) : ""}</a>`;
+    return locs.length > 1 ? `<div class="row2">${locs.map(mb).join("")}</div><div class="row2">${tb}</div>` : `<div class="row2">${tb}${locs[0] ? mb(locs[0]) : ""}</div>`; })()}
   <p class="muted" style="margin:-4px 0 0">Teléfono de oficina (no 24 h): ${rich(d.tel)}. Las rutas son de turismo: validar gálibo y giro del camión.${muniDe(d) === "calahorra" ? " Primera ruta desde el parque de Calahorra; la otra, desde Arnedo." : ""}</p>
   ${VIENTO.html(d)}
   <div id="ultrev"></div>

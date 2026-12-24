@@ -1,6 +1,28 @@
 // Mapa de la empresa con viento y zona probable de humo y pavesas (orientativo)
 window.MAPA = (() => {
 const Z = {c: 50, t: 100, f: 200};
+// Distancias GRE 2024 (guías naranjas y Tablas 1 y 3). c = aislamiento inmediato, f = aislar si hay incendio con depósito/carro, r = prioridad (0 = más peligroso)
+const GRE = {
+  "1005": {c: 100, f: 1600, r: 0, nota: "Tóxico por inhalación. Fuga grande: aislar 150 m (cisterna) o 30 m (varias botellas) y proteger a favor del viento hasta 0,9 km de día y 2 km de noche (Tabla 3)."},
+  "1397": {c: 25, f: 800, r: 0, nota: "Con agua desprende fosfina. Derrame grande en agua: aislar 400 m y proteger 1,6 km de día y 4,7 km de noche (Tabla 1). No usar agua."},
+  "1001": {c: 100, f: 1600, r: 1}, "1011": {c: 100, f: 1600, r: 1}, "1075": {c: 100, f: 1600, r: 1}, "1978": {c: 100, f: 1600, r: 1},
+  "1072": {c: 100, f: 800, r: 2}, "2067": {c: 25, f: 800, r: 2, nota: "Nitrato amónico en tanque o carro con fuego: aislar 1.600 m."}, "2468": {c: 25, f: 800, r: 2},
+  "1090": {c: 50, f: 800, r: 3}, "1170": {c: 50, f: 800, r: 3}, "1193": {c: 50, f: 800, r: 3}, "1133": {c: 50, f: 800, r: 3}, "1145": {c: 50, f: 800, r: 3},
+  "1202": {c: 50, f: 800, r: 3}, "1203": {c: 50, f: 800, r: 3}, "1263": {c: 50, f: 800, r: 3}, "3166": {c: 50, f: 800, r: 3}, "1173": {c: 50, f: 800, r: 3},
+  "1210": {c: 50, f: 800, r: 3}, "1230": {c: 50, f: 800, r: 3}, "1289": {c: 50, f: 800, r: 3},
+  "2078": {c: 50, f: 800, r: 4}, "2588": {c: 25, f: 800, r: 4}, "2902": {c: 50, f: 800, r: 4},
+  "1350": {c: 25, f: 800, r: 5}, "1830": {c: 50, f: 800, r: 6}, "1791": {c: 50, f: 800, r: 6}, "1824": {c: 50, f: 800, r: 6},
+  "3090": {c: 25, f: 800, r: 7}, "3480": {c: 25, f: 500, r: 7}, "3159": {c: 100, f: 800, r: 8}, "1006": {c: 100, f: 800, r: 8}, "1013": {c: 100, f: 800, r: 8}
+};
+function peor(d){
+  if (typeof ONU === "undefined") return null;
+  let best = null;
+  (d.mat || []).forEach(([n]) => { const k = Object.keys(ONU).find(x => String(n).replace(/<[^>]+>/g, "").startsWith(x)); if (!k) return;
+    ONU[k].forEach(([un, nom, gu]) => { const z = GRE[un]; if (!z) return;
+      if (!best || z.r < best.r || (z.r === best.r && (z.f > best.f || (z.f === best.f && z.c > best.c)))) best = {...z, un, nom, gu}; }); });
+  return best;
+}
+
 let LP = null, map = null, capa = null, mk = null, corrigiendo = false;
 const carga = () => LP || (LP = new Promise((ok, ko) => {
   const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "lib/leaflet.css"; document.head.appendChild(c);
@@ -17,12 +39,13 @@ const cono = (g, to, ang, m0, m1) => { const pts = []; for (let a = -ang; a <= a
   if (m0) for (let a = ang; a >= -ang; a -= 5) pts.push(dest(g.lat, g.lon, to + a, m0)); else pts.push([g.lat, g.lon]); return pts; };
 
 async function view(app, hdr, d, esc, modo){
-  const ZON = modo === "zonas";
+  const ZON = modo === "zonas", PZ = ZON ? peor(d) : null;
+  if (ZON) { if (PZ) { Z.c = PZ.c; Z.t = PZ.c * 2; Z.f = PZ.f; } else { Z.c = 50; Z.t = 100; Z.f = 200; } }
   app.innerHTML = hdr + `<div class="mapw"><div id="lmap"></div>
     <div class="mpan" id="mpan"><p class="muted">Cargando viento…</p></div>
-    ${ZON ? `<div class="mzon" id="mzon"></div>` : `<div class="mley"><span><i style="background:#c62828"></i>Pavesas y naves expuestas</span><span><i style="background:#f5a400"></i>Humo probable</span><span><i class="dsh"></i>Viento próximas horas</span></div>`}
+    ${ZON ? `<div class="mzon" id="mzon"></div><div class="mprod">${PZ ? `Zonas para: <b>${esc(PZ.nom)}</b> (ONU ${PZ.un}) · guía ${PZ.gu}${PZ.nota ? `<br><small>${esc(PZ.nota)}</small>` : ""}` : "Sin producto con número ONU: distancias por defecto, ajústalas"}</div>` : `<div class="mley"><span><i style="background:#c62828"></i>Pavesas y naves expuestas</span><span><i style="background:#f5a400"></i>Humo probable</span><span><i class="dsh"></i>Viento próximas horas</span></div>`}
     <div class="mbtn"><button type="button" class="btn sm" id="mfix">Corregir ubicación</button><a class="btn sm" id="mgg" target="_blank" rel="noopener">Google Maps</a></div></div>
-    ${ZON ? `<p class="muted mnota"><b>Prueba.</b> Radios de ejemplo, ajustables con − y +. La distancia real la marca la ficha del producto y el mando. La zona caliente se amplía en el sentido del viento.</p>` : `<p class="muted mnota">Orientativo, no es un modelo de dispersión. La zona se dibuja con el viento del modelo a 10 m; el humo real lo marcan el relieve, las naves y la columna. Manda lo que ves.</p>`}`;
+    ${ZON ? `<p class="muted mnota"><b>Prueba.</b> Caliente: aislamiento inicial de la GRE 2024. Templada: el doble. Fría: aislar si el fuego afecta a depósitos o carros (GRE). Distancias de transporte, no de una nave: manda el criterio del mando. La zona caliente se alarga en el sentido del viento.</p>` : `<p class="muted mnota">Orientativo, no es un modelo de dispersión. La zona se dibuja con el viento del modelo a 10 m; el humo real lo marcan el relieve, las naves y la columna. Manda lo que ves.</p>`}`;
   const loc = (d.routes || []).find(r => r.loc); if (loc) document.getElementById("mgg").href = loc.loc; else document.getElementById("mgg").remove();
   try { await carga(); } catch (e) { document.getElementById("lmap").innerHTML = `<p class="muted pad">No se pudo cargar el mapa. Comprueba la conexión.</p>`; return; }
   if (!document.getElementById("lmap")) return;
@@ -54,10 +77,10 @@ async function view(app, hdr, d, esc, modo){
       L.polyline([pma, [g.lat, g.lon]], {color: "#2e7d32", weight: 2, dashArray: "4 6"}).addTo(capa);
       [[Z.c, "#c62828"], [Z.t, "#a88400"], [Z.f, "#2e7d32"]].forEach(([r, c]) => L.marker(dest(g.lat, g.lon, to - 90, r), {icon: L.divIcon({className: "mhl", html: `<span style="color:${c}">●</span> ${r} m`, iconSize: [58, 18]})}).addTo(capa));
       mk = L.circleMarker([g.lat, g.lon], {radius: 8, color: "#fff", weight: 3, fillColor: "#0b1f3a", fillOpacity: 1}).addTo(capa);
-      if (!ajustado) { map.fitBounds(L.latLngBounds([dest(g.lat, g.lon, 0, Z.f + 60), dest(g.lat, g.lon, 180, Z.f + 60), dest(g.lat, g.lon, 90, Z.f + 60), dest(g.lat, g.lon, 270, Z.f + 60)]), {paddingTopLeft: [10, 110], paddingBottomRight: [10, 170]}); ajustado = true; }
+      if (!ajustado) { const rv = Math.min(Z.f + 60, Math.max(Z.t * 2.5, 250)); map.fitBounds(L.latLngBounds([dest(g.lat, g.lon, 0, rv), dest(g.lat, g.lon, 180, rv), dest(g.lat, g.lon, 90, rv), dest(g.lat, g.lon, 270, rv)]), {paddingTopLeft: [10, 110], paddingBottomRight: [10, 170]}); ajustado = true; }
       const zp = document.getElementById("mzon");
       if (zp) { zp.innerHTML = [["c", "Caliente", "#c62828"], ["t", "Templada", "#a88400"], ["f", "Fría", "#2e7d32"]].map(([k, l, c]) => `<div><b style="color:${c}">${l}</b><button type="button" data-z="${k}" data-s="-1">−</button><span>${Z[k]} m</span><button type="button" data-z="${k}" data-s="1">+</button></div>`).join("");
-        zp.querySelectorAll("button").forEach(b => b.onclick = () => { const k = b.dataset.z, st = Z[k] < 100 ? 10 : 25; Z[k] = Math.max(10, Z[k] + st * b.dataset.s);
+        zp.querySelectorAll("button").forEach(b => b.onclick = () => { const k = b.dataset.z, st = Z[k] < 100 ? 10 : Z[k] < 400 ? 25 : 100; Z[k] = Math.max(10, Z[k] + st * b.dataset.s);
           if (Z.t <= Z.c) Z.t = Z.c + 10; if (Z.f <= Z.t) Z.f = Z.t + 10; pinta(); }); }
     } else {
     const pc = cono(g, to, ang, m1, m2);

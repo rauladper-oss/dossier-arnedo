@@ -1,5 +1,6 @@
 // Mapa de la empresa con viento y zona probable de humo y pavesas (orientativo)
 window.MAPA = (() => {
+const Z = {c: 50, t: 100, f: 200};
 let LP = null, map = null, capa = null, mk = null, corrigiendo = false;
 const carga = () => LP || (LP = new Promise((ok, ko) => {
   const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "lib/leaflet.css"; document.head.appendChild(c);
@@ -15,12 +16,13 @@ function dest(lat, lon, rumbo, m){
 const cono = (g, to, ang, m0, m1) => { const pts = []; for (let a = -ang; a <= ang; a += 5) pts.push(dest(g.lat, g.lon, to + a, m1));
   if (m0) for (let a = ang; a >= -ang; a -= 5) pts.push(dest(g.lat, g.lon, to + a, m0)); else pts.push([g.lat, g.lon]); return pts; };
 
-async function view(app, hdr, d, esc){
+async function view(app, hdr, d, esc, modo){
+  const ZON = modo === "zonas";
   app.innerHTML = hdr + `<div class="mapw"><div id="lmap"></div>
     <div class="mpan" id="mpan"><p class="muted">Cargando viento…</p></div>
-    <div class="mley"><span><i style="background:#c62828"></i>Pavesas y naves expuestas</span><span><i style="background:#f5a400"></i>Humo probable</span><span><i class="dsh"></i>Viento próximas horas</span></div>
+    ${ZON ? `<div class="mzon" id="mzon"></div>` : `<div class="mley"><span><i style="background:#c62828"></i>Pavesas y naves expuestas</span><span><i style="background:#f5a400"></i>Humo probable</span><span><i class="dsh"></i>Viento próximas horas</span></div>`}
     <div class="mbtn"><button type="button" class="btn sm" id="mfix">Corregir ubicación</button><a class="btn sm" id="mgg" target="_blank" rel="noopener">Google Maps</a></div></div>
-    <p class="muted mnota">Orientativo, no es un modelo de dispersión. La zona se dibuja con el viento del modelo a 10 m; el humo real lo marcan el relieve, las naves y la columna. Manda lo que ves.</p>`;
+    ${ZON ? `<p class="muted mnota"><b>Prueba.</b> Radios de ejemplo, ajustables con − y +. La distancia real la marca la ficha del producto y el mando. La zona caliente se amplía en el sentido del viento.</p>` : `<p class="muted mnota">Orientativo, no es un modelo de dispersión. La zona se dibuja con el viento del modelo a 10 m; el humo real lo marcan el relieve, las naves y la columna. Manda lo que ves.</p>`}`;
   const loc = (d.routes || []).find(r => r.loc); if (loc) document.getElementById("mgg").href = loc.loc; else document.getElementById("mgg").remove();
   try { await carga(); } catch (e) { document.getElementById("lmap").innerHTML = `<p class="muted pad">No se pudo cargar el mapa. Comprueba la conexión.</p>`; return; }
   if (!document.getElementById("lmap")) return;
@@ -41,6 +43,23 @@ async function view(app, hdr, d, esc){
     const fuerza = Math.max(v, ra * .7), col = fuerza >= 40 ? "#c62828" : fuerza >= 20 ? "#a85f00" : "#1a5c8a";
     const ang = v < 10 ? 35 : v < 25 ? 25 : 15, m1 = 150, m2 = Math.min(1500, Math.max(400, 300 + 20 * v));
     capa.clearLayers();
+    if (ZON) {
+      const anillo = (r0, r1, col, op) => { const ext = [], inn = []; for (let a = 0; a <= 360; a += 6) { ext.push(dest(g.lat, g.lon, a, r1)); if (r0) inn.push(dest(g.lat, g.lon, a, r0)); }
+        L.polygon(r0 ? [ext, inn] : ext, {color: col, weight: 2, fillColor: col, fillOpacity: op}).addTo(capa); };
+      anillo(Z.t, Z.f, "#2e7d32", .16); anillo(Z.c, Z.t, "#f5c518", .30);
+      L.polygon([...cono(g, to, 30, 0, Z.c * 2)], {color: "#c62828", weight: 2, fillColor: "#c62828", fillOpacity: .40}).addTo(capa);
+      anillo(0, Z.c, "#c62828", .40);
+      const pma = dest(g.lat, g.lon, dir, Z.f + 25);
+      L.marker(pma, {icon: L.divIcon({className: "mhl g", html: "PMA · acceso", iconSize: [84, 18]})}).addTo(capa);
+      L.polyline([pma, [g.lat, g.lon]], {color: "#2e7d32", weight: 2, dashArray: "4 6"}).addTo(capa);
+      [[Z.c, "#c62828"], [Z.t, "#a88400"], [Z.f, "#2e7d32"]].forEach(([r, c]) => L.marker(dest(g.lat, g.lon, to - 90, r), {icon: L.divIcon({className: "mhl", html: `<span style="color:${c}">●</span> ${r} m`, iconSize: [58, 18]})}).addTo(capa));
+      mk = L.circleMarker([g.lat, g.lon], {radius: 8, color: "#fff", weight: 3, fillColor: "#0b1f3a", fillOpacity: 1}).addTo(capa);
+      if (!ajustado) { map.fitBounds(L.latLngBounds([dest(g.lat, g.lon, 0, Z.f + 60), dest(g.lat, g.lon, 180, Z.f + 60), dest(g.lat, g.lon, 90, Z.f + 60), dest(g.lat, g.lon, 270, Z.f + 60)]), {paddingTopLeft: [10, 110], paddingBottomRight: [10, 170]}); ajustado = true; }
+      const zp = document.getElementById("mzon");
+      if (zp) { zp.innerHTML = [["c", "Caliente", "#c62828"], ["t", "Templada", "#a88400"], ["f", "Fría", "#2e7d32"]].map(([k, l, c]) => `<div><b style="color:${c}">${l}</b><button type="button" data-z="${k}" data-s="-1">−</button><span>${Z[k]} m</span><button type="button" data-z="${k}" data-s="1">+</button></div>`).join("");
+        zp.querySelectorAll("button").forEach(b => b.onclick = () => { const k = b.dataset.z, st = Z[k] < 100 ? 10 : 25; Z[k] = Math.max(10, Z[k] + st * b.dataset.s);
+          if (Z.t <= Z.c) Z.t = Z.c + 10; if (Z.f <= Z.t) Z.f = Z.t + 10; pinta(); }); }
+    } else {
     const pc = cono(g, to, ang, m1, m2);
     if (!ajustado) { map.fitBounds(L.latLngBounds(pc).extend([g.lat, g.lon]), {paddingTopLeft: [20, 120], paddingBottomRight: [20, 120], maxZoom: 17}); ajustado = true; }
     L.polygon(pc, {color: "#f5a400", weight: 1, fillColor: "#f5a400", fillOpacity: .28}).addTo(capa);
@@ -53,6 +72,7 @@ async function view(app, hdr, d, esc){
     });
     mk = L.circleMarker([g.lat, g.lon], {radius: 9, color: "#fff", weight: 3, fillColor: "#0b1f3a", fillOpacity: 1}).addTo(capa).bindTooltip(esc(d.name), {permanent: false});
     L.marker(dest(g.lat, g.lon, to + ang + 6, m2), {icon: L.divIcon({className: "mhl b", html: `${Math.round(m2 / 10) * 10} m`, iconSize: [54, 18]})}).addTo(capa);
+    }
     pan.innerHTML = `<div class="mpt">${VIENTO.brujula(dir, col, true)}<div><b style="color:${col}">${v} km/h</b><span>Rachas ${ra}</span><span>Del ${VIENTO.r8(dir)} → al <b>${VIENTO.r8(to)}</b></span></div></div>
       <small>${viejo ? "Sin conexión · dato de las " : ""}${new Date(w._at).toLocaleTimeString("es-ES", {hour: "2-digit", minute: "2-digit"})} · ${VIENTO.DONDE[g.src] || ""}${g.src === "polígono" ? " <b>(aprox.)</b>" : ""}</small>`;
     pan.onclick = () => pinta(true);

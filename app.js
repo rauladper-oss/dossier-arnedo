@@ -201,7 +201,7 @@ function ficha(d, tab, rest){
   const rec = ls.get("recientes", []).filter(x => x !== d.id); rec.unshift(d.id); ls.set("recientes", rec.slice(0, 6));
   if (tab === "int") return vInt(d);
   if (tab === "planos") return vPlanos(d);
-  if (tab === "mapa") { setTabs(d, "emp"); return MAPA.view(app, fhdr(d), d, esc); }
+  if (tab === "mapa") { setTabs(d, "emp"); return MAPA.view(app, fhdr(d), d, esc, rest); }
   if (tab === "r") return vRev(d, rest);
   return vEmp(d);
 }

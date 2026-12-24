@@ -271,7 +271,7 @@ function vInt(d){
   <a class="btn big gbt" href="#/guia/menu/${d.id}">${GUIA.ic("checklist", 32)}Guía rápida</a>
   ${VIENTO.html(d)}
   <a class="btn blu" href="#/e/${d.id}/mapa" style="margin-top:-4px">Ver el viento sobre el mapa</a>
-  <div class="warn"><b style="font-size:17px">Viento y propagación</b>${ul(d.prop)}<details><summary style="font-weight:700;cursor:pointer">Viento en ${MUNI[muniDe(d)].n} y criterio general</summary>${ul(genvDe(d))}</details></div>
+  ${(() => { const pr = (d.prop || []).filter(p => !/^(<b>)?Con (cierzo|bochorno)|estacionar[^]*viento a la espalda/i.test(p)); return pr.length ? `<div class="warn"><b style="font-size:17px">Propagación y entorno</b>${ul(pr)}</div>` : ""; })()}
   <div class="alert"><b style="font-size:17px">Peligros principales</b>${ul(d.pel)}</div>
   <b class="h2">Materiales y cómo atacarlos</b>
   ${(d.mat || []).map(([n, p, q]) => `<div class="card mat"><b style="font-size:18px">${rich(n)}</b>${onu(n)}

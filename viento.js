@@ -69,6 +69,7 @@ function pinta(box, w, g, viejo){
   const giro = prox.some(i => Math.abs(((h.wind_direction_10m[i] - dir + 540) % 360) - 180) >= 45);
   box.innerHTML = `<div class="wtop">${brujula(dir, col)}<div><b class="wv" style="color:${col}">${v} km/h</b>
     <span>Rachas ${r} km/h</span><span>Viene del <b>${NOM[de]}</b> (${r16(dir)})</span><span>Empuja humo y fuego hacia el <b>${NOM[a]}</b></span></div></div>
+    <p class="wapx">Llega y estaciona <b>con el viento a la espalda</b>: por el lado <b>${NOM[de]}</b> de la nave.</p>
     <p class="wrel" id="wrel"></p>
     ${SOPORTA ? `<button type="button" class="btn sm wgb" data-wg>${GIRO.on ? "Dejar fija (norte arriba)" : "Girar con el móvil"}</button>` : ""}
     ${nivel !== "bajo" ? `<div class="wal" style="background:${col}">${nivel === "alto" ? "Viento fuerte: propagación rápida a las naves a sotavento. Protege primero esas." : "Viento moderado: vigila la nave hacia donde va el humo."}</div>` : ""}

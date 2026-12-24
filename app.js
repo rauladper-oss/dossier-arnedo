@@ -215,7 +215,7 @@ function vEmp(d){
   <div class="card" style="font-size:17px">${rich(d.addr)}<br><span class="muted">${esc(ZS[d.zone] ? ZS[d.zone][0] + " · " + ZS[d.zone][1] : "")}</span></div>
   ${rts.map(r => `<div class="row2">
     <a class="btn grn" href="${esc(r.nav)}" target="_blank" rel="noopener">${svg("go", "#fff")} Ir${rts.length > 1 ? " · " + esc(r.label) : ""}</a>
-    <a class="btn" href="${esc(r.alt)}" target="_blank" rel="noopener">Otras rutas</a></div>`).join("")}
+    <a class="btn" href="${esc(r.alt)}" target="_blank" rel="noopener">Ruta alternativa</a></div>`).join("")}
   ${(() => { const locs = [...new Map(rts.filter(r => r.loc).map(r => [r.loc, r.label.replace(/\s*·?\s*desde .*$/, "")])).entries()];
     const tb = tn ? `<a class="btn" href="tel:${tn}">${svg("tel")} Llamar</a>` : `<span class="btn" style="opacity:.5">Sin teléfono</span>`;
     const mb = ([u, l]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Ver en el mapa${locs.length > 1 && l ? " · " + esc(l) : ""}</a>`;

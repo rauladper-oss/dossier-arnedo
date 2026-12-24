@@ -272,6 +272,7 @@ function vInt(d){
   ${VIENTO.html(d)}
   <a class="btn blu" href="#/e/${d.id}/mapa" style="margin-top:-4px">Ver el viento sobre el mapa</a>
   ${(() => { const pr = (d.prop || []).filter(p => !/^(<b>)?Con (cierzo|bochorno)|estacionar[^]*viento a la espalda/i.test(p)); return pr.length ? `<div class="warn"><b style="font-size:17px">Propagación y entorno</b>${ul(pr)}</div>` : ""; })()}
+  ${(() => { const z = MAPA.zonas(d); return `<a class="zline" href="#/e/${d.id}/mapa/zonas"><span><i style="background:#c62828"></i><i style="background:#f5c518"></i><i style="background:#2e7d32"></i></span><div><b>Zonas: ${z ? `${z.c} / ${z.t} / ${z.f.toLocaleString("es-ES")} m` : "sin producto ONU"}</b><small>${z ? esc(z.nom) + " (ONU " + z.un + ")" : "Fíjalas a mano en el mapa"}</small></div><em>Ver en el mapa ›</em></a>`; })()}
   <div class="alert"><b style="font-size:17px">Peligros principales</b>${ul(d.pel)}</div>
   <b class="h2">Materiales y cómo atacarlos</b>
   ${(d.mat || []).map(([n, p, q]) => `<div class="card mat"><b style="font-size:18px">${rich(n)}</b>${onu(n)}

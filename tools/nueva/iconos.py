@@ -8,15 +8,15 @@ def svg(z,c,d):
     P='stroke-linecap="round" stroke-linejoin="round" fill="none"'
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><clipPath id="l"><rect y="336" width="256" height="28"/></clipPath></defs>
 <rect width="512" height="512" fill="{c}"/>
-<path d="M96 336V170l84 54v-54l84 54v-54l84 54V62h68v274z" fill="#e2f01f"/>
+<g transform="translate(30.7 -2) scale(.88)"><path d="M96 336V170l84 54v-54l84 54v-54l84 54V62h68v274z" fill="#e2f01f"/>
 <g fill="{c}"><rect x="366" y="96" width="32" height="14"/></g>
 <g stroke="{c}" {P}><path d="M172 188v0" stroke-width="78"/><path d="M160 240c-8 20-10 34-8 52" stroke-width="64"/><path d="M150 296l-14 36M156 296l16 36" stroke-width="42"/><path d="M168 244l40 32" stroke-width="40"/><path d="M212 332v-50c0-16 22-16 22 0" stroke-width="33"/></g>
 <g stroke="{c}" {P}><path d="M322 226v0" stroke-width="76"/><path d="M322 272v20" stroke-width="64"/><path d="M314 298v34M330 298v34" stroke-width="39"/><path d="M306 268l-26-20M338 268l26-20" stroke-width="38"/></g>
 <g stroke="#fff" {P}><path d="M172 188v0" stroke-width="56"/><path d="M160 240c-8 20-10 34-8 52" stroke-width="42"/><path d="M150 296l-14 36M156 296l16 36" stroke-width="20"/><path d="M168 244l40 32" stroke-width="18"/><path d="M212 332v-50c0-16 22-16 22 0" stroke-width="11"/></g>
 <g stroke="#fff" {P}><path d="M322 226v0" stroke-width="54"/><path d="M322 272v20" stroke-width="42"/><path d="M314 298v34M330 298v34" stroke-width="17"/><path d="M306 268l-26-20M338 268l26-20" stroke-width="16"/></g>
-<rect y="336" width="512" height="28" fill="{d}"/>{ch}
-<rect y="364" width="512" height="148" fill="#14181c"/>
-<text x="256" y="481" text-anchor="middle" font-family="B" font-size="132" letter-spacing="4" fill="#fff">{z}</text></svg>'''
+</g><g transform="translate(0 -43)"><rect y="336" width="512" height="28" fill="{d}"/>{ch}</g>
+<rect y="321" width="512" height="191" fill="#14181c"/><text x="256" y="394" text-anchor="middle" font-family="B" font-size="84" letter-spacing="5" fill="#e2f01f">RIOJA</text>
+<text x="256" y="488" text-anchor="middle" font-family="B" font-size="116" letter-spacing="4" fill="#fff">{z}</text></svg>'''
 with sync_playwright() as p:
     g=p.chromium.launch().new_page(viewport={'width':512,'height':512})
     for k,z,c in(('alta','ALTA','#0b4aa2'),('baja','BAJA','#b5121d')):

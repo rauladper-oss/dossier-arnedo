@@ -8,7 +8,7 @@ def R(a,b,n=1):
 # --- cabecera
 i=t.index('<meta name="claude:search"'); t=t[:i]+t[t.index('\n',i)+1:]
 R('<title>CEIS @@N@@ (demo)</title>','''<title>CEIS @@N@@</title>
-<meta name="robots" content="noindex"><meta name="theme-color" content="@@C@@"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png?v=3"><meta name="apple-mobile-web-app-title" content="CEIS @@N@@">
+<meta name="robots" content="noindex"><meta name="theme-color" content="@@C@@"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png?v=4"><meta name="apple-mobile-web-app-title" content="CEIS @@N@@">
 <script>
 // Enlaces de antes (avisos por correo, favoritos, entrada con correo): se mandan a la pantalla que toca
 {const h=location.hash;if(/access_token=|error_description=/.test(h))location.replace("empresas.html"+h);

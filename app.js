@@ -351,7 +351,7 @@ function vRevFin(d, head, isSent){
   <div class="det" style="align-items:center"><span style="flex:1;font-weight:700">Fotos generales (fachadas, accesos)</span><label class="cam" for="f_gen" aria-label="Añadir foto general">${svg("cam", "#fff", 26, 2)}</label><input type="file" id="f_gen" data-f="gen" accept="image/*" multiple hidden></div>
   <div class="ph" id="ph_gen"></div><span class="muted">Fotos en total: ${nph}</span></div>
   ${R.mt.dot || R.mt.jefe ? "" : `<div class="card"><div class="fld"><label for="m_dot">¿Quién la ha hecho? (turno o nombre)</label><input id="m_dot" data-m="dot"></div></div>`}
-  ${isSent ? `<div class="ok"><b>Revisión enviada.</b></div>` : `<div class="warn"><b>Todavía no se ha enviado.</b> Pulsa el botón azul. No hace falta correo ni clave.</div>`}
+  ${isSent ? `<div class="ok"><b>Revisión enviada.</b></div>` : `<div class="warn"><b>Todavía no se ha enviado.</b> Pulsa «Enviar revisión». No hace falta correo ni clave.</div>`}
   <button class="btn blu big" data-act="send">${svg("send", "#fff", 30, 2.4)} ${isSent ? "Volver a enviar" : "Enviar revisión"}</button>
   <div id="sendbox"></div>
   <span class="muted" style="text-align:center">Necesita cobertura. Si falla, busca señal y vuelve a pulsar.</span>

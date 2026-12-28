@@ -632,6 +632,7 @@ function setTabs(d, on){
 
 // ---------- INICIO ----------
 function vHome(){
+  return location.replace("./#inicio"); // la portada antigua ya no se usa
   setTabs(null);
   const pend = pendientes(), its = D.filter(d => muniDe(d) === MU && enKD(d)), zs = MUNI[MU].z.filter(z => its.some(d => d.zone === z)), may = KD === "may", u = may ? "plazas" : "alumnos";
   const sum = l => l.reduce((s, d) => s + d.n, 0), n0 = its.filter(d => d.t === (may ? "R" : "I"));

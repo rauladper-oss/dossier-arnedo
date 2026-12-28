@@ -137,6 +137,7 @@ function setTabs(d, on){
 
 // ---------- INICIO ----------
 function vHome(){
+  return location.replace("./#inicio"); // la portada antigua ya no se usa
   setTabs(null);
   const pend = pendientes();
   const zs = MUNI[MU].z.filter(z => D.some(d => d.zone === z));

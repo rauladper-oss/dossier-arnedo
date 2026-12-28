@@ -1,5 +1,5 @@
-const C = "dossier-v26";
-const FILES = ["./", "index.html", "datos.json", "empresas.html", "envio.js", "centros.html", "croquis.json", "manifest.json", "icon-192.png", "icon-512.png", "supabase.js", "guia.js", "app.js", "data.js", "data-cal.js", "zmaps.js", "viento.js", "mapa.js", "lib/leaflet.js", "lib/leaflet.css"];
+const C = "dossier-v27";
+const FILES = ["./", "index.html", "datos.json", "empresas.html", "envio.js", "mapas.js", "centros.html", "croquis.json", "manifest.json", "icon-192.png", "icon-512.png", "supabase.js", "guia.js", "app.js", "data.js", "data-cal.js", "zmaps.js", "viento.js", "mapa.js", "lib/leaflet.js", "lib/leaflet.css"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES.filter(f => f !== "croquis.json")).then(() => Promise.allSettled(["croquis.json", ...[1,2,3,4,5,6,7,8].map(n => `croquis-${n}.json`)].map(f => c.add(f))))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("dossier-") && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {

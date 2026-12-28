@@ -90,6 +90,7 @@ details{border-bottom:1px solid var(--ln)}summary{display:flex;align-items:cente
 .sal [aria-current]{border-color:var(--re);color:var(--re)}
 .fi{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 </style></head><body>
+<script src="mapas.js"></script>
 <div id="app"><div class="cab"><div class="w ini"><div><h1>Rioja Baja</h1><p>Cargando…</p></div></div></div><div class="gal"></div></div>
 <script>
 {
@@ -226,6 +227,6 @@ if(b.classList.contains("it")){y0=scrollY;return}
 if(s.c||s.m||s.s){if(s.c)E={...E,c:s.c,s:""};if(s.m)E={...E,m:s.m,s:""};if(s.s)E.s=E.s===s.s?"":s.s;try{localStorage.setItem(KEY,JSON.stringify(E))}catch(x){}
 const id=b.id;nav();const n=$(id);n.focus({preventScroll:true});if(s.s&&E.s){const t=n.getBoundingClientRect().top;if(t<0||t>innerHeight*.55)scrollTo({top:scrollY+t-12})}}});
 addEventListener("scroll",marca,{passive:true});
-fetch("datos.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;const X={I:"guarderia",S:"instituto",R:"residencia ancianos",D:"mayores ancianos",H:"mayores jubilados"};D.forEach(d=>d.b=nz([d.n,d.g,d.a,PQ[d.m],X[d.tp]||(d.c==="col"?"colegio":"empresa")].join(" ")));addEventListener("hashchange",ruta);ruta()}).catch(()=>{app.querySelector("p").textContent="No se han cargado los datos. Comprueba la conexión y vuelve a abrir."});
+fetch("datos.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;const X={I:"guarderia",S:"instituto",R:"residencia ancianos",D:"mayores ancianos",H:"mayores jubilados"};D.forEach(d=>d.b=nz([d.n,d.g,d.a,PQ[d.m],X[d.tp]||(d.c==="col"?"colegio":"empresa")].join(" ")));addEventListener("hashchange",ruta);if(!location.hash){const u=window.ultimaRuta?.();if(u&&D.some(d=>d.id===u))history.replaceState(null,"","#f-"+u)}ruta()}).catch(()=>{app.querySelector("p").textContent="No se han cargado los datos. Comprueba la conexión y vuelve a abrir."});
 }
 </script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script></body></html>

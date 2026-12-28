@@ -1,0 +1,19 @@
+name: Coordenadas de Arnedo (Catastro)
+on:
+  workflow_dispatch:
+  push:
+    paths: [tools/coords_arnedo.py]
+permissions:
+  contents: write
+jobs:
+  coords:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/coords_arnedo.py
+      - run: |
+          git config user.name rauladper-oss
+          git config user.email rauladper@users.noreply.github.com
+          git add tools/arn_coords.json
+          git diff --cached --quiet || git commit -m "Coordenadas de Arnedo (automático)"
+          git pull --rebase && git push

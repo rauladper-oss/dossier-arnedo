@@ -6,6 +6,7 @@
 {const K="ult-e-baja";const ir=()=>{const h=location.hash;if(/access_token=/.test(h)){const t=setInterval(()=>{if(!/access_token=/.test(location.hash)){clearInterval(t);location.replace("#/mis")}},200);return}
 const m=h.match(/^#\/e\/([^/]+)(\/int)?$/),e=h.match(/^#\/e\/([^/]+)\//);let u="";try{if(e)sessionStorage.setItem(K,e[1]);u=sessionStorage.getItem(K)||""}catch(x){}
 if(m&&!(m[2]&&false))return location.replace("./#f-"+m[1]);
+{const g=h.match(/^#\/guia(?:\/([a-z]+))?(?:\/([^/]+))?/);if(g){const P={puestos:"emp/1",entrar:"emp/2",agua:"emp/3",humo:"emp/4",retirada:"fuera/1",visita:"visita/1"},p=P[g[1]]||(g[2]?"emp/1":"");return location.replace("./#"+(p?"g/"+p+(g[2]?"/"+g[2]:""):"guia"))}}
 if(h.startsWith("#/z/"))return location.replace("./#"+(u?"f-"+u:"inicio"));
 if(!h||h==="#"||h==="#/")return location.replace("./#inicio")};
 ir();addEventListener("hashchange",ir)}

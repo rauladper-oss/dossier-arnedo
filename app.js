@@ -126,9 +126,9 @@ function loginHtml(k, why){
 const noAut = () => `<div class="alert"><b>Tu correo no está autorizado.</b> Pide a Raúl que te dé de alta.<div style="margin-top:8px"><button class="btn sm" data-act="out">Salir</button></div></div>`;
 
 // ---------- cabecera y pestañas ----------
-const hdr = (title, back, cls = "", sub = "") => `${back ? `<a class="bk" href="${back[0]}" aria-label="Volver a ${esc(back[1])}"><span class="bp"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>Volver</span><span class="bd2">${esc(back[1])}</span></a>` : ""}<div class="hdr ${cls}${back ? " cb" : ""}"><h1>${esc(title)}</h1>${sub ? `<div class="sub">${sub}</div>` : ""}</div>`;
+const hdr = (title, back, cls = "", sub = "") => `${back ? `<div class="barra"><a class="bk" href="${back[0]}" aria-label="Volver a ${esc(back[1])}"><span class="bp"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>Volver</span><span class="bd2">${esc(back[1])}</span></a><a class="t112" href="tel:112" aria-label="Llamar al 112"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>112</a></div>` : ""}<div class="hdr ${cls}${back ? " cb" : ""}"><h1>${esc(title)}</h1>${sub ? `<div class="sub">${sub}</div>` : ""}</div>`;
 function setTabs(d, on){
-  if (!d) { tabsEl.hidden = true; app.classList.add("notabs"); return; }
+  if (!d || 1) { tabsEl.hidden = true; app.classList.add("notabs"); return; }
   tabsEl.hidden = false; app.classList.remove("notabs");
   const r = revLoad(d.id), step = r.mt._step || 0;
   tabnav.innerHTML = [["emp","Empresa",`#/e/${d.id}`],["int","Intervención",`#/e/${d.id}/int`],["rev","Revisión",`#/e/${d.id}/r/${step}`],["pla","Planos",`#/e/${d.id}/planos`]]
@@ -201,11 +201,12 @@ function ficha(d, tab, rest){
   const rec = ls.get("recientes", []).filter(x => x !== d.id); rec.unshift(d.id); ls.set("recientes", rec.slice(0, 6));
   if (tab === "int") return vInt(d);
   if (tab === "planos") return vPlanos(d);
+  if (tab === "ultima") return vUlt(d);
   if (tab === "mapa") { setTabs(d, "emp"); return MAPA.view(app, fhdr(d), d, esc, rest); }
   if (tab === "r") return vRev(d, rest);
   return vEmp(d);
 }
-const fhdr = d => hdr(d.name, [`#/z/${d.zone}`, ZS[d.zone] ? ZS[d.zone][0] : "Empresas"]);
+const fhdr = d => hdr(d.name, [`#/e/${d.id}`, "Ficha"]);
 function vEmp(d){
   setTabs(d, "emp");
   const tel = String(d.tel || "").replace(/<[^>]+>/g, "").match(/\d[\d\s]{7,}\d/), tn = tel ? tel[0].replace(/\s/g, "") : "";
@@ -240,6 +241,16 @@ function loadCq(d){
     b.innerHTML = v.svg; n.textContent = (v.pc ? "Ref. catastral " + v.pc + ". " : "") + "Rojo: la empresa · gris: colindantes · azul: dirección al parque. Fuente: Catastro."; };
   if (CQ) return put();
   fetch("croquis.json").then(r => r.json()).then(j => { CQ = j; put(); }).catch(() => { const b = $("cq"); if (b) b.innerHTML = '<p class="muted">Sin conexión.</p>'; });
+}
+async function vUlt(d){
+  setTabs(null);
+  app.innerHTML = hdr("Última revisión", [`#/e/${d.id}`, "Ficha"], "", esc(d.name)) + `<div class="pad" id="ultbox"><div id="ultloc"></div><div id="ultrev"><p class="muted">Cargando…</p></div><a class="btn blu" href="#/e/${d.id}/r/0">Hacer revisión</a></div>`;
+  const r = revLoad(d.id), n = nMarks(r), sent = ls.get("sent:" + d.id, 0), env = sent && lastT(r) <= sent;
+  $("ultloc").innerHTML = env ? `<div class="ok"><b>Enviada desde este móvil el ${fdate(sent)}.</b></div>` : n ? `<a class="warn" href="#/e/${d.id}/r/fin" style="display:block"><b>Tienes una a medias en este móvil.</b> ${n} de ${ALLIT.length} puntos marcados. Pulsa para seguir.</a>` : "";
+  if (!SB) { $("ultrev").innerHTML = `<div class="alert">Sin conexión con el parque.</div>`; return; }
+  if (!ses) { $("ultrev").innerHTML = loginHtml("ul", "Las revisiones ya validadas solo las ve la dotación autorizada."); return; }
+  if (!miembro()) { $("ultrev").innerHTML = noAut(); return; }
+  return pintaUltRev(d);
 }
 async function pintaUltRev(d){
   const box = $("ultrev"); if (!box) return;
@@ -419,7 +430,7 @@ async function enviar(b){
 let nuevas = [];
 async function vPlanos(d){
   setTabs(d, "pla");
-  app.innerHTML = fhdr(d) + `<div class="pad" id="plbox"><p class="muted">Cargando…</p></div>`;
+  app.innerHTML = hdr("Planos", [`#/e/${d.id}`, "Ficha"], "", esc(d.name)) + `<div class="pad" id="plbox"><p class="muted">Cargando…</p></div>`;
   const box = $("plbox");
   if (!SB) { box.innerHTML = `<div class="alert">Sin conexión con el parque.</div>`; return; }
   if (!ses) { box.innerHTML = loginHtml("pl", "Los planos solo los ve la dotación autorizada."); return; }

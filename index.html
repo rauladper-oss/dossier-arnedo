@@ -173,7 +173,7 @@ else if(col){sec("Preguntar","per","pe",esc(P[0][1]),ul(P[0][2],"gra")+blo([P[1]
 else sec("Actuar","fue","ac",esc(P[0][1]),(d.tp==="H"?"":`<a class="b gu" href="${GRAPIDA.de(d)}">${ic("fue",30)}Guía rápida, paso a paso</a>`)+ul(P[0][2],"gra"));
 sec("Más","mas","","Más datos",(d.nota?`<h3>Por confirmar</h3><p>${esc(d.nota)}</p>`:"")+(d.vec?`<h3>En la misma dirección</h3><p>${d.vec.map(esc).join(", ")}</p>`:"")
 +(d.prop||d.neigh?det("Alrededor",(d.neigh?`<p>${rich(d.neigh)}</p>`:"")+ul(d.prop)):"")+(d.datos?det("La empresa",`<p>${rich(d.datos)}</p>`):"")
-+`${em?`<div class="dos" style="grid-template-columns:1fr">${int(web+"/ultima","Última revisión")}</div>`:""}<p class="pie">Pautas en borrador, sin validar por el CEIS-Rioja. Rutas de turismo: comprobar gálibo y giro del camión. El teléfono no es de 24 horas.</p>`);
++`<div class="dos" style="grid-template-columns:1fr">${int(web+"/ultima","Última revisión")}</div><p class="pie">Pautas en borrador, sin validar por el CEIS-Rioja. Rutas de turismo: comprobar gálibo y giro del camión. El teléfono no es de 24 horas.</p>`);
 app.innerHTML=h+`</div><div class="sal"><nav aria-label="Ir a">${S.slice(0,-1).map(([n,i],k)=>`<button type="button" data-j="${k}">${ic(i,28)}${n}</button>${k?"":`<a href="#p-${d.id}">${ic("pla",28)}Planos</a><a href="#v-${d.id}">${ic("vie",28)}Viento</a>`}`).join("")}<a href="${web}/r/0">${ic("ok",28)}Revisar</a></nav></div>`;
 VF=pos(d)?"f":"c";VZ=1;FE=false;sinFoto(d);saltos=S;scrollTo(0,0);marca();croquis(d);traeV(d)}
 const sinFoto=d=>{const fa=$("fa");fa.onerror=()=>{if(!fa.getAttribute("src"))return;FE=true;VF="c";pintaV(d)}};

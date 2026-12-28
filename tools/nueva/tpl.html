@@ -51,8 +51,7 @@ h1,h2,h3,.t{font-family:var(--ti);line-height:1.1;text-wrap:balance;overflow-wra
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
 .b{display:flex;align-items:center;justify-content:center;gap:9px;min-height:62px;padding:6px 8px;width:100%;border:3px solid var(--ink);border-radius:10px;background:var(--bg);font:700 20px/1.12 var(--ti);text-align:center}
 .b small{display:block;font:600 16px/1.2 Barlow,sans-serif;white-space:nowrap}
-.b.ir{min-height:80px;background:var(--re);color:#14181c;border-color:#14181c;font-size:24px;font-weight:800;margin-top:16px}
-.b.al2{background:#0b5cc4;border-color:#0b5cc4;color:#fff}
+.b.ir{min-height:80px;background:var(--re);color:#14181c;border-color:#14181c;font-size:22px;font-weight:800}.rut{margin-top:12px}.rut small{white-space:normal}@media(max-width:374px){.b.ir{font-size:18px;gap:5px}#s0 .dos .b{font-size:17px;padding-inline:4px;gap:5px}#s0 .b small{font-size:14px}}
 .plc{display:block;margin-top:12px;border:3px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}
 .plc img:not([src]),.vis img:not([src]){visibility:hidden}.plc img{display:block;width:100%;height:150px;object-fit:cover}.plc>span{display:flex;align-items:center;gap:13px;min-height:68px;padding:8px 14px;background:#14181c;color:#fff}
 .plc>span>span{flex:1}.plc b{display:block;font:800 25px/1.1 var(--ti)}.plc small{font-size:16px;font-weight:600}.plc svg:first-child{color:var(--re)}.plc .ga{transform:rotate(-90deg)}
@@ -121,11 +120,11 @@ const ext=(u,t)=>`<a class="b" href="${esc(u)}" target="_blank" rel="noopener">$
 const S=[["Llegar","ir"]];
 let h=`<div class="bar" id="bar"><div class="w"><a class="vol" href="#lista">${ic("v")}Volver</a><span class="t" aria-hidden="true">${esc(d.n)}</span>${b112}</div></div><div class="cab"><div class="w nom"><h1>${esc(d.n)}</h1><p>${esc(d.a)}</p></div></div><div class="gal"></div><div class="w fi">
 <section id="s0" aria-label="Llegar"><div class="rie ${d.s}"><i>${ic(em?"fue":"per",24)}</i><div><b>${esc(nivel(d))}</b><span>${esc(em?d.g:d.x)}${d.num?` ${d.num.toLocaleString("es-ES")} ${col?"alumnos":"plazas"}.`:""}</span></div></div>
-${rs.map((r,i)=>i?"":`<a class="b ir" href="${esc(r.nav)}" target="_blank" rel="noopener">${ic("ir",32)}Ir ${esc(r.l)}</a>`).join("")}
-<div class="dos">${rs[1]?`<a class="b al2" href="${esc(rs[1].nav)}" target="_blank" rel="noopener">${ic("ir",24)}<span>Ir ${esc(rs[1].l)}</span></a>`:""}${d.map?ext(d.map,ic("map")+"Mapa"):""}</div>
+${[...rs,...ot].map(r=>{const w=/waypoints=/.test(r.alt),n=em||/^n-/.test(d.id);return `<div class="dos rut"><a class="b ir" href="${esc(r.nav)}" target="_blank" rel="noopener">${ic("ir",26)}<span>Ir ${esc(r.l)}</span></a><a class="b" href="${esc(r.alt||r.nav)}" target="_blank" rel="noopener"><span>${w||n?"Ruta alternativa":"Ver en Google"}<small>${w?`+${r.x||1} min`:n?"Elígela en Google":"Sin otra ruta clara"}</small></span></a></div>`}).join("")}
+${rs.some(r=>/waypoints=/.test(r.alt))?`<p class="pie" style="padding-block:8px 0">La alternativa lleva un punto de paso. Si Google lo anuncia como parada, sigue hasta el centro.</p>`:""}
+<div class="dos">${d.map?ext(d.map,ic("map")+"Mapa"):""}${tel?`<a class="b" href="tel:${tel}" aria-label="Llamar al centro o empresa">${ic("tel")}${tel.replace(/(\d{3})(\d{2})(\d{2})(\d{2})/,"$1 $2 $3 $4")}</a>`:`<span class="b no">Sin teléfono</span>`}</div>
 <a class="plc" href="#v-${d.id}">${em?tresZ(d):""}<span>${ic("vie",34)}<span><b>${em?"Viento y zonas":"Viento y humo"}</b><small>${em?"Zonas de peligro sobre el croquis":"Por dónde llegar"}</small></span>${ic("ga")}</span></a>
-<a class="plc" href="#p-${d.id}">${d.cq?`<img data-q="1" alt="Croquis de la nave y sus vecinas">`:""}<span>${ic("pla",34)}<span><b>Planos</b><small>${d.cq?"Croquis y planos del edificio":"Planos del edificio"}</small></span>${ic("ga")}</span></a>
-<div class="dos" style="grid-template-columns:1fr">${tel?`<a class="b" href="tel:${tel}">${ic("tel")}Llamar al ${tel.replace(/(\d{3})(\d{2})(\d{2})(\d{2})/,"$1 $2 $3 $4")}</a>`:`<span class="b no">Sin teléfono</span>`}</div></section>`;
+<a class="plc" href="#p-${d.id}">${d.cq?`<img data-q="1" alt="Croquis de la nave y sus vecinas">`:""}<span>${ic("pla",34)}<span><b>Planos</b><small>${d.cq?"Croquis y planos del edificio":"Planos del edificio"}</small></span>${ic("ga")}</span></a></section>`;
 const sec=(n,i,cl,t,b)=>{h+=`<section id="s${S.length}" class="${cl}">${t?`<h2>${t}</h2>`:""}${b}</section>`;S.push([n,i])};
 const blo=a=>a.map(([c,t,l])=>`<h3>${esc(t)}</h3>${ul(l)}`).join("");
 if(em){sec("Peligros","al","pe","Peligros",ul(d.pel,"gra"));
@@ -134,7 +133,6 @@ else if(col){sec("Preguntar","per","pe",esc(P[0][1]),ul(P[0][2],"gra")+blo([P[1]
 else sec("Actuar","ok","ac",esc(P[0][1]),ul(P[0][2],"gra")+`<div class="dos" style="grid-template-columns:1fr">${ext(web+"/int","Guía completa")}</div>`);
 sec("Más","mas","","Más datos",(d.nota?`<h3>Por confirmar</h3><p>${esc(d.nota)}</p>`:"")+(d.vec?`<h3>En la misma dirección</h3><p>${d.vec.map(esc).join(", ")}</p>`:"")
 +(d.prop||d.neigh?det("Alrededor",(d.neigh?`<p>${rich(d.neigh)}</p>`:"")+ul(d.prop)):"")+(d.datos?det("La empresa",`<p>${rich(d.datos)}</p>`):"")
-+det("Rutas alternativas",rs.map(r=>`<div class="dos" style="grid-template-columns:1fr">${ext(r.alt,`${esc(r.l.replace(/^d/,"D"))}${r.x?` (+${r.x} min)`:""}`)}</div>`).join("")+ot.map(r=>`<div class="dos" style="grid-template-columns:1fr">${ext(r.nav,esc(r.l))}</div>`).join(""))
 +`<div class="dos" style="grid-template-columns:1fr">${ext(web+"/r/0","Revisión")}</div><p class="pie">${d.c==="may"?"Revisión y Guía completa abren":"Revisión abre"} la app actual. Pautas en borrador, sin validar por el CEIS-Rioja. Rutas de turismo: comprobar gálibo y giro del camión. El teléfono no es de 24 horas.</p>`);
 app.innerHTML=h+`</div><div class="sal"><nav aria-label="Ir a">${S.map(([n,i],k)=>`<button type="button" data-j="${k}">${ic(i,28)}${n}</button>${k?"":`<a href="#p-${d.id}">${ic("pla",28)}Planos</a><a href="#v-${d.id}">${ic("vie",28)}Viento</a>`}`).join("")}</nav></div>`;
 saltos=S;scrollTo(0,0);marca();croquis(d)}

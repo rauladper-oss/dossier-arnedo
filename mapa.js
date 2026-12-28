@@ -72,7 +72,7 @@ async function view(app, hdr, d, esc, modo){
   capa = L.layerGroup().addTo(map); let ajustado = false;
   const pinta = async (forzar) => {
     const pan = document.getElementById("mpan"); if (!pan) return;
-    let r; try { r = await VIENTO.viento(d, forzar); } catch (e) { pan.innerHTML = `<p class="muted">Sin conexión: sin datos de viento.</p>`; return; }
+    let r; let sv = false; try { r = await VIENTO.viento(d, forzar); } catch (e) { pan.innerHTML = `<p class="muted"><b>Sin datos del viento.</b> Mira el humo.</p>`; if (!ZON) return; sv = true; r = {g: await VIENTO.coords(d), w: {current: {wind_speed_10m: 0, wind_gusts_10m: 0, wind_direction_10m: 0}}}; }
     const {w, g, viejo} = r, c = w.current, v = Math.round(c.wind_speed_10m), ra = Math.round(c.wind_gusts_10m || 0), dir = c.wind_direction_10m, to = dir + 180;
     const fuerza = Math.max(v, ra * .7), col = fuerza >= 40 ? "#c62828" : fuerza >= 20 ? "#a85f00" : "#1a5c8a";
     const ang = v < 10 ? 35 : v < 25 ? 25 : 15, m1 = 150, m2 = Math.min(1500, Math.max(400, 300 + 20 * v));
@@ -81,11 +81,11 @@ async function view(app, hdr, d, esc, modo){
       const anillo = (r0, r1, col, op) => { const ext = [], inn = []; for (let a = 0; a <= 360; a += 6) { ext.push(dest(g.lat, g.lon, a, r1)); if (r0) inn.push(dest(g.lat, g.lon, a, r0)); }
         L.polygon(r0 ? [ext, inn] : ext, {color: col, weight: 2, fillColor: col, fillOpacity: op}).addTo(capa); };
       anillo(Z.t, Z.f, "#2e7d32", .16); anillo(Z.c, Z.t, "#f5c518", .30);
-      L.polygon([...cono(g, to, 30, 0, Z.c * 2)], {color: "#c62828", weight: 2, fillColor: "#c62828", fillOpacity: .40}).addTo(capa);
+      if (!sv) L.polygon([...cono(g, to, 30, 0, Z.c * 2)], {color: "#c62828", weight: 2, fillColor: "#c62828", fillOpacity: .40}).addTo(capa);
       anillo(0, Z.c, "#c62828", .40);
       const pma = dest(g.lat, g.lon, dir, Z.f + 25);
-      L.marker(pma, {icon: L.divIcon({className: "mhl g", html: "PMA · acceso", iconSize: [84, 18]})}).addTo(capa);
-      L.polyline([pma, [g.lat, g.lon]], {color: "#2e7d32", weight: 2, dashArray: "4 6"}).addTo(capa);
+      if (!sv) L.marker(pma, {icon: L.divIcon({className: "mhl g", html: "PMA · acceso", iconSize: [84, 18]})}).addTo(capa);
+      if (!sv) L.polyline([pma, [g.lat, g.lon]], {color: "#2e7d32", weight: 2, dashArray: "4 6"}).addTo(capa);
       [[Z.c, "#c62828"], [Z.t, "#a88400"], [Z.f, "#2e7d32"]].forEach(([r, c]) => L.marker(dest(g.lat, g.lon, to - 90, r), {icon: L.divIcon({className: "mhl", html: `<span style="color:${c}">●</span> ${r} m`, iconSize: [58, 18]})}).addTo(capa));
       mk = L.circleMarker([g.lat, g.lon], {radius: 8, color: "#fff", weight: 3, fillColor: "#0b1f3a", fillOpacity: 1}).addTo(capa);
       if (!ajustado) { const rv = Math.min(Z.f + 60, Math.max(Z.t * 2.5, 250)); map.fitBounds(L.latLngBounds([dest(g.lat, g.lon, 0, rv), dest(g.lat, g.lon, 180, rv), dest(g.lat, g.lon, 90, rv), dest(g.lat, g.lon, 270, rv)]), {paddingTopLeft: [10, 110], paddingBottomRight: [10, 170]}); ajustado = true; }
@@ -107,6 +107,7 @@ async function view(app, hdr, d, esc, modo){
     mk = L.circleMarker([g.lat, g.lon], {radius: 9, color: "#fff", weight: 3, fillColor: "#0b1f3a", fillOpacity: 1}).addTo(capa).bindTooltip(esc(d.name), {permanent: false});
     L.marker(dest(g.lat, g.lon, to + ang + 6, m2), {icon: L.divIcon({className: "mhl b", html: `${Math.round(m2 / 10) * 10} m`, iconSize: [54, 18]})}).addTo(capa);
     }
+    if (sv) { pan.onclick = () => pinta(true); return; }
     pan.innerHTML = `<div class="mpt">${VIENTO.brujula(dir, col, true)}<div><b style="color:${col}">${v} km/h</b><span>Rachas ${ra}</span><span>Del ${VIENTO.r8(dir)} → al <b>${VIENTO.r8(to)}</b></span></div></div>
       <small>${viejo ? "Sin conexión · dato de las " : ""}${new Date(w._at).toLocaleTimeString("es-ES", {hour: "2-digit", minute: "2-digit"})} · ${VIENTO.DONDE[g.src] || ""}${g.src === "polígono" ? " <b>(aprox.)</b>" : ""}</small>`;
     pan.onclick = () => pinta(true);

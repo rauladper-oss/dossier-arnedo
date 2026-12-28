@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>CEIS @@N@@ (demo)</title>
+<meta name="claude:search" content="Demo de una app móvil para bomberos con las fichas de empresas, colegios y centros de mayores de @@N@@ (parques de @@P@@). Desde una sola pantalla se busca o se elige tipo, parque y polígono; cada ficha reúne ruta, peligros y actuación, con saltos directos abajo. Colores de camión de bomberos con banda de galones reflectantes; de noche se oscurece.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Barlow+Semi+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15191d);--pl:light-dark(#edf0f2,#23292f);--ink:light-dark(#14181c,#f3f5f6);--mu:light-dark(#4b545d,#b4bdc5);--ln:light-dark(#cdd3d8,#3b444c);
+--re:#e2f01f;--ro:#d1121c;--am:#ffad05;--ve:#1d8038;--gr:#6b7780;--rot:light-dark(#b50d17,#ff8b85);--vet:light-dark(#17692d,#7ddb93);--z:@@C@@;--zt:@@CT@@;--ti:"Barlow Semi Condensed","Arial Narrow",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.4 Barlow,system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer}svg{flex:none}
+h1,h2,h3,.t{font-family:var(--ti);line-height:1.1;text-wrap:balance;overflow-wrap:anywhere}
+:focus-visible{outline:4px solid var(--am);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.w{max-width:680px;margin:0 auto;padding-inline:16px}[hidden]{display:none!important}
+.gal{height:14px;background:repeating-linear-gradient(45deg,var(--re) 0 14px,var(--z) 14px 28px) left/50.3% 100% no-repeat,repeating-linear-gradient(-45deg,var(--re) 0 14px,var(--z) 14px 28px) right/50% 100% no-repeat}
+.cab{background:var(--z);color:#fff}
+.s112{display:inline-flex;align-items:center;gap:7px;min-height:50px;padding:0 15px;background:#fff;color:#b50d17;border:0;border-radius:8px;font:800 22px var(--ti);flex:none}
+/* inicio */
+.ini{display:flex;align-items:center;gap:13px;padding-block:calc(14px + env(safe-area-inset-top)) 14px}
+.ini img{width:39px;height:68px;object-fit:contain}.ini div{flex:1}.ini h1{font-size:36px;font-weight:800}.ini p{font-size:17px;font-weight:600}
+.bus{display:flex;align-items:center;gap:10px;height:62px;margin-block:16px;padding:0 14px;border:3px solid var(--ink);border-radius:10px;background:var(--bg)}
+.bus input{flex:1;height:54px;border:0;outline:0;background:none;font-size:20px;font-weight:600;appearance:none;-webkit-appearance:none}.bus input::placeholder{color:var(--mu);opacity:1}.bus:focus-within{outline:4px solid var(--am)}
+.tip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tip button{display:grid;justify-items:center;align-content:center;gap:3px;min-height:112px;border:0;border-radius:10px;background:var(--pl);font:700 20px/1.1 var(--ti);padding:8px 2px}
+.tip small{font:600 16px Barlow,sans-serif;color:var(--mu)}
+.tip [aria-pressed=true]{background:var(--z);color:#fff}.tip [aria-pressed=true] small{color:#fff}.tip [aria-pressed=true] svg{color:var(--re)}
+.par{display:grid;grid-template-columns:1fr 1fr;margin-top:18px;border-bottom:4px solid var(--z)}
+.par button{min-height:56px;border:0;background:none;font:700 23px var(--ti);color:var(--mu);border-radius:10px 10px 0 0}.par [aria-pressed=true]{background:var(--z);color:#fff}
+.sec{border-bottom:1px solid var(--ln)}
+.sec>button{display:flex;align-items:center;gap:12px;width:100%;min-height:74px;padding:8px 2px;border:0;background:none;text-align:left}
+.sec>button span:first-child{flex:1}.sec .t{display:block;font-size:23px;font-weight:700}.sec small{font-size:16px;color:var(--mu)}
+.ro-n{font:800 21px var(--ti)}.sec [aria-expanded=true] .ga{transform:rotate(180deg)}.ga{transition:transform .15s}
+.lis{padding-bottom:12px}
+.it{display:flex;align-items:center;gap:15px;min-height:68px;padding:9px 12px;border-radius:8px;background:var(--pl);margin-bottom:6px}
+.it .t{display:block;font-size:20px;font-weight:700}.it small{display:block;font-size:16px;color:var(--mu);line-height:1.25;margin-top:2px}.it>span{flex:1}
+.ro{width:21px;height:21px;transform:rotate(45deg);border-radius:3px;background:var(--gr);flex:none;margin:0 4px}
+.ro.ROJO{background:var(--ro)}.ro.ÁMBAR{background:var(--am)}.ro.VERDE{background:var(--ve)}
+.pie{color:var(--mu);font-size:16px;padding-block:16px 32px}
+/* ficha */
+.bar{position:sticky;top:0;z-index:4;background:var(--z);color:#fff;padding-top:env(safe-area-inset-top)}
+.bar .w{display:flex;align-items:center;gap:10px;height:66px}
+.vol{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 16px 0 11px;background:#fff;color:#14181c;border-radius:8px;font:700 21px var(--ti);flex:none}
+.bar .t{flex:1;font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;visibility:hidden}.bar.baj .t{visibility:visible}
+.nom{padding-block:4px 16px}.nom h1{font-size:33px;font-weight:800}.nom p{font-size:18px;font-weight:600;margin-top:5px}
+.rie{display:flex;align-items:center;gap:18px;padding:15px 16px;margin-inline:-16px;color:#fff;background:var(--gr)}
+.rie.ROJO{background:var(--ro)}.rie.ÁMBAR{background:var(--am);color:#14181c}.rie.VERDE{background:var(--ve)}
+.rie i{display:grid;place-items:center;width:42px;height:42px;margin:4px 6px;border:3px solid currentColor;border-radius:4px;transform:rotate(45deg);flex:none}.rie i svg{transform:rotate(-45deg)}
+.rie b{display:block;font:800 25px/1.1 var(--ti)}.rie span{font-weight:600}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.b{display:flex;align-items:center;justify-content:center;gap:9px;min-height:62px;padding:6px 8px;width:100%;border:3px solid var(--ink);border-radius:10px;background:var(--bg);font:700 20px/1.12 var(--ti);text-align:center}
+.b small{display:block;font:600 16px/1.2 Barlow,sans-serif;white-space:nowrap}
+.b.ir{min-height:80px;background:var(--re);color:#14181c;border-color:#14181c;font-size:24px;font-weight:800;margin-top:16px}
+.b.al2{background:#0b5cc4;border-color:#0b5cc4;color:#fff}
+.plc{display:block;margin-top:12px;border:3px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}
+.plc img:not([src]),.vis img:not([src]){visibility:hidden}.plc img{display:block;width:100%;height:150px;object-fit:cover}.plc>span{display:flex;align-items:center;gap:13px;min-height:68px;padding:8px 14px;background:#14181c;color:#fff}
+.plc>span>span{flex:1}.plc b{display:block;font:800 25px/1.1 var(--ti)}.plc small{font-size:16px;font-weight:600}.plc svg:first-child{color:var(--re)}.plc .ga{transform:rotate(-90deg)}
+.vis{position:relative;margin-top:16px;border:3px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}
+.vis>div{overflow:auto;aspect-ratio:1;max-height:62vh;width:100%}.vis img{display:block;max-width:none}
+.vis nav{position:absolute;right:10px;bottom:10px;display:grid;gap:8px}.vis nav button{width:58px;height:58px;border:3px solid #14181c;border-radius:10px;background:var(--re);color:#14181c;font:800 34px/1 var(--ti)}
+.ley{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-weight:600}.ley span{display:flex;align-items:center;gap:8px}.ley i{width:20px;height:20px;border-radius:3px}
+.zz{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.zz>span{padding:8px 4px;font:800 24px/1.1 var(--ti);color:#fff}.zz small{display:block;font:600 16px/1.2 Barlow,sans-serif}.plc .zz small{font-size:16px}
+.plc>.zz{display:grid;gap:0;padding:0;min-height:0}.plc>.zz>span{padding:8px 4px}
+.zz .c{background:var(--ro)}.zz .t{background:#ffd21f;color:#14181c}.zz .f{background:var(--ve)}
+.eje{padding:12px 14px;margin-top:16px;background:var(--am);color:#14181c;border-radius:10px;font-weight:600;font-size:17px}
+.vto{display:flex;align-items:center;gap:16px;margin-top:16px}.vto svg{width:112px;height:112px}.vto b{display:block;font:800 29px/1.05 var(--ti)}.vto p{font-weight:600;margin-top:5px}
+.fig{position:relative;overflow:hidden;aspect-ratio:1;margin-top:14px;border:3px solid var(--ink);border-radius:10px;background:#f4f6f7}
+.fig img,.fig svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.fig img{max-width:none}.fig img:not([src]){visibility:hidden}.fig svg{width:100%;height:100%}
+.gir{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}.gir.tres{grid-template-columns:repeat(3,1fr)}.gir .b[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.b.no{border-color:var(--ln);color:var(--mu)}
+section{scroll-margin-top:calc(66px + env(safe-area-inset-top));padding-top:28px}section#s0{padding-top:0}
+section>h2{font-size:29px;font-weight:800;padding-bottom:8px;border-bottom:5px solid var(--k,var(--ink));color:var(--kt,var(--ink))}
+section h3{font-size:22px;font-weight:700;margin-top:18px}
+ul{list-style:none;padding:0}li{position:relative;padding:12px 0 12px 27px;border-bottom:1px solid var(--ln)}
+li::before{content:"";position:absolute;left:4px;top:20px;width:11px;height:11px;background:var(--k,var(--mu));transform:rotate(45deg)}
+.gra li{font-size:20px;line-height:1.35;font-weight:600}.gra li::before{top:21px}
+details{border-bottom:1px solid var(--ln)}summary{display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:62px;padding:8px 0;cursor:pointer;list-style:none;font:700 21px/1.15 var(--ti)}summary::-webkit-details-marker{display:none}details[open] .ga{transform:rotate(180deg)}
+.in{padding:0 0 16px}.in ul{margin-bottom:8px}.in h4{margin:10px 0 0;font:800 19px var(--ti);color:var(--kt)}.pe{--k:var(--ro);--kt:var(--rot)}.ac{--k:var(--ve);--kt:var(--vet)}
+.sal{position:fixed;inset:auto 0 0;z-index:5;background:#14181c;padding-bottom:env(safe-area-inset-bottom)}
+.sal nav{max-width:680px;margin:auto;display:flex}.sal button,.sal a{flex:1 1 auto;padding:0 2px;display:grid;justify-items:center;align-content:center;gap:2px;height:72px;border:0;border-top:5px solid transparent;background:none;color:#fff;font:700 16.5px var(--ti)}
+.sal [aria-current]{border-color:var(--re);color:var(--re)}
+.fi{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.av{position:fixed;inset:auto 16px calc(90px + env(safe-area-inset-bottom));max-width:600px;margin:auto;padding:15px;border-radius:10px;background:#14181c;border:2px solid var(--re);color:#fff;font-weight:600;z-index:9}
+</style></head><body>
+<div id="app"><div class="cab"><div class="w ini"><div><h1>@@N@@</h1><p>Cargando…</p></div></div></div><div class="gal"></div></div>
+<script>
+{
+const Z="@@Z@@",NZ="@@N@@",PQ=@@PQ@@,LOGO="@@LOGO@@";
+const PAUTAS=@@PAUTAS@@;
+const SEC=@@SEC@@;
+const APP=@@APP@@;
+const TIPO={emp:["Empresas","fab"],col:["Colegios","col"],may:["Mayores","may"]};
+const RIES={"ROJO":"Riesgo alto","ÁMBAR":"Riesgo medio","VERDE":"Riesgo bajo","SIN DATOS":"Sin evaluar"},ORD=Object.keys(RIES);
+const IC={fab:'<path d="M3 21V10l6 4v-4l6 4V4h5v17z"/>',col:'<path d="M12 4 2 9l10 5 10-5z"/><path d="M6 11.500V17c3 2.500 9 2.500 12 0v-5.500M22 9v6"/>',may:'<circle cx="10" cy="4.500" r="2.500"/><path d="M10 8c-3 1-3.500 4-3 7l-1 6M10 8c2 1 2.500 3.500 5 4M9.500 14l2.500 3v4M17 21v-9a1.800 1.800 0 0 1 3.600 0"/>',bus:'<circle cx="11" cy="11" r="7"/><path d="m20.500 20.500-4.500-4.500"/>',tel:'<path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/>',fue:'<path d="M12 3c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3-1-5 0-7z"/>',ir:'<path d="m3 11 18-8-8 18-2-8z"/>',ga:'<path d="m5 9 7 7 7-7"/>',v:'<path d="M20 12H5M11 5l-7 7 7 7"/>',map:'<path d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>',per:'<circle cx="12" cy="7" r="4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8"/>',ok:'<path d="M5 12.500 10 18 20 6"/>',mas:'<path d="M5 6h14M5 12h14M5 18h9"/>',vie:'<path d="M3 9h11a3 3 0 1 0-3-3M3 13h16a3 3 0 1 1-3 3M3 17h7a2.200 2.200 0 1 1-2 3"/>',pla:'<path d="M3 4h18v16H3z"/><path d="M3 13h7V9M14 4v9h7M10 20v-3"/>',al:'<path d="M12 3 2 20h20z"/><path d="M12 9.500v5M12 17.300v.2"/>'};
+const ic=(k,s=26)=>`<svg class="${k==="ga"?"ga":""}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const $=i=>document.getElementById(i),app=$("app"),nz=x=>String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const rich=s=>esc(s).replace(/&lt;(\/?)(b|i)&gt;/g,"<$1$2>"),ul=(a,c="")=>`<ul class="${c}">${(a||[]).map(x=>`<li>${rich(x)}</li>`).join("")}</ul>`;
+const KEY="ceis2-"+Z;let E={c:"emp",m:Object.keys(PQ)[0],s:""};
+try{const g=JSON.parse(localStorage.getItem(KEY));if(g&&TIPO[g.c]&&PQ[g.m])E={c:g.c,m:g.m,s:""}}catch(e){}
+let D=[],q="",y0=0,tt,saltos=[],bloq=0;
+const nivel=d=>d.c==="emp"?RIES[d.s]:d.k;
+const item=(d,b)=>`<a class="it" href="#f-${d.id}"><i class="ro ${d.s}"></i><span><span class="t">${esc(d.n)}</span><small>${esc(nivel(d))}${b?`. ${TIPO[d.c][0]}, ${PQ[d.m]}`:""}</small></span></a>`;
+const b112=`<button type="button" class="s112" data-a="112" aria-label="Llamar al 112">${ic("tel",22)}112</button>`;
+function inicio(){saltos=[];
+app.innerHTML=`<div class="cab"><div class="w ini"><img src="${LOGO}" alt="Escudo del CEIS-Rioja"><div><h1>${NZ}</h1><p>${Object.values(PQ).join(" y ")}</p></div>${b112}</div></div><div class="gal"></div>
+<div class="w"><label class="bus">${ic("bus")}<input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Buscar por nombre, pueblo o calle" placeholder="Nombre, pueblo o calle"></label><div id="res" aria-live="polite"></div><div id="nav"></div><p class="pie">Demo. No es una publicación oficial del CEIS-Rioja.</p></div>`;
+const e=$("q");e.value=q;e.oninput=()=>{q=e.value;busca()};e.onkeydown=k=>{if(k.key==="Enter")e.blur()};nav();busca();scrollTo(0,y0)}
+function busca(){const w=nz(q).split(/\s+/).filter(Boolean);$("nav").hidden=!!w.length;if(!w.length){$("res").innerHTML="";return}
+const r=D.filter(d=>w.every(x=>d.b.includes(x))).sort((a,b)=>!nz(a.n).includes(w[0])-!nz(b.n).includes(w[0]));
+$("res").innerHTML=r.length?r.slice(0,40).map(d=>item(d,1)).join("")+(r.length>40?`<p class="pie">Hay ${r.length-40} más. Escribe algo más para afinar.</p>`:""):`<p>No sale nada con «${esc(q)}». Prueba con el pueblo o la calle.</p>`}
+function nav(){const S=SEC[E.c==="emp"?"emp":"cen"],l=D.filter(d=>d.c===E.c&&d.m===E.m);
+$("nav").innerHTML=`<div class="tip" role="group" aria-label="Qué buscas">${Object.keys(TIPO).map(c=>`<button type="button" id="t-${c}" data-c="${c}" aria-pressed="${c===E.c}">${ic(TIPO[c][1],42)}${TIPO[c][0]}<small>${D.filter(d=>d.c===c).length}</small></button>`).join("")}</div>
+<div class="par" role="group" aria-label="Parque">${Object.keys(PQ).map(m=>`<button type="button" id="p-${m}" data-m="${m}" aria-pressed="${m===E.m}">${PQ[m]}</button>`).join("")}</div>
+${Object.keys(S).map(k=>{const i=l.filter(d=>d.zo===k).sort((a,b)=>ORD.indexOf(a.s)-ORD.indexOf(b.s)||a.n.localeCompare(b.n,"es"));if(!i.length)return"";const o=E.s===k;
+return `<div class="sec"><button type="button" id="z-${k}" data-s="${k}" aria-expanded="${o}"><span><span class="t">${esc(S[k][0])}</span><small>${esc(S[k][1])}</small></span><span class="ro-n">${i.length}</span>${ic("ga")}</button>${o?`<div class="lis">${i.map(d=>item(d)).join("")}</div>`:""}</div>`}).join("")}`}
+function ficha(d){const tel=(d.t.match(/\d[\d\s]{7,}\d/)||[""])[0].replace(/\s/g,""),pr=d.r.filter(r=>/^desde/.test(r.l)),rs=pr.length?pr:d.r,ot=d.r.filter(r=>!rs.includes(r));
+const web=`https://rauladper-oss.github.io/${APP[d.c==="emp"?"emp":"cen"]}/#/e/${d.id}`,P=PAUTAS[d.tp]||[],em=d.c==="emp",col=d.c==="col";
+const ext=(u,t)=>`<a class="b" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`,det=(t,h)=>`<details><summary>${t}${ic("ga")}</summary><div class="in">${h}</div></details>`;
+const S=[["Llegar","ir"]];
+let h=`<div class="bar" id="bar"><div class="w"><a class="vol" href="#lista">${ic("v")}Volver</a><span class="t" aria-hidden="true">${esc(d.n)}</span>${b112}</div></div><div class="cab"><div class="w nom"><h1>${esc(d.n)}</h1><p>${esc(d.a)}</p></div></div><div class="gal"></div><div class="w fi">
+<section id="s0" aria-label="Llegar"><div class="rie ${d.s}"><i>${ic(em?"fue":"per",24)}</i><div><b>${esc(nivel(d))}</b><span>${esc(em?d.g:d.x)}${d.num?` ${d.num.toLocaleString("es-ES")} ${col?"alumnos":"plazas"}.`:""}</span></div></div>
+${rs.map((r,i)=>i?"":`<a class="b ir" href="${esc(r.nav)}" target="_blank" rel="noopener">${ic("ir",32)}Ir ${esc(r.l)}</a>`).join("")}
+<div class="dos">${rs[1]?`<a class="b al2" href="${esc(rs[1].nav)}" target="_blank" rel="noopener">${ic("ir",24)}<span>Ir ${esc(rs[1].l)}</span></a>`:""}${d.map?ext(d.map,ic("map")+"Mapa"):""}</div>
+<a class="plc" href="#v-${d.id}">${em?tresZ(d):""}<span>${ic("vie",34)}<span><b>${em?"Viento y zonas":"Viento y humo"}</b><small>${em?"Zonas de peligro sobre el croquis":"Por dónde llegar"}</small></span>${ic("ga")}</span></a>
+<a class="plc" href="#p-${d.id}">${d.cq?`<img data-q="1" alt="Croquis de la nave y sus vecinas">`:""}<span>${ic("pla",34)}<span><b>Planos</b><small>${d.cq?"Croquis y planos del edificio":"Planos del edificio"}</small></span>${ic("ga")}</span></a>
+<div class="dos" style="grid-template-columns:1fr">${tel?`<a class="b" href="tel:${tel}">${ic("tel")}Llamar al ${tel.replace(/(\d{3})(\d{2})(\d{2})(\d{2})/,"$1 $2 $3 $4")}</a>`:`<span class="b no">Sin teléfono</span>`}</div></section>`;
+const sec=(n,i,cl,t,b)=>{h+=`<section id="s${S.length}" class="${cl}">${t?`<h2>${t}</h2>`:""}${b}</section>`;S.push([n,i])};
+const blo=a=>a.map(([c,t,l])=>`<h3>${esc(t)}</h3>${ul(l)}`).join("");
+if(em){sec("Peligros","al","pe","Peligros",ul(d.pel,"gra"));
+sec("Actuar","ok","ac","Cómo actuar",ul(d.pro,"gra")+(d.mat&&d.mat.length?`<h3>Qué arde y con qué atacarlo</h3>`+d.mat.map(([n,p,a])=>det(rich(n),`<div class="pe"><h4>Peligro</h4>${ul(p)}</div><div class="ac"><h4>Atacar</h4>${ul(a)}</div>`)).join(""):""))}
+else if(col){sec("Preguntar","per","pe",esc(P[0][1]),ul(P[0][2],"gra")+blo([P[1]]));sec("Actuar","ok","ac","Cómo actuar",blo(P.slice(2)))}
+else sec("Actuar","ok","ac",esc(P[0][1]),ul(P[0][2],"gra")+`<div class="dos" style="grid-template-columns:1fr">${ext(web+"/int","Guía completa")}</div>`);
+sec("Más","mas","","Más datos",(d.nota?`<h3>Por confirmar</h3><p>${esc(d.nota)}</p>`:"")+(d.vec?`<h3>En la misma dirección</h3><p>${d.vec.map(esc).join(", ")}</p>`:"")
++(d.prop||d.neigh?det("Alrededor",(d.neigh?`<p>${rich(d.neigh)}</p>`:"")+ul(d.prop)):"")+(d.datos?det("La empresa",`<p>${rich(d.datos)}</p>`):"")
++det("Rutas alternativas",rs.map(r=>`<div class="dos" style="grid-template-columns:1fr">${ext(r.alt,`${esc(r.l.replace(/^d/,"D"))}${r.x?` (+${r.x} min)`:""}`)}</div>`).join("")+ot.map(r=>`<div class="dos" style="grid-template-columns:1fr">${ext(r.nav,esc(r.l))}</div>`).join(""))
++`<div class="dos" style="grid-template-columns:1fr">${ext(web+"/r/0","Revisión")}</div><p class="pie">${d.c==="may"?"Revisión y Guía completa abren":"Revisión abre"} la app actual. Pautas en borrador, sin validar por el CEIS-Rioja. Rutas de turismo: comprobar gálibo y giro del camión. El teléfono no es de 24 horas.</p>`);
+app.innerHTML=h+`</div><div class="sal"><nav aria-label="Ir a">${S.map(([n,i],k)=>`<button type="button" data-j="${k}">${ic(i,28)}${n}</button>${k?"":`<a href="#p-${d.id}">${ic("pla",28)}Planos</a><a href="#v-${d.id}">${ic("vie",28)}Viento</a>`}`).join("")}</nav></div>`;
+saltos=S;scrollTo(0,0);marca();croquis(d)}
+const ZD={c:50,t:100,f:200},zn=d=>d.zp||ZD,mt=n=>n.toLocaleString("es-ES")+" m";
+const tresZ=d=>`<span class="zz"><span class="c"><small>Caliente</small>${mt(zn(d).c)}</span><span class="t"><small>Templada</small>${mt(zn(d).t)}</span><span class="f"><small>Fría</small>${mt(zn(d).f)}</span></span>`;
+// viento de ejemplo para la demo: dir = de dónde viene, en grados
+const RU=["N","NE","E","SE","S","SO","O","NO"],RN=["norte","nordeste","este","sudeste","sur","suroeste","oeste","noroeste"],VV=[["Flojo",8,14,35],["Medio",22,35,25],["Fuerte",45,70,15]];let W={dir:315,v:1};
+const pol=(a,r)=>[r*Math.sin(a*Math.PI/180),-r*Math.cos(a*Math.PI/180)],P1=(a,r)=>pol(a,r).map(x=>x.toFixed(1)).join(",");
+const sectorSvg=(to,an,r)=>`M0,0 L${P1(to-an,r)} A${r},${r} 0 0 1 ${P1(to+an,r)} Z`;
+function vista(d){saltos=[];const em=d.c==="emp";
+app.innerHTML=`<div class="bar"><div class="w"><a class="vol" href="#f-${d.id}">${ic("v")}Volver</a><span class="t" aria-hidden="true"></span>${b112}</div></div><div class="cab"><div class="w nom"><h1>${em?"Viento y zonas":"Viento y humo"}</h1><p>${esc(d.n)}</p></div></div><div class="gal"></div><div class="w" style="padding-bottom:40px">
+<p class="eje"><b>Viento de ejemplo, no es el real.</b> En la app definitiva saldrá en directo.</p>
+<div id="vv" aria-live="polite"></div>
+<div class="fig" id="fig">${d.cq?`<img data-q="1" alt="Croquis de la nave y sus vecinas">`:""}<svg id="fs" role="img"></svg></div>
+${em?`<div class="zz" style="border-radius:10px;overflow:hidden;margin-top:10px">${tresZ(d).slice(17,-7)}</div><p style="margin-top:10px;font-weight:600">${d.zp?`Lo más restrictivo de sus productos: ${esc(d.zp.nom)}${d.zp.por&&d.zp.por!==d.zp.nom?` y ${esc(d.zp.por)}`:""}.`:"Sin producto identificado: son distancias por defecto. Ajustar en la intervención."}${zn(d).f>250?" La zona fría no cabe en el dibujo.":""}</p>${d.zp&&d.zp.am?`<p class="eje"><b>Amoníaco sin confirmar.</b> No consta que lo tengan, y es lo que marca estas distancias. Preguntar en la visita.</p>`:""}${d.cf?`<p class="eje"><b>Nave sin confirmar.</b> El centro del dibujo puede no ser la empresa.</p>`:""}`:""}
+<p class="lbl" style="margin-top:18px;font:700 21px var(--ti)">Prueba otro viento</p>
+<div class="gir"><button type="button" class="b" id="g-i" data-g="-45">Más a la izquierda</button><button type="button" class="b" id="g-d" data-g="45">Más a la derecha</button></div>
+<div class="gir tres">${VV.map((x,i)=>`<button type="button" class="b" id="v-${i}" data-v="${i}">${x[0]}</button>`).join("")}</div>
+${em&&d.zl?`<details style="margin-top:14px"><summary>Distancias por producto${ic("ga")}</summary><div class="in">${d.zl.map(z=>`<h4>${esc(z.nom)}</h4><p>ONU ${esc(z.un)}. Caliente ${mt(z.c)}, templada ${mt(z.t)}, fría ${mt(z.f)}.${z.nota?" "+esc(z.nota):""}</p>`).join("")}</div></details>`:""}
+${em?`<a class="b" style="margin-top:16px" href="https://rauladper-oss.github.io/${APP.emp}/#/e/${d.id}/mapa/zonas" target="_blank" rel="noopener">Ver el viento real en la app actual</a>`:""}
+<p class="pie">${em?"Distancias de la guía GRE 2024, pensada para transporte y no para naves. Manda el criterio del mando. ":""}El humo dibujado es orientativo: manda lo que ves.</p></div>`;
+scrollTo(0,0);pintaV(d);croquis(d)}
+function pintaV(d){const em=d.c==="emp",z=zn(d),to=(W.dir+180)%360,x=VV[W.v],i=W.dir/45,j=to/45,s=d.sc||1.6;
+$("vv").innerHTML=`<div class="vto"><svg viewBox="-60 -60 120 120" aria-hidden="true"><circle r="57" fill="#fff" stroke="#14181c" stroke-width="5"/>${[["N",0],["E",90],["S",180],["O",270]].map(([l,a])=>{const p=pol(a,42);return`<text x="${p[0]}" y="${p[1]+6}" text-anchor="middle" font-size="17" font-weight="800" fill="${l==="N"?"#d1121c":"#14181c"}">${l}</text>`}).join("")}<path transform="rotate(${to})" d="M0-33 14-6H5V28H-5V-6H-14Z" fill="#0b5cc4"/></svg><div><b>El humo va al ${RN[j]}</b><p>Llega por el ${RN[i]}, con el viento a la espalda.</p><p>${x[1]} km/h, rachas ${x[2]}</p></div></div>`;
+// H = medio lado del dibujo en metros; siempre cabe la zona templada
+const H=Math.max(125,em?z.t*1.12:0),u=H/125,im=app.querySelector(".fig img");if(im)im.style.width=560/s/(2*H)*100+"%";
+const a=pol(W.dir,H*.8),et=(p,t,c,f="#fff")=>{const w=(t.length*7.6+14)*u;return`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><rect x="${-w/2}" y="${-10*u}" width="${w}" height="${20*u}" rx="${4*u}" fill="${c}"/><text text-anchor="middle" y="${5*u}" font-size="${14*u}" font-weight="800" fill="${f}">${t}</text></g>`};
+const g=$("fs");g.setAttribute("viewBox",`${-H} ${-H} ${2*H} ${2*H}`);g.setAttribute("aria-label",`Viento del ${RN[i]}. El humo va al ${RN[j]}.`+(em?` Zona caliente ${z.c} metros, templada ${z.t}, fría ${z.f}.`:""));
+g.innerHTML=(em?`<circle r="${z.t}" fill="#ffd21f" fill-opacity=".34" stroke="#b58f00" stroke-width="${2*u}"/>`:"")
++`<path d="${sectorSvg(to,x[3],H*1.5)}" fill="#59636c" fill-opacity=".38" stroke="#3b444c" stroke-width="${1.2*u}" stroke-dasharray="${5*u} ${4*u}"/>`
++(em?`<path d="${sectorSvg(to,30,z.c*2)}" fill="#d1121c" fill-opacity=".34"/><circle r="${z.c}" fill="#d1121c" fill-opacity=".34" stroke="#d1121c" stroke-width="${2.500*u}"/>`:"")
++`<path d="M${a.map(n=>(n*.86).toFixed(1)).join(",")} L${pol(W.dir,em?Math.min(z.c+6*u,H*.6):H*.16).map(n=>n.toFixed(1)).join(",")}" stroke="#1d8038" stroke-width="${5*u}" stroke-dasharray="${9*u} ${5*u}"/><circle r="${5*u}" fill="#14181c" stroke="#fff" stroke-width="${2*u}"/>`
++et(a,"Llega por aquí","#1d8038")+et(pol(to,H*.82),"Humo","#3b444c")+(em?et(pol(to+90,z.c),mt(z.c),"#d1121c")+et(pol(to+90,Math.min(z.t,H*.8)),mt(z.t),"#ffd21f","#14181c"):"");
+VV.forEach((_,k)=>$("v-"+k).setAttribute("aria-pressed",k===W.v))}
+function planos(d){saltos=[];const web=`https://rauladper-oss.github.io/${APP[d.c==="emp"?"emp":"cen"]}/#/e/${d.id}/planos`,ext=(c,t)=>`<a class="b ${c}" href="${web}" target="_blank" rel="noopener">${t}</a>`;
+app.innerHTML=`<div class="bar baj"><div class="w"><a class="vol" href="#f-${d.id}">${ic("v")}Volver</a><span class="t" aria-hidden="true"></span>${b112}</div></div><div class="cab"><div class="w nom"><h1>Planos</h1><p>${esc(d.n)}</p></div></div><div class="gal"></div><div class="w" style="padding-bottom:40px">
+${d.cq?`<div class="vis"><div id="vi" tabindex="0" aria-label="Croquis, se puede arrastrar"><img id="im" data-q="1" alt="Croquis del Catastro con la nave en rojo y las vecinas en gris"></div><nav><button type="button" data-z="1.5" aria-label="Ampliar">+</button><button type="button" data-z=".667" aria-label="Reducir">−</button></nav></div>
+${d.cf?`<p style="margin-top:12px;padding:12px 14px;background:var(--am);color:#14181c;border-radius:10px;font-weight:700">${d.cf===1?"Posición aproximada, por la calle. Confirmar cuál es la nave.":"Nave sin confirmar. La cruz marca el punto aproximado."}</p>`:""}
+<div class="ley">${d.cf===2?"":`<span><i style="background:#e07070;border:3px solid #c62828"></i>La empresa</span>`}<span><i style="background:#b8c1c7"></i>Edificios vecinos</span><span><i style="background:#1a5fb4;height:6px"></i>Hacia el parque</span></div>
+<p class="pie" style="padding-block:8px 0">Croquis del Catastro. No enseña el interior.</p>`:""}
+<section class="ac" style="padding-top:22px"><h2>Planos del edificio</h2></section>${ext("ir",ic("pla",32)+"Ver planos")}<div class="dos" style="grid-template-columns:1fr">${ext("",ic("mas")+"Añadir un plano")}</div>
+<p class="pie">En la demo, estos dos botones abren la app actual. Los planos solo los ve la dotación autorizada, con su correo. En la definitiva saldrán aquí mismo.</p></div>`;
+scrollTo(0,0);if(d.cq){zo=0;zoom(1.4);croquis(d)}}
+let zo=1;const QF={},QU={};
+// los croquis van en 8 ficheros; se baja solo el que toca y se guarda en memoria
+function croquis(d){if(!d.cq)return;const p=im=>{const i=app.querySelector("[data-q]");if(i&&location.hash.slice(3)===d.id)i.src=QU[d.id]||(QU[d.id]=URL.createObjectURL(new Blob([im],{type:"image/svg+xml"})))};
+(QF[d.cq]||(QF[d.cq]=fetch(`croquis-${d.cq}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(l=>p(l.find(x=>x.id===d.id).svg)).catch(()=>{delete QF[d.cq];const i=app.querySelector("[data-q]");if(i)i.alt="Croquis sin cargar: comprueba la conexión",i.style.visibility="visible"})}
+function zoom(f){const v=$("vi"),i=$("im"),a=zo||0,n=a?Math.max(1,Math.min(6,a*f)):f,w=v.clientWidth,x=a?(v.scrollLeft+w/2)/(w*a):.5,y=a?(v.scrollTop+v.clientHeight/2)/(w*a/1.4):.5;zo=n;i.style.width=w*n+"px";i.style.height=w*n/1.4+"px";v.scrollLeft=x*w*n-w/2;v.scrollTop=y*w*n/1.4-v.clientHeight/2}
+function pon(n){document.querySelectorAll("[data-j]").forEach((b,i)=>i===n?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"))}
+function marca(){if(!saltos.length)return;$("bar").classList.toggle("baj",scrollY>70);if(Date.now()<bloq)return;let n=0;saltos.forEach((_,i)=>{if($("s"+i).getBoundingClientRect().top<innerHeight*.4)n=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)n=saltos.length-1;pon(scrollY<8?0:n)}
+function ruta(){const h=location.hash.slice(1),d=/^[fpv]-/.test(h)&&D.find(x=>x.id===h.slice(2));d?h[0]==="p"?planos(d):h[0]==="v"?vista(d):ficha(d):inicio()}
+const aviso=t=>{document.querySelector(".av")?.remove();clearTimeout(tt);const e=document.createElement("div");e.className="av";e.setAttribute("role","status");e.textContent=t;document.body.append(e);tt=setTimeout(()=>e.remove(),3500)};
+app.addEventListener("click",e=>{const b=e.target.closest("button,a");if(!b)return;const s=b.dataset;
+if(s.a)return aviso("En la app definitiva, este botón llama al 112. En la demo no llama.");
+if(s.z)return zoom(+s.z);
+if(s.g||s.v){if(s.g)W.dir=(W.dir+ +s.g+360)%360;else W.v=+s.v;return pintaV(D.find(x=>x.id===location.hash.slice(3)))}
+if(s.j){const n=+s.j;bloq=Date.now()+700;pon(n);const r=matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";n?$("s"+n).scrollIntoView({behavior:r}):scrollTo({top:0,behavior:r});return}
+if(b.classList.contains("it")){y0=scrollY;return}
+if(s.c||s.m||s.s){if(s.c)E={...E,c:s.c,s:""};if(s.m)E={...E,m:s.m,s:""};if(s.s)E.s=E.s===s.s?"":s.s;try{localStorage.setItem(KEY,JSON.stringify(E))}catch(x){}
+const id=b.id;nav();const n=$(id);n.focus({preventScroll:true});if(s.s&&E.s){const t=n.getBoundingClientRect().top;if(t<0||t>innerHeight*.55)scrollTo({top:scrollY+t-12})}}});
+addEventListener("scroll",marca,{passive:true});
+fetch("datos.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;const X={I:"guarderia",S:"instituto",R:"residencia ancianos",D:"mayores ancianos",H:"mayores jubilados"};D.forEach(d=>d.b=nz([d.n,d.g,d.a,PQ[d.m],X[d.tp]||(d.c==="col"?"colegio":"empresa")].join(" ")));addEventListener("hashchange",ruta);ruta()}).catch(()=>{app.querySelector("p").textContent="No se han cargado los datos. Comprueba la conexión y vuelve a abrir."});
+}
+</script></body></html>

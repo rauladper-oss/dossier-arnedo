@@ -529,7 +529,7 @@ document.addEventListener("click", async e => {
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { msg.textContent = "Escribe un correo válido."; return; }
     b.disabled = true;
     try {
-      if (a === "otp") { msg.textContent = "Enviando…"; const { error } = await SB.auth.signInWithOtp({ email: em, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true } }); if (error) throw error;
+      if (a === "otp") { msg.textContent = "Enviando…"; const { error } = await SB.auth.signInWithOtp({ email: em, options: { emailRedirectTo: location.origin + location.pathname.replace(/[^/]*$/, ""), shouldCreateUser: true } }); if (error) throw error;
         $("lc_" + k).style.display = "flex"; msg.textContent = "Mira tu correo (y la carpeta Spam) y escribe el código."; ls.set("nb_mail", em); }
       else { const tk = ($("lt_" + k).value || "").replace(/\D/g, ""); if (tk.length < 6) { msg.textContent = "El código tiene 6 cifras o más."; b.disabled = false; return; }
         msg.textContent = "Comprobando…"; const { error } = await SB.auth.verifyOtp({ email: em, token: tk, type: "email" }); if (error) throw error; await cargaPerfil(); render(); return; }

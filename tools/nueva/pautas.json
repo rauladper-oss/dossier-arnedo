@@ -1,0 +1,494 @@
+{
+"altaI": [
+[
+"#0b1f3a",
+"Al llegar, pregunta",
+[
+"¿<b>Falta alguien</b>? ¿Quién y dónde se le vio por última vez?",
+"¿Está hecho el recuento por aulas? Que te lo dé una sola persona.",
+"¿Dónde está el fuego o el olor y qué hay ahí?",
+"¿Queda alguien esperando en planta alta o confinado?",
+"¿Están cortados gas, electricidad y ventilación?"
+]
+],
+[
+"#8a5a00",
+"Quién hay dentro",
+[
+"<b>Ningún niño sale solo.</b> Cada bebé ocupa a un adulto, o van varios en una cuna.",
+"Pregunta primero por el dormitorio: a la hora de la siesta están dormidos y con menos luz.",
+"Pide refuerzo sanitario y manos para trasladar desde el primer aviso."
+]
+],
+[
+"#c62828",
+"Fuego dentro del edificio",
+[
+"Falta alguien o hay gente en planta alta: la búsqueda va primero, con línea protegida.",
+"Protege la escalera: puertas cerradas y sin humo, es la salida de todos.",
+"Escala a la fachada de las aulas ocupadas, aunque aún no haga falta.",
+"No cruces mangueras por la salida de los niños. Entra por otra puerta si la hay.",
+"Aula ocupada con el pasillo lleno de humo: puerta cerrada, rendija tapada, a la ventana, y se les saca por fuera."
+]
+],
+[
+"#1a5c8a",
+"Humo de fuera o fuga de gas",
+[
+"Valora <b>confinar</b> antes que evacuar: sacar a todos al patio puede meterlos en la nube.",
+"Ventanas y puertas cerradas, ventilación parada, aulas del lado contrario.",
+"Fuga de gas dentro: evacuar, sin tocar timbres ni interruptores."
+]
+],
+[
+"#2e7d32",
+"Fuera",
+[
+"Punto de encuentro lejos de fachada, camiones y humo. Si no vale, muévelo pronto.",
+"Repite el recuento allí, aula por aula.",
+"Pide Policía Local para cortar la calle y apartar a las familias.",
+"Los niños se entregan en otro sitio y lo hace el centro, con lista. Bomberos no entrega niños."
+]
+]
+],
+"altaP": [
+[
+"#0b1f3a",
+"Al llegar, pregunta",
+[
+"¿<b>Falta alguien</b>? ¿Quién y dónde se le vio por última vez?",
+"¿Está hecho el recuento por aulas? Que te lo dé una sola persona.",
+"¿Dónde está el fuego o el olor y qué hay ahí?",
+"¿Queda alguien esperando en planta alta o confinado?",
+"¿Están cortados gas, electricidad y ventilación?"
+]
+],
+[
+"#8a5a00",
+"Quién hay dentro",
+[
+"Los de 3 a 6 años salen en fila con su maestra. Si se rompe la fila, se esconden: mira bajo mesas, baños y armarios.",
+"Pregunta por comedor, gimnasio y patio: no están en su aula.",
+"Busca al alumnado con movilidad reducida o apoyo."
+]
+],
+[
+"#c62828",
+"Fuego dentro del edificio",
+[
+"Falta alguien o hay gente en planta alta: la búsqueda va primero, con línea protegida.",
+"Protege la escalera: puertas cerradas y sin humo, es la salida de todos.",
+"Escala a la fachada de las aulas ocupadas, aunque aún no haga falta.",
+"No cruces mangueras por la salida de los niños. Entra por otra puerta si la hay.",
+"Aula ocupada con el pasillo lleno de humo: puerta cerrada, rendija tapada, a la ventana, y se les saca por fuera."
+]
+],
+[
+"#1a5c8a",
+"Humo de fuera o fuga de gas",
+[
+"Valora <b>confinar</b> antes que evacuar: sacar a todos al patio puede meterlos en la nube.",
+"Ventanas y puertas cerradas, ventilación parada, aulas del lado contrario.",
+"Fuga de gas dentro: evacuar, sin tocar timbres ni interruptores."
+]
+],
+[
+"#2e7d32",
+"Fuera",
+[
+"Punto de encuentro lejos de fachada, camiones y humo. Si no vale, muévelo pronto.",
+"Repite el recuento allí, aula por aula.",
+"Pide Policía Local para cortar la calle y apartar a las familias.",
+"Los niños se entregan en otro sitio y lo hace el centro, con lista. Bomberos no entrega niños."
+]
+]
+],
+"altaM": [
+[
+"#0b1f3a",
+"Al llegar, pregunta",
+[
+"¿<b>Falta alguien</b>? ¿Quién y dónde se le vio por última vez?",
+"¿Está hecho el recuento por aulas? Que te lo dé una sola persona.",
+"¿Dónde está el fuego o el olor y qué hay ahí?",
+"¿Queda alguien esperando en planta alta o confinado?",
+"¿Están cortados gas, electricidad y ventilación?"
+]
+],
+[
+"#8a5a00",
+"Quién hay dentro",
+[
+"Los de 3 a 6 años salen en fila con su maestra. Si se rompe la fila, se esconden: mira bajo mesas, baños y armarios.",
+"Pregunta por comedor, gimnasio y patio: no están en su aula.",
+"Busca al alumnado con movilidad reducida o apoyo."
+]
+],
+[
+"#c62828",
+"Fuego dentro del edificio",
+[
+"Falta alguien o hay gente en planta alta: la búsqueda va primero, con línea protegida.",
+"Protege la escalera: puertas cerradas y sin humo, es la salida de todos.",
+"Escala a la fachada de las aulas ocupadas, aunque aún no haga falta.",
+"No cruces mangueras por la salida de los niños. Entra por otra puerta si la hay.",
+"Aula ocupada con el pasillo lleno de humo: puerta cerrada, rendija tapada, a la ventana, y se les saca por fuera."
+]
+],
+[
+"#1a5c8a",
+"Humo de fuera o fuga de gas",
+[
+"Valora <b>confinar</b> antes que evacuar: sacar a todos al patio puede meterlos en la nube.",
+"Ventanas y puertas cerradas, ventilación parada, aulas del lado contrario.",
+"Fuga de gas dentro: evacuar, sin tocar timbres ni interruptores."
+]
+],
+[
+"#2e7d32",
+"Fuera",
+[
+"Punto de encuentro lejos de fachada, camiones y humo. Si no vale, muévelo pronto.",
+"Repite el recuento allí, aula por aula.",
+"Pide Policía Local para cortar la calle y apartar a las familias.",
+"Los niños se entregan en otro sitio y lo hace el centro, con lista. Bomberos no entrega niños."
+]
+]
+],
+"altaS": [
+[
+"#0b1f3a",
+"Al llegar, pregunta",
+[
+"¿<b>Falta alguien</b>? ¿Quién y dónde se le vio por última vez?",
+"¿Está hecho el recuento por aulas? Que te lo dé una sola persona.",
+"¿Dónde está el fuego o el olor y qué hay ahí?",
+"¿Queda alguien esperando en planta alta o confinado?",
+"¿Están cortados gas, electricidad y ventilación?"
+]
+],
+[
+"#8a5a00",
+"Quién hay dentro",
+[
+"Sale casi todo el alumnado por su pie, pero en grupo grande y con móvil: llegarán familias antes de que acabes.",
+"Busca al alumnado con movilidad reducida: suele esperar en un refugio de planta alta.",
+"Pregunta por laboratorio, talleres y ciclos de FP."
+]
+],
+[
+"#c62828",
+"Fuego dentro del edificio",
+[
+"Falta alguien o hay gente en planta alta: la búsqueda va primero, con línea protegida.",
+"Protege la escalera: puertas cerradas y sin humo, es la salida de todos.",
+"Escala a la fachada de las aulas ocupadas, aunque aún no haga falta.",
+"No cruces mangueras por la salida de los niños. Entra por otra puerta si la hay.",
+"Aula ocupada con el pasillo lleno de humo: puerta cerrada, rendija tapada, a la ventana, y se les saca por fuera."
+]
+],
+[
+"#1a5c8a",
+"Humo de fuera o fuga de gas",
+[
+"Valora <b>confinar</b> antes que evacuar: sacar a todos al patio puede meterlos en la nube.",
+"Ventanas y puertas cerradas, ventilación parada, aulas del lado contrario.",
+"Fuga de gas dentro: evacuar, sin tocar timbres ni interruptores."
+]
+],
+[
+"#2e7d32",
+"Fuera",
+[
+"Punto de encuentro lejos de fachada, camiones y humo. Si no vale, muévelo pronto.",
+"Repite el recuento allí, aula por aula.",
+"Pide Policía Local para cortar la calle y apartar a las familias.",
+"Los niños se entregan en otro sitio y lo hace el centro, con lista. Bomberos no entrega niños."
+]
+]
+],
+"altaR": [
+[
+"#c62828",
+"Los primeros minutos",
+[
+"<b>Saca a quien esté en la habitación que arde y cierra la puerta.</b> Así el humo no llega al resto.",
+"Pregunta qué habitación, quién falta y cuántos cuidadores hay.",
+"No vacíes el edificio: mueve solo esa zona al sector de al lado.",
+"Mete la manguera por otra entrada, para no dejar abierta la puerta cortafuegos.",
+"De noche, pide desde el primer aviso el segundo parque y ambulancias."
+]
+]
+],
+"altaD": [
+[
+"#c62828",
+"Los primeros minutos",
+[
+"<b>Saca a quien esté en la habitación que arde y cierra la puerta.</b> Así el humo no llega al resto.",
+"Pregunta qué habitación, quién falta y cuántos cuidadores hay.",
+"No vacíes el edificio: mueve solo esa zona al sector de al lado.",
+"Mete la manguera por otra entrada, para no dejar abierta la puerta cortafuegos.",
+"Es de día: hay personal, pero también cocina, transporte y visitas."
+]
+]
+],
+"altaH": [
+[
+"#c62828",
+"Fuego en un hogar de mayores",
+[
+"Se evacua entero, como un local público: a la calle, por la salida más lejana al fuego.",
+"Hay bastones, andadores y alguna silla. Un bombero en la salida, para que no se atasque.",
+"Revisa aseos, bar, cocina, biblioteca y peluquería.",
+"No hay lista de presentes. Pregunta a quien lleva el bar o la actividad."
+]
+]
+],
+"bajaI": [
+[
+"#0b1f3a",
+"Al llegar, pregunta",
+[
+"¿<b>Falta alguien</b>? ¿Quién y dónde se le vio por última vez?",
+"¿Está hecho el recuento por aulas? Que te lo dé una sola persona.",
+"¿Dónde está el fuego o el olor y qué hay ahí?",
+"¿Queda alguien esperando en planta alta o confinado?",
+"¿Están cortados gas, electricidad y ventilación?"
+]
+],
+[
+"#8a5a00",
+"Quién hay dentro",
+[
+"<b>Ningún niño sale solo.</b> Cada bebé ocupa a un adulto, o van varios en una cuna.",
+"Pregunta primero por el dormitorio: a la hora de la siesta están dormidos y con menos luz.",
+"Pide refuerzo sanitario y manos para trasladar desde el primer aviso."
+]
+],
+[
+"#c62828",
+"Fuego dentro del edificio",
+[
+"Falta alguien o hay gente en planta alta: la búsqueda va primero, con línea protegida.",
+"Protege la escalera: puertas cerradas y sin humo, es la salida de todos.",
+"Escala a la fachada de las aulas ocupadas, aunque aún no haga falta.",
+"No cruces mangueras por la salida de los niños. Entra por otra puerta si la hay.",
+"Aula ocupada con el pasillo lleno de humo: puerta cerrada, rendija tapada, a la ventana, y se les saca por fuera."
+]
+],
+[
+"#1a5c8a",
+"Humo de fuera o fuga de gas",
+[
+"Valora <b>confinar</b> antes que evacuar: sacar a todos al patio puede meterlos en la nube.",
+"Ventanas y puertas cerradas, ventilación parada, aulas del lado contrario.",
+"Fuga de gas dentro: evacuar, sin tocar timbres ni interruptores."
+]
+],
+[
+"#2e7d32",
+"Fuera",
+[
+"Punto de encuentro lejos de fachada, camiones y humo. Si no vale, muévelo pronto.",
+"Repite el recuento allí, aula por aula.",
+"Pide Policía Local para cortar la calle y apartar a las familias.",
+"Los niños se entregan en otro sitio y lo hace el centro, con lista. Bomberos no entrega niños."
+]
+]
+],
+"bajaP": [
+[
+"#0b1f3a",
+"Al llegar, pregunta",
+[
+"¿<b>Falta alguien</b>? ¿Quién y dónde se le vio por última vez?",
+"¿Está hecho el recuento por aulas? Que te lo dé una sola persona.",
+"¿Dónde está el fuego o el olor y qué hay ahí?",
+"¿Queda alguien esperando en planta alta o confinado?",
+"¿Están cortados gas, electricidad y ventilación?"
+]
+],
+[
+"#8a5a00",
+"Quién hay dentro",
+[
+"Los de 3 a 6 años salen en fila con su maestra. Si se rompe la fila, se esconden: mira bajo mesas, baños y armarios.",
+"Pregunta por comedor, gimnasio y patio: no están en su aula.",
+"Busca al alumnado con movilidad reducida o apoyo."
+]
+],
+[
+"#c62828",
+"Fuego dentro del edificio",
+[
+"Falta alguien o hay gente en planta alta: la búsqueda va primero, con línea protegida.",
+"Protege la escalera: puertas cerradas y sin humo, es la salida de todos.",
+"Escala a la fachada de las aulas ocupadas, aunque aún no haga falta.",
+"No cruces mangueras por la salida de los niños. Entra por otra puerta si la hay.",
+"Aula ocupada con el pasillo lleno de humo: puerta cerrada, rendija tapada, a la ventana, y se les saca por fuera."
+]
+],
+[
+"#1a5c8a",
+"Humo de fuera o fuga de gas",
+[
+"Valora <b>confinar</b> antes que evacuar: sacar a todos al patio puede meterlos en la nube.",
+"Ventanas y puertas cerradas, ventilación parada, aulas del lado contrario.",
+"Fuga de gas dentro: evacuar, sin tocar timbres ni interruptores."
+]
+],
+[
+"#2e7d32",
+"Fuera",
+[
+"Punto de encuentro lejos de fachada, camiones y humo. Si no vale, muévelo pronto.",
+"Repite el recuento allí, aula por aula.",
+"Pide Policía Local para cortar la calle y apartar a las familias.",
+"Los niños se entregan en otro sitio y lo hace el centro, con lista. Bomberos no entrega niños."
+]
+]
+],
+"bajaM": [
+[
+"#0b1f3a",
+"Al llegar, pregunta",
+[
+"¿<b>Falta alguien</b>? ¿Quién y dónde se le vio por última vez?",
+"¿Está hecho el recuento por aulas? Que te lo dé una sola persona.",
+"¿Dónde está el fuego o el olor y qué hay ahí?",
+"¿Queda alguien esperando en planta alta o confinado?",
+"¿Están cortados gas, electricidad y ventilación?"
+]
+],
+[
+"#8a5a00",
+"Quién hay dentro",
+[
+"Los de 3 a 6 años salen en fila con su maestra. Si se rompe la fila, se esconden: mira bajo mesas, baños y armarios.",
+"Pregunta por comedor, gimnasio y patio: no están en su aula.",
+"Busca al alumnado con movilidad reducida o apoyo."
+]
+],
+[
+"#c62828",
+"Fuego dentro del edificio",
+[
+"Falta alguien o hay gente en planta alta: la búsqueda va primero, con línea protegida.",
+"Protege la escalera: puertas cerradas y sin humo, es la salida de todos.",
+"Escala a la fachada de las aulas ocupadas, aunque aún no haga falta.",
+"No cruces mangueras por la salida de los niños. Entra por otra puerta si la hay.",
+"Aula ocupada con el pasillo lleno de humo: puerta cerrada, rendija tapada, a la ventana, y se les saca por fuera."
+]
+],
+[
+"#1a5c8a",
+"Humo de fuera o fuga de gas",
+[
+"Valora <b>confinar</b> antes que evacuar: sacar a todos al patio puede meterlos en la nube.",
+"Ventanas y puertas cerradas, ventilación parada, aulas del lado contrario.",
+"Fuga de gas dentro: evacuar, sin tocar timbres ni interruptores."
+]
+],
+[
+"#2e7d32",
+"Fuera",
+[
+"Punto de encuentro lejos de fachada, camiones y humo. Si no vale, muévelo pronto.",
+"Repite el recuento allí, aula por aula.",
+"Pide Policía Local para cortar la calle y apartar a las familias.",
+"Los niños se entregan en otro sitio y lo hace el centro, con lista. Bomberos no entrega niños."
+]
+]
+],
+"bajaS": [
+[
+"#0b1f3a",
+"Al llegar, pregunta",
+[
+"¿<b>Falta alguien</b>? ¿Quién y dónde se le vio por última vez?",
+"¿Está hecho el recuento por aulas? Que te lo dé una sola persona.",
+"¿Dónde está el fuego o el olor y qué hay ahí?",
+"¿Queda alguien esperando en planta alta o confinado?",
+"¿Están cortados gas, electricidad y ventilación?"
+]
+],
+[
+"#8a5a00",
+"Quién hay dentro",
+[
+"Sale casi todo el alumnado por su pie, pero en grupo grande y con móvil: llegarán familias antes de que acabes.",
+"Busca al alumnado con movilidad reducida: suele esperar en un refugio de planta alta.",
+"Pregunta por laboratorio, talleres y ciclos de FP."
+]
+],
+[
+"#c62828",
+"Fuego dentro del edificio",
+[
+"Falta alguien o hay gente en planta alta: la búsqueda va primero, con línea protegida.",
+"Protege la escalera: puertas cerradas y sin humo, es la salida de todos.",
+"Escala a la fachada de las aulas ocupadas, aunque aún no haga falta.",
+"No cruces mangueras por la salida de los niños. Entra por otra puerta si la hay.",
+"Aula ocupada con el pasillo lleno de humo: puerta cerrada, rendija tapada, a la ventana, y se les saca por fuera."
+]
+],
+[
+"#1a5c8a",
+"Humo de fuera o fuga de gas",
+[
+"Valora <b>confinar</b> antes que evacuar: sacar a todos al patio puede meterlos en la nube.",
+"Ventanas y puertas cerradas, ventilación parada, aulas del lado contrario.",
+"Fuga de gas dentro: evacuar, sin tocar timbres ni interruptores."
+]
+],
+[
+"#2e7d32",
+"Fuera",
+[
+"Punto de encuentro lejos de fachada, camiones y humo. Si no vale, muévelo pronto.",
+"Repite el recuento allí, aula por aula.",
+"Pide Policía Local para cortar la calle y apartar a las familias.",
+"Los niños se entregan en otro sitio y lo hace el centro, con lista. Bomberos no entrega niños."
+]
+]
+],
+"bajaR": [
+[
+"#c62828",
+"Los primeros minutos",
+[
+"<b>Saca a quien esté en la habitación que arde y cierra la puerta.</b> Así el humo no llega al resto.",
+"Pregunta qué habitación, quién falta y cuántos cuidadores hay.",
+"No vacíes el edificio: mueve solo esa zona al sector de al lado.",
+"Mete la manguera por otra entrada, para no dejar abierta la puerta cortafuegos.",
+"De noche, pide desde el primer aviso el segundo parque y ambulancias."
+]
+]
+],
+"bajaD": [
+[
+"#c62828",
+"Los primeros minutos",
+[
+"<b>Saca a quien esté en la habitación que arde y cierra la puerta.</b> Así el humo no llega al resto.",
+"Pregunta qué habitación, quién falta y cuántos cuidadores hay.",
+"No vacíes el edificio: mueve solo esa zona al sector de al lado.",
+"Mete la manguera por otra entrada, para no dejar abierta la puerta cortafuegos.",
+"Es de día: hay personal, pero también cocina, transporte y visitas."
+]
+]
+],
+"bajaH": [
+[
+"#c62828",
+"Fuego en un hogar de mayores",
+[
+"Se evacua entero, como un local público: a la calle, por la salida más lejana al fuego.",
+"Hay bastones, andadores y alguna silla. Un bombero en la salida, para que no se atasque.",
+"Revisa aseos, bar, cocina, biblioteca y peluquería.",
+"No hay lista de presentes. Pregunta a quien lleva el bar o la actividad."
+]
+]
+]
+}

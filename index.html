@@ -181,7 +181,7 @@ ${fu>=20?`<p class="eje"${fu>=40?` style="background:var(--ro);color:#fff"`:""}>
 <p class="pie" style="padding-block:8px 0">Dato de las ${hora(W.at)}, del modelo Open-Meteo a 10 m de altura. Se actualiza solo.</p>`;
 // H = medio lado del dibujo en metros; siempre cabe la zona templada
 const H=Math.max(125,em?z.t*1.12:0),u=H/125,im=app.querySelector(".fig img");if(im)im.style.width=560/s/(2*H)*100+"%";
-const a=W?pol(W.dir,H*.8):0,et=(p,t,c,f="#fff")=>{const w=(t.length*7.6+14)*u;return`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><rect x="${-w/2}" y="${-10*u}" width="${w}" height="${20*u}" rx="${4*u}" fill="${c}"/><text text-anchor="middle" y="${5*u}" font-size="${14*u}" font-weight="800" fill="${f}">${t}</text></g>`};
+const a=W?pol(W.dir,H*.8):0,et=(p,t,c,f="#fff")=>{const w=(t.length*7.6+14)*u;return`<g transform="translate(${Math.max(-H+w/2+4*u,Math.min(H-w/2-4*u,p[0])).toFixed(1)} ${p[1].toFixed(1)})"><rect x="${-w/2}" y="${-10*u}" width="${w}" height="${20*u}" rx="${4*u}" fill="${c}"/><text text-anchor="middle" y="${5*u}" font-size="${14*u}" font-weight="800" fill="${f}">${t}</text></g>`};
 const g=$("fs");g.setAttribute("viewBox",`${-H} ${-H} ${2*H} ${2*H}`);g.setAttribute("aria-label",(W?`Viento del ${RN[i]}. El humo va al ${RN[j]}.`:"Sin datos del viento.")+(em?` Zona caliente ${z.c} metros, templada ${z.t}, fría ${z.f}.`:""));
 g.innerHTML=(em?`<circle r="${z.t}" fill="#ffd21f" fill-opacity=".34" stroke="#b58f00" stroke-width="${2*u}"/>`:"")
 +(W?`<path d="${sectorSvg(to,an,H*1.5)}" fill="#59636c" fill-opacity=".38" stroke="#3b444c" stroke-width="${1.2*u}" stroke-dasharray="${5*u} ${4*u}"/>`:"")

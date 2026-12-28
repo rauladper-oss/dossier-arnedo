@@ -9,6 +9,7 @@ if(h.startsWith("#/z/"))return location.replace("./#"+(u?"f-"+u:"inicio"));
 if(!h||h==="#"||h==="#/")return location.replace("./#inicio")};
 ir();addEventListener("hashchange",ir)}
 </script><meta charset="utf-8"><title>Colegios y mayores Rioja Baja</title>
+<script src="envio.js"></script>
 <meta name="robots" content="noindex"><meta name="theme-color" content="#0b1f3a"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png?v=4"><meta name="apple-mobile-web-app-title" content="CEIS Rioja Baja">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -782,17 +783,36 @@ function vRevFin(d, head, isSent){
   <div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="fld"><label for="m_obs">Otros elementos y observaciones</label><textarea id="m_obs" data-m="obs">${esc(R.mt.obs || "")}</textarea></div>
   <div class="det" style="align-items:center"><span style="flex:1;font-weight:700">Fotos generales (fachadas, accesos)</span><label class="cam" for="f_gen" aria-label="Añadir foto general">${svg("cam", "#fff", 26, 2)}</label><input type="file" id="f_gen" data-f="gen" accept="image/*" multiple hidden></div>
   <div class="ph" id="ph_gen"></div><span class="muted">Fotos en total: ${nph}</span></div>
-  <div class="warn"><b>Guardada solo en este móvil.</b> El envío al parque aún no está activado. Comparte el informe para no perderlo.</div>
-  <button class="btn blu big" data-act="share">${svg("send", "#fff", 30, 2.4)} Compartir informe</button>
+  ${R.mt.dot || R.mt.jefe ? "" : `<div class="card"><div class="fld"><label for="m_dot">¿Quién la ha hecho? (turno o nombre)</label><input id="m_dot" data-m="dot"></div></div>`}
+  ${isSent ? `<div class="ok"><b>Revisión enviada.</b></div>` : `<div class="warn"><b>Todavía no se ha enviado.</b> Pulsa el botón azul. No hace falta correo ni clave.</div>`}
+  <button class="btn blu big" data-act="send">${svg("send", "#fff", 30, 2.4)} ${isSent ? "Volver a enviar" : "Enviar revisión"}</button>
+  <div id="sendbox"></div>
+  <span class="muted" style="text-align:center">Necesita cobertura. Si falla, busca señal y vuelve a pulsar.</span>
   <details class="card"><summary>Más opciones</summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
-  <button class="btn sm" data-act="rep">Ver informe</button>
+  <button class="btn sm" data-act="rep">Ver informe</button><button class="btn sm" data-act="share">Compartir informe (WhatsApp…) · no cuenta como envío</button>
   <button class="btn sm" data-act="clr" style="border-color:#c62828;color:#c62828">Borrar esta revisión del móvil y empezar de cero</button><pre class="rp" id="rep" hidden></pre></div></details>
   </div>`;
   paintPh("gen");
 }
+async function enviarAbierto(b){
+  const box = $("sendbox"), d = RD;
+  if (!nMarks(R)) { box.innerHTML = `<div class="alert">No hay nada marcado en la revisión.</div>`; return; }
+  b.disabled = true; box.innerHTML = `<div class="card" id="svmsg" role="status">Preparando…</div>`; const msg = $("svmsg"), r = R;
+  try {
+    const { falta } = await ENVIO({ zona: "baja", d, R: r, items: ALLIT, texto: report(d, r), idbGet, shrink, guarda: () => revSave(d.id, r), aviso: t => msg.textContent = t });
+    ls.set("sent:" + d.id, Date.now() + 1000); if (RD !== d) return;
+    document.body.className = "th-hib";
+    app.innerHTML = hdr("Revisión enviada") + `<div class="pad" style="align-items:center;text-align:center;padding-top:30px">
+    <div style="width:120px;height:120px;border-radius:60px;background:#2e7d32;display:flex;align-items:center;justify-content:center">${svg("check", "#fff", 70, 2.8)}</div>
+    <b style="font-size:27px;line-height:1.2">Enviada a Raúl</b><span style="font-size:18px">${esc(d.name)}<br>Ya puedes cerrar la app.</span>
+    ${falta ? `<div class="warn">${falta} foto(s) ya no estaban en el móvil y no se han enviado.</div>` : ""}
+    <a class="btn blu" style="width:100%" href="#/">Volver al inicio</a><a class="btn" style="width:100%" href="#/e/${d.id}">Volver a la ficha</a></div>`;
+    setTabs(null); scrollTo(0, 0);
+  } catch (e) { msg.innerHTML = `<b style="color:#c62828">Sin enviar.</b> ${esc(errTxt(e))}. La revisión sigue guardada en este móvil: vuelve a pulsar cuando tengas cobertura.`; b.disabled = false; }
+}
 async function enviar(b){
   const box = $("sendbox"), d = RD;
-  if (!SB) { box.innerHTML = `<div class="warn"><b>Todavía sin conectar.</b> Planos compartidos y envío al parque se activan más adelante, con correo autorizado.</div>`; return; }
+  if (!SB) return enviarAbierto(b);
   if (!ses) { box.innerHTML = loginHtml("rv", "Para enviar la revisión al parque."); box.scrollIntoView({behavior: "smooth", block: "center"}); return; }
   if (!miembro()) { box.innerHTML = noAut(); return; }
   if (!nMarks(R)) { box.innerHTML = `<div class="alert">No hay nada marcado en la revisión.</div>`; return; }
@@ -945,7 +965,7 @@ async function vMis(){
   const box = $("mis");
   const pend = pendientes();
   const loc = pend.length ? `<b class="h2">Sin enviar en este aparato</b>${pend.map(d => `<a class="alert" href="#/e/${d.id}/r/fin" style="display:block"><b>${esc(d.name)}</b> · Pulsa para enviarla</a>`).join("")}` : "";
-  if (!SB) { box.innerHTML = loc + `<div class="warn"><b>Todavía sin conectar.</b> Planos compartidos y envío al parque se activan más adelante, con correo autorizado.</div>`; return; }
+  if (!SB) { box.innerHTML = loc + `<div class="warn">Las revisiones se envían a Raúl desde la propia revisión. Los planos compartidos de colegios y mayores aún no están activados.</div>`; return; }
   if (!ses) { box.innerHTML = loc + loginHtml("pq"); return; }
   if (!miembro()) { box.innerHTML = loc + noAut(); return; }
   const top = `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><b style="color:#2e7d32">● Conectado</b><br><span class="muted">${esc(ses.user.email)} · ${admin() ? "administrador" : "dotación"}</span></span><button class="btn sm" data-act="out">Salir</button></div>`;

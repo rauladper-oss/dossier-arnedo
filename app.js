@@ -350,8 +350,9 @@ function vRevFin(d, head, isSent){
   <div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="fld"><label for="m_obs">Otros elementos y observaciones</label><textarea id="m_obs" data-m="obs">${esc(R.mt.obs || "")}</textarea></div>
   <div class="det" style="align-items:center"><span style="flex:1;font-weight:700">Fotos generales (fachadas, accesos)</span><label class="cam" for="f_gen" aria-label="Añadir foto general">${svg("cam", "#fff", 26, 2)}</label><input type="file" id="f_gen" data-f="gen" accept="image/*" multiple hidden></div>
   <div class="ph" id="ph_gen"></div><span class="muted">Fotos en total: ${nph}</span></div>
-  ${isSent ? `<div class="ok"><b>Enviada al parque.</b> Pendiente de validar.</div>` : `<div class="warn"><b>Todavía no ha llegado al parque.</b> Pulsa el botón azul para enviarla.</div>`}
-  <button class="btn blu big" data-act="send">${svg("send", "#fff", 30, 2.4)} ${isSent ? "Volver a enviar" : "Enviar al parque"}</button>
+  ${R.mt.dot || R.mt.jefe ? "" : `<div class="card"><div class="fld"><label for="m_dot">¿Quién la ha hecho? (turno o nombre)</label><input id="m_dot" data-m="dot"></div></div>`}
+  ${isSent ? `<div class="ok"><b>Revisión enviada.</b></div>` : `<div class="warn"><b>Todavía no se ha enviado.</b> Pulsa el botón azul. No hace falta correo ni clave.</div>`}
+  <button class="btn blu big" data-act="send">${svg("send", "#fff", 30, 2.4)} ${isSent ? "Volver a enviar" : "Enviar revisión"}</button>
   <div id="sendbox"></div>
   <span class="muted" style="text-align:center">Necesita cobertura. Si falla, busca señal y vuelve a pulsar.</span>
   <details class="card"><summary>Más opciones</summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
@@ -360,11 +361,25 @@ function vRevFin(d, head, isSent){
   </div>`;
   paintPh("gen");
 }
+async function enviarAbierto(b){
+  const box = $("sendbox"), d = RD;
+  if (!nMarks(R)) { box.innerHTML = `<div class="alert">No hay nada marcado en la revisión.</div>`; return; }
+  b.disabled = true; box.innerHTML = `<div class="card" id="svmsg" role="status">Preparando…</div>`; const msg = $("svmsg"), r = R;
+  try {
+    const { falta } = await ENVIO({ zona: "baja", d, R: r, items: ALLIT, texto: report(d, r), idbGet, shrink, guarda: () => revSave(d.id, r), aviso: t => msg.textContent = t });
+    ls.set("sent:" + d.id, Date.now() + 1000); if (RD !== d) return;
+    document.body.className = "th-hib";
+    app.innerHTML = hdr("Revisión enviada") + `<div class="pad" style="align-items:center;text-align:center;padding-top:30px">
+    <div style="width:120px;height:120px;border-radius:60px;background:#2e7d32;display:flex;align-items:center;justify-content:center">${svg("check", "#fff", 70, 2.8)}</div>
+    <b style="font-size:27px;line-height:1.2">Enviada a Raúl</b><span style="font-size:18px">${esc(d.name)}<br>Ya puedes cerrar la app.</span>
+    ${falta ? `<div class="warn">${falta} foto(s) ya no estaban en el móvil y no se han enviado.</div>` : ""}
+    <a class="btn blu" style="width:100%" href="#/">Volver al inicio</a><a class="btn" style="width:100%" href="#/e/${d.id}">Volver a la ficha</a></div>`;
+    setTabs(null); scrollTo(0, 0);
+  } catch (e) { msg.innerHTML = `<b style="color:#c62828">Sin enviar.</b> ${esc(errTxt(e))}. La revisión sigue guardada en este móvil: vuelve a pulsar cuando tengas cobertura.`; b.disabled = false; }
+}
 async function enviar(b){
   const box = $("sendbox"), d = RD;
-  if (!SB) { box.innerHTML = `<div class="alert">Sin conexión con el parque.</div>`; return; }
-  if (!ses) { box.innerHTML = loginHtml("rv", "Para enviar la revisión al parque."); box.scrollIntoView({behavior: "smooth", block: "center"}); return; }
-  if (!miembro()) { box.innerHTML = noAut(); return; }
+  if (!SB || !ses || !miembro()) return enviarAbierto(b);
   if (!nMarks(R)) { box.innerHTML = `<div class="alert">No hay nada marcado en la revisión.</div>`; return; }
   b.disabled = true; box.innerHTML = `<div class="card" id="svmsg">Preparando…</div>`;
   const msg = $("svmsg");
@@ -499,7 +514,7 @@ async function vMis(){
   const mot = id => `<div class="fld"><label for="mo_${id}">Motivo si rechazas</label><input id="mo_${id}" placeholder="Falta indicar dónde está el hidrante"></div>`;
   const nm = id => esc((byId(id) || {name: id}).name);
   box.innerHTML = top + loc + `<b class="h2">Revisiones pendientes (${(rv.data || []).length})</b>` +
-   ((rv.data || []).map(r => { const s = r.resumen || {}; return `<div class="card" id="c_${r.id}" style="display:flex;flex-direction:column;gap:8px;border:2px dashed #f2a516"><b style="font-size:18px">${nm(r.empresa)}</b><span class="muted">${esc(r.grupo || "")} · ${fdate(r.creado)} · ${esc(r.autor_email)}</span><span>${s.si || 0} tiene · <b style="color:#c62828">${s.no || 0} falta</b> · ${s.na || 0} no aplica · ${r.fotos.length} fotos</span>
+   ((rv.data || []).map(r => { const s = r.resumen || {}; return `<div class="card" id="c_${r.id}" style="display:flex;flex-direction:column;gap:8px;border:2px dashed #f2a516"><b style="font-size:18px">${s.nombre && !byId(r.empresa) ? esc(s.nombre) : nm(r.empresa)}</b><span class="muted">${esc(r.grupo || "")} · ${fdate(r.creado)} · ${esc(r.autor_email)}</span><span>${s.si || 0} tiene · <b style="color:#c62828">${s.no || 0} falta</b> · ${s.na || 0} no aplica · ${r.fotos.length} fotos</span>
      <details><summary style="font-weight:700;color:#1a5c8a;cursor:pointer">Ver informe</summary><pre class="rp">${esc(s.texto || "")}</pre><button class="btn sm" data-act="fotos" data-id="${r.id}" style="margin-top:8px">Ver fotos</button><div class="ph" id="th_${r.id}" style="margin-top:8px"></div></details>
      ${mot(r.id)}<div class="row2"><button class="btn grn" data-act="val" data-t="revisiones" data-id="${r.id}">Validar</button><button class="btn" style="border-color:#c62828;color:#c62828" data-act="rech" data-t="revisiones" data-id="${r.id}">Rechazar</button></div></div>`; }).join("") || `<p class="muted">Nada pendiente.</p>`) +
    `<b class="h2">Planos pendientes (${(pl.data || []).length})</b>` +

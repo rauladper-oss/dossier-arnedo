@@ -1,6 +1,6 @@
 // Mapa de la empresa con viento y zona probable de humo y pavesas (orientativo)
 window.MAPA = (() => {
-const Z = {c: 50, t: 100, f: 200}, SELP = {}; let GEN = 0;
+const Z = {c: 50, t: 100, f: 200}; let GEN = 0;
 // Distancias GRE 2024 (guías naranjas y Tablas 1 y 3). c = aislamiento inmediato, f = aislar si hay incendio con depósito/carro, r = prioridad (0 = más peligroso)
 const GRE = {
   "1005": {c: 100, f: 1600, r: 0, nota: "Tóxico por inhalación. Fuga grande: aislar 150 m (cisterna) o 30 m (varias botellas) y proteger a favor del viento hasta 0,9 km de día y 2 km de noche (Tabla 3)."},
@@ -24,7 +24,7 @@ function lista(d){
 function peor(d){
   const ps = lista(d); if (!ps.length) return null;
   const p = {...ps[0]}, pf = ps.reduce((x, y) => y.f > x.f ? y : x, ps[0]);
-  p.c = Math.max(...ps.map(x => x.c)); p.f = pf.f; p.t = Math.min(p.c * 2, Math.round((p.c + p.f) / 2)); if (pf.un !== p.un) p.fpor = pf;
+  p.c = Math.max(...ps.map(x => x.c)); p.f = pf.f; p.t = Math.min(p.c * 2, Math.round((p.c + p.f) / 2)); if (pf.un !== p.un) p.fpor = pf; p.cpor = ps.find(x => x.c === p.c);
   return p;
 }
 
@@ -45,17 +45,13 @@ const cono = (g, to, ang, m0, m1) => { const pts = []; for (let a = -ang; a <= a
 
 async function view(app, hdr, d, esc, modo){
   const gen = ++GEN;
-  const ZON = modo === "zonas", LS = ZON ? lista(d) : [], SEL = ZON ? (SELP[d.id] || "") : "";
-  const PZ = ZON ? (SEL && LS.find(p => p.un === SEL)) || peor(d) : null;
+  const ZON = modo === "zonas", PZ = ZON ? peor(d) : null; // siempre la distancia más restrictiva de sus productos
   if (ZON) { if (PZ) { Z.c = PZ.c; Z.t = PZ.t; Z.f = PZ.f; } else { Z.c = 50; Z.t = 100; Z.f = 200; } }
   app.innerHTML = hdr + `<div class="mseg"><button type="button" data-m=""${ZON ? "" : ' class="on"'}>Humo</button><button type="button" data-m="zonas"${ZON ? ' class="on"' : ""}>Zonas de seguridad</button></div><div class="mapw"><div id="lmap"></div>
     <div class="mpan" id="mpan"><p class="muted">Cargando viento…</p></div>
-    ${ZON ? `<div class="mzon"><div class="mprod">${PZ ? (LS.length > 1 ? `<select id="mpsel" aria-label="Producto para las zonas"><option value="">Todos (lo más restrictivo) · ${peor(d).c}/${peor(d).t}/${peor(d).f} m</option>${LS.map(p => `<option value="${p.un}"${p.un === SEL ? " selected" : ""}>${esc(p.nom)} (ONU ${p.un}) · ${p.c}/${p.t}/${p.f} m</option>`).join("")}</select>` : `<b>${esc(PZ.nom)}</b> · ONU ${PZ.un} · guía ${PZ.gu}`)
-      + (!SEL && PZ.fpor ? `<small>Caliente por ${esc(PZ.nom)} · fría por ${esc(PZ.fpor.nom)}</small>` : SEL ? `<small>Guía ${PZ.gu}</small>` : "")
-      + (PZ.nota ? `<small>${esc(PZ.nota)}</small>` : "") : "Sin producto con número ONU: distancias por defecto, ajústalas"}</div><div id="mzr"></div></div>` : `<div class="mley"><span><i style="background:#c62828"></i>Pavesas y naves expuestas</span><span><i style="background:#f5a400"></i>Humo probable</span><span><i class="dsh"></i>Viento próximas horas</span></div>`}
+    ${ZON ? `<div class="mzon"><div class="mz3"><span style="background:#d1121c;color:#fff"><small>Caliente</small>${Z.c} m</span><span style="background:#ffd21f;color:#14181c"><small>Templada</small>${Z.t} m</span><span style="background:#1d8038;color:#fff"><small>Fría</small>${Z.f.toLocaleString("es-ES")} m</span></div></div>` : `<div class="mley"><span><i style="background:#c62828"></i>Pavesas y naves expuestas</span><span><i style="background:#f5a400"></i>Humo probable</span><span><i class="dsh"></i>Viento próximas horas</span></div>`}
     <div class="mbtn"><button type="button" class="btn sm" id="mfix">Corregir ubicación</button><a class="btn sm" id="mgg" target="_blank" rel="noopener">Google Maps</a></div></div>
-    ${ZON ? `<p class="muted mnota">Caliente: aislamiento inicial de la GRE 2024. Templada: el doble (sin pasar de la mitad del camino a la fría). Fría: aislar si el fuego afecta a depósitos o carros (GRE); botellas de gas, 200 m provisional. Distancias de transporte, no de una nave: manda el criterio del mando. La zona caliente se alarga en el sentido del viento.</p>` : `<p class="muted mnota">Orientativo, no es un modelo de dispersión. La zona se dibuja con el viento del modelo a 10 m; el humo real lo marcan el relieve, las naves y la columna. Manda lo que ves.</p>`}`;
-  const ms = document.getElementById("mpsel"); if (ms) ms.onchange = () => { SELP[d.id] = ms.value; view(app, hdr, d, esc, modo); };
+    ${ZON ? `<p class="muted mnota">${PZ ? `<b>Lo más restrictivo de sus productos:</b> caliente por ${esc(PZ.cpor.nom)}${(PZ.fpor || PZ).nom !== PZ.cpor.nom ? `, fría por ${esc((PZ.fpor || PZ).nom)}` : ""}.${PZ.nota ? " " + esc(PZ.nota) : ""}` : "<b>Sin producto identificado:</b> son distancias por defecto."}</p><p class="muted mnota" style="padding-top:0">Caliente: aislamiento inicial de la GRE 2024. Templada: el doble (sin pasar de la mitad del camino a la fría). Fría: aislar si el fuego afecta a depósitos o carros (GRE); botellas de gas, 200 m provisional. Distancias de transporte, no de una nave: manda el criterio del mando. La zona caliente se alarga en el sentido del viento.</p>` : `<p class="muted mnota">Orientativo, no es un modelo de dispersión. La zona se dibuja con el viento del modelo a 10 m; el humo real lo marcan el relieve, las naves y la columna. Manda lo que ves.</p>`}`;
   app.querySelectorAll(".mseg button").forEach(b => b.onclick = () => location.replace(`#/e/${d.id}/mapa${b.dataset.m ? "/" + b.dataset.m : ""}`));
   const loc = (d.routes || []).find(r => r.loc); if (loc) document.getElementById("mgg").href = loc.loc; else document.getElementById("mgg").remove();
   try { await carga(); } catch (e) { document.getElementById("lmap").innerHTML = `<p class="muted pad">No se pudo cargar el mapa. Comprueba la conexión.</p>`; return; }
@@ -86,13 +82,9 @@ async function view(app, hdr, d, esc, modo){
       const pma = dest(g.lat, g.lon, dir, Z.f + 25);
       if (!sv) L.marker(pma, {icon: L.divIcon({className: "mhl g", html: "PMA · acceso", iconSize: [84, 18]})}).addTo(capa);
       if (!sv) L.polyline([pma, [g.lat, g.lon]], {color: "#2e7d32", weight: 2, dashArray: "4 6"}).addTo(capa);
-      [[Z.c, "#c62828"], [Z.t, "#a88400"], [Z.f, "#2e7d32"]].forEach(([r, c]) => L.marker(dest(g.lat, g.lon, to - 90, r), {icon: L.divIcon({className: "mhl", html: `<span style="color:${c}">●</span> ${r} m`, iconSize: [58, 18]})}).addTo(capa));
+      [[Z.c, "#ff8b85", to + 90], [Z.t, "#ffd21f", to - 90], [Z.f, "#7ddb93", to - 90]].forEach(([r, c, ru]) => L.marker(dest(g.lat, g.lon, ru, r), {icon: L.divIcon({className: "mhl", html: `<span style="color:${c}">●</span> ${r} m`, iconSize: [58, 18]})}).addTo(capa));
       mk = L.circleMarker([g.lat, g.lon], {radius: 8, color: "#fff", weight: 3, fillColor: "#0b1f3a", fillOpacity: 1}).addTo(capa);
-      if (!ajustado) { const rv = Math.min(Z.f + 60, Math.max(Z.t * 2.5, 250)); map.fitBounds(L.latLngBounds([dest(g.lat, g.lon, 0, rv), dest(g.lat, g.lon, 180, rv), dest(g.lat, g.lon, 90, rv), dest(g.lat, g.lon, 270, rv)]), {paddingTopLeft: [10, 110], paddingBottomRight: [10, 170]}); ajustado = true; }
-      const zp = document.getElementById("mzr");
-      if (zp) { zp.innerHTML = [["c", "Caliente", "#c62828"], ["t", "Templada", "#a88400"], ["f", "Fría", "#2e7d32"]].map(([k, l, c]) => `<div><b style="color:${c}">${l}</b><button type="button" data-z="${k}" data-s="-1">−</button><span>${Z[k]} m</span><button type="button" data-z="${k}" data-s="1">+</button></div>`).join("");
-        zp.querySelectorAll("button").forEach(b => b.onclick = () => { const k = b.dataset.z, st = Z[k] < 100 ? 10 : Z[k] < 400 ? 25 : 100; Z[k] = Math.max(10, Z[k] + st * b.dataset.s);
-          if (Z.t <= Z.c) Z.t = Z.c + 10; if (Z.f <= Z.t) Z.f = Z.t + 10; pinta(); }); }
+      if (!ajustado) { const rv = Math.min(Z.f + 60, Math.max(Z.t * 1.7, 150)); map.fitBounds(L.latLngBounds([dest(g.lat, g.lon, 0, rv), dest(g.lat, g.lon, 180, rv), dest(g.lat, g.lon, 90, rv), dest(g.lat, g.lon, 270, rv)]), {paddingTopLeft: [10, 90], paddingBottomRight: [10, 150]}); ajustado = true; }
     } else {
     const pc = cono(g, to, ang, m1, m2);
     if (!ajustado) { map.fitBounds(L.latLngBounds(pc).extend([g.lat, g.lon]), {paddingTopLeft: [20, 120], paddingBottomRight: [20, 120], maxZoom: 17}); ajustado = true; }

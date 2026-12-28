@@ -253,19 +253,33 @@ CE|I|E.I.P.C. Daniel Alonso|Alcanadre|Parque Virgen de Aradón, 1|941165004|5
 CE|P|CRA Vista la Hez · Alcanadre|Alcanadre|C/ Profesor Regadera, 1|941165214|24
 CE|P|CRA Vista la Hez · El Villar|El Villar de Arnedo|C/ Santo Cristo, s/n|941159130|43
 CE|P|CRA Vista la Hez · Tudelilla|Tudelilla|C/ Riachuelo, 39|941152063|21
-CE|I|E.I.P.C. Coletitas y Cuquim|Galilea|||11
+CE|I|E.I.P.C. Coletitas y Cuquim|Galilea|Eduardo Fernández Balmaseda, 5||11
 CE|P|CRA Vista la Hez · Galilea|Galilea||941480001|33
-CE|P|CRA Vista la Hez · Corera|Corera|C/ Mayor, 18|941438273|14`;
+CE|P|CRA Vista la Hez · Corera|Corera|C/ Mayor, 18|941438273|14
+CC|M|Escuela de Música de Aldeanueva|Aldeanueva de Ebro|Díaz de Rada, 7|630783972||Actividad con menores. No sé cuántos caben ni el horario: preguntar.
+CB|M|Escuela de Música Marqués de Orovio|Alfaro|De la Sardina, s/n|941181833||Actividad con menores. No sé cuántos caben ni el horario: preguntar.
+CB|S|Centro de Adultos de Alfaro|Alfaro|Paseo de la Florida, 25|941184374||Alumnado adulto, a veces por la tarde. No sé el aforo.
+AA|M|Escuela de Música Agustín Ruiz|Arnedo|Carrera de Vico, 9|941383988||Actividad con menores. No sé cuántos caben ni el horario: preguntar.
+AA|S|Centro de Adultos de Arnedo|Arnedo|Avenida Deportiva, s/n|941382345||Alumnado adulto, a veces por la tarde. No sé el aforo.
+AA|M|Ludoteca Quinquiribillo|Arnedo|C/ Los Planos, 7|941024225||Actividad con menores. No sé cuántos caben ni el horario: preguntar.
+CD|M|Escuela de Música Maestro Pinilla|Autol|Plaza del Moral, 14|689045958||Actividad con menores. No sé cuántos caben ni el horario: preguntar.
+CA|M|Escuela de Música Maestro Arroyo|Calahorra|Rasillo de San Francisco, s/n|941105058||Actividad con menores. No sé cuántos caben ni el horario: preguntar.
+CA|M|Conservatorio Elemental de Música|Calahorra|Carretil, s/n|941130236||Actividad con menores. No sé cuántos caben ni el horario: preguntar.
+CA|M|Ludoteca Municipal|Calahorra|C/ Ruiz y Menta, 2|941595050||Actividad con menores. No sé cuántos caben ni el horario: preguntar.
+CA|S|Centro de Adultos San Francisco|Calahorra|Rasillo de San Francisco, s/n|941132774||Alumnado adulto, a veces por la tarde. No sé el aforo.
+CA|S|Escuela Oficial de Idiomas|Calahorra|Basconia, s/n|941146819||Alumnado adulto, a veces por la tarde. No sé el aforo.
+CD|M|Escuela de Música Guillermo Miranda|Pradejón|Plaza de la Constitución, 1|630783972||Actividad con menores. No sé cuántos caben ni el horario: preguntar.
+CC|M|Escuela Municipal de Música|Rincón de Soto|Plaza Eduardo González Gallarza, 5|941160013||Actividad con menores. No sé cuántos caben ni el horario: preguntar.`;
 const TIPO = {I:"Escuela infantil 0-3",P:"Infantil y primaria",M:"Colegio concertado o de varias etapas",S:"Instituto o FP"};
 const slug = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const mapsR = (p, dest, nav) => "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(p.q) + (p.id ? "&origin_place_id=" + p.id : "") + "&destination=" + encodeURIComponent(dest) + "&travelmode=driving" + (nav ? "&dir_action=navigate" : "");
 const D = RAW.trim().split("\n").map(l => {
-  const [zone, t, name, loc, dir, tel, al] = l.split("|"), n = +al, park = ZP[zone], P = PARK[park];
+  const [zone, t, name, loc, dir, tel, al, nota] = l.split("|"), n = +al, park = ZP[zone], P = PARK[park];
   // criterio propio, por edad: 0-3 no salen solos · colegios, evacuación asistida · institutos y FP, autónoma
   const sem = t === "I" ? "ROJO" : t !== "S" ? "ÁMBAR" : "VERDE";
   const other = Object.keys(PARK).find(k => k !== park && PARK[k].z === P.z);
   const dest = [name.replace(/ · .*/, "").replace("E.I.P.C.", "Escuela infantil").replace(" (privado)", ""), dir, loc, "La Rioja"].filter(Boolean).join(", ");
-  return {id:"c-" + slug(name + " " + loc), name, t, sem, n, loc, dir, zone, muni:park, tel, group:TIPO[t],
+  return {id:"c-" + slug(name + " " + loc), name, t, sem, n, nota, loc, dir, zone, muni:park, tel, group:/Música|Ludoteca|Albergue|Granja/.test(name) ? "Actividades con menores" : /Adultos|Idiomas/.test(name) ? "Educación de adultos" : TIPO[t],
     addr:dir ? dir + " · " + loc : loc + " · sin calle en la guía oficial",
     routes:[park, other].map(k => ({label:"desde " + PARK[k].n, nav:mapsR(PARK[k], dest, 1), alt:mapsR(PARK[k], dest, 0)})),
     map:"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(dest)};
@@ -351,7 +365,9 @@ CC|H|Centro de participación activa|Rincón de Soto|Avda. de Navarra, 2|||
 CD|R|Nuestra Señora de Yerga|Autol|C/ Doctor Remón, 7|941390043|39|Plazas de un directorio privado de 2021.
 CD|D|Centro de día Cuenca del Cidacos|Autol|Paseo del Cidacos, s/n|||
 CD|H|Centro de participación activa|Autol|Paseo del Cidacos, s/n|941294720||
-CE|H|Hogar municipal de Ocón|Pipaona de Ocón|C/ Frontón, s/n|||`;
+CE|H|Hogar municipal de Ocón|Pipaona de Ocón|C/ Frontón, s/n|||
+CE|R|Residencia de Ausejo|Ausejo|C/ Cava, 3|||Sale en directorios, pero no en la lista de residencias privadas del Gobierno de La Rioja. Confirmar si está abierta, el nombre y las plazas.
+CC|D|Centro de día de Aldeanueva (nuevo)|Aldeanueva de Ebro|||30|Obra terminada en abril de 2026. Confirmar si ya está abierto y en qué calle.`;
 Object.assign(TIPO, {R:"Residencia de mayores",D:"Centro de día de mayores",H:"Hogar o centro social de mayores"});
 RAW2.trim().split("\n").forEach(l => {
   const [zone, t, name, loc, dir, tel, al, nota] = l.split("|"), park = ZP[zone], P = PARK[park];
@@ -715,7 +731,7 @@ function vInt(d){
     : d.t === "S" ? ["Sale casi todo el alumnado por su pie, pero en grupo grande y con móvil: llegarán familias antes de que acabes.", "Busca al alumnado con movilidad reducida: suele esperar en un refugio de planta alta.", "Pregunta por laboratorio, talleres y ciclos de FP."]
     : ["Los de 3 a 6 años salen en fila con su maestra. Si se rompe la fila, se esconden: mira bajo mesas, baños y armarios.", "Pregunta por comedor, gimnasio y patio: no están en su aula.", "Busca al alumnado con movilidad reducida o apoyo."];
   app.innerHTML = fhdr(d) + `<div class="pad">
-  <div class="risk ${semCls(d.sem)}"><b>${nf(d.n)} alumnos</b><span>${semx(d)}</span></div>
+  <div class="risk ${semCls(d.sem)}"><b>${d.n ? nf(d.n) + " alumnos" : SEML[d.sem]}</b><span>${semx(d)}</span></div>
   ${c("#0b1f3a", "Al llegar, pregunta", ["¿<b>Falta alguien</b>? ¿Quién y dónde se le vio por última vez?", "¿Está hecho el recuento por aulas? Que te lo dé una sola persona.", "¿Dónde está el fuego o el olor y qué hay ahí?", "¿Queda alguien esperando en planta alta o confinado?", "¿Están cortados gas, electricidad y ventilación?"])}
   ${c("#8a5a00", "Quién hay dentro", quien)}
   ${c("#c62828", "Fuego dentro del edificio", ["Falta alguien o hay gente en planta alta: la búsqueda va primero, con línea protegida.", "Protege la escalera: puertas cerradas y sin humo, es la salida de todos.", "Escala a la fachada de las aulas ocupadas, aunque aún no haga falta.", "No cruces mangueras por la salida de los niños. Entra por otra puerta si la hay.", "Aula ocupada con el pasillo lleno de humo: puerta cerrada, rendija tapada, a la ventana, y se les saca por fuera."])}

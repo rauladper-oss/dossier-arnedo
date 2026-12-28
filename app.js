@@ -33,10 +33,10 @@ const IC = {
 const svg = (k, c = "currentColor", s = 24, w = 2.2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 
 // ---------- datos ----------
-const ZS = {A:["El Raposal","Avda. de Quel"],B:["El Renocal","Casco urbano"],C:["Planarresano","Entreviñas"],D:["La Maja","LR-134"],E:["El Campillo","Entrada de Arnedo"],F:["Otras","Fuera de polígono"],
-  CA:["Tejerías Norte","Ctra. de Zaragoza"],CB:["Tejerías Sur","Torrecilla"],CC:["Neinver y Azucarera","Viacampo · norte"],CD:["El Recuenco","N-232"],CE:["Casco y carreteras","Otras"],CF:["Sorbán","Ctra. de Logroño"]};
+const ZS = {A:["El Raposal","Avda. de Quel"],B:["El Renocal","Casco urbano"],C:["Planarresano","Entreviñas"],D:["La Maja","LR-134"],E:["El Campillo","Entrada de Arnedo"],F:["Otras","Fuera de polígono"],G:["Quel","Polígono y bodegas"],H:["Cervera del Río Alhama","Alpargatas"],I:["Alto Cidacos","Arnedillo · Enciso"],
+  CA:["Tejerías Norte","Ctra. de Zaragoza"],CB:["Tejerías Sur","Torrecilla"],CC:["Neinver y Azucarera","Viacampo · norte"],CD:["El Recuenco","N-232"],CE:["Casco y carreteras","Otras"],CF:["Sorbán","Ctra. de Logroño"],CG:["Alfaro","Tambarría · La Llanada"],CH:["Rincón y Aldeanueva","de Soto y de Ebro"],CI:["Autol y Pradejón","Champiñón y conservas"],CJ:["Ausejo y El Villar","Tudelilla · Alcanadre"]};
 if (typeof ZN_CAL !== "undefined") Object.assign(ZN, ZN_CAL);
-const MUNI = {arnedo:{n:"Arnedo",z:["A","B","C","D","E","F"]},calahorra:{n:"Calahorra",z:["CA","CB","CC","CD","CE","CF"]}};
+const MUNI = {arnedo:{n:"Arnedo",z:["A","B","C","D","E","F","G","H","I"]},calahorra:{n:"Calahorra",z:["CA","CB","CC","CD","CE","CF","CG","CH","CI","CJ"]}};
 const muniDe = d => d.muni || "arnedo";
 let MU = (() => { try { const v = JSON.parse(localStorage.getItem("muni")); return MUNI[v] ? v : "arnedo"; } catch (e) { return "arnedo"; } })();
 const genvDe = d => muniDe(d) === "calahorra" && typeof GENV_CAL !== "undefined" ? GENV_CAL : GENV;

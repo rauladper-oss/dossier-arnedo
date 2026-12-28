@@ -264,7 +264,7 @@ let FOTOS = {};
 
 // ---------- INTERVENCIÓN ----------
 function onu(n){ const k = Object.keys(ONU).find(x => String(n).startsWith(x)); if (!k) return "";
-  return `<div class="onu">${ONU[k].map(([u, t, g]) => `<a href="${PC}${u}" target="_blank" rel="noopener">ONU ${u} · ficha ›<small>${esc(t)} · GRE ${g}</small></a>`).join("")}</div>`; }
+  return `<div class="onu">${ONU[k].filter(x => FONU.hay(x[0])).map(([u, t, g]) => [u.replace("-dep", ""), t, g]).map(([u, t, g]) => `<a href="${PC}${u}" target="_blank" rel="noopener">ONU ${u} · ficha ›<small>${esc(t)} · GRE ${g}</small></a>`).join("")}</div>`; }
 function vInt(d){
   setTabs(d, "int");
   app.innerHTML = fhdr(d) + `<div class="pad">

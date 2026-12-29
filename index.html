@@ -365,4 +365,8 @@ return {menu, ver(h) { const r = h.split("/").slice(1).map(decodeURIComponent); 
 })();
 fetch("datos.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;const X={I:"guarderia",S:"instituto",R:"residencia ancianos",D:"mayores ancianos",H:"mayores jubilados"};D.forEach(d=>d.b=nz([d.n,d.g,d.a,PQ[d.m],X[d.tp]||(d.c==="col"?"colegio":"empresa")].join(" ")));addEventListener("hashchange",ruta);if(!location.hash){const u=window.ultimaRuta?.();if(u&&D.some(d=>d.id===u))history.replaceState(null,"","#f-"+u)}ruta()}).catch(()=>{app.querySelector("p").textContent="No se han cargado los datos. Comprueba la conexión y vuelve a abrir."});
 }
-</script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script></body></html>
+</script><script>if("serviceWorker" in navigator){const sw=navigator.serviceWorker;let hay=!!sw.controller,nueva=false;
+// se actualiza sola, pero solo en la portada: nunca a mitad de una ficha o de la guía
+const pon=()=>{const b=document.querySelector("input[type=search]");if(nueva&&/^(#inicio|#lista|)$/.test(location.hash)&&!(b&&b.value)){nueva=false;location.reload()}};
+sw.addEventListener("controllerchange",()=>{if(hay){nueva=true;pon()}hay=true});addEventListener("hashchange",()=>setTimeout(pon,50));
+sw.register("sw.js",{updateViaCache:"none"}).then(r=>{const m=()=>{if(!document.hidden){r.update().catch(()=>{});pon()}};document.addEventListener("visibilitychange",m);addEventListener("pageshow",m)}).catch(()=>{})}</script></body></html>

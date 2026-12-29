@@ -103,6 +103,12 @@ details{border-bottom:1px solid var(--ln)}summary{display:flex;align-items:cente
 .sal nav{max-width:680px;margin:auto;display:flex}.sal button,.sal a{flex:1 1 auto;padding:0 2px;display:grid;justify-items:center;align-content:center;gap:2px;height:72px;border:0;border-top:5px solid transparent;background:none;color:#fff;font:700 16.5px var(--ti)}
 .sal [aria-current]{border-color:var(--re);color:var(--re)}
 .fi{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.cua{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row dense;gap:10px;margin-top:14px}.sec{display:contents}
+.sec>button{min-width:0;overflow-wrap:anywhere;hyphens:auto;display:flex;flex-direction:column;align-items:flex-start;gap:0;min-height:138px;padding:13px 13px 12px;border:3px solid transparent;border-radius:12px;background:var(--pl);text-align:left}@media(max-width:350px){.sec>button .t{font-size:20px!important}.cu i{font-size:15px!important}.sec>button{padding-inline:9px!important}}
+.sec>button .t{font:700 23px/1.08 var(--ti)}.sec>button small{font-size:16px;line-height:1.2;margin-top:4px}.sec>button span:first-child{flex:none}
+.cu{flex-wrap:wrap;display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;margin-top:auto;padding-top:10px;font-size:16px;font-weight:600;color:var(--ink)}.cu b{font:800 31px/1 var(--ti)}
+.sec .cu.ap{flex-direction:column;align-items:flex-start;justify-content:flex-end}.cu i svg{flex:none}.cu i{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border-radius:99px;background:var(--ro);color:#fff;font:700 17px/1.2 var(--ti)}
+.sec>button[aria-expanded=true]{border-color:var(--re)}.lis{grid-column:1/-1;padding:0 0 4px}
 </style></head><body>
 <script src="mapas.js"></script><script src="onu.js"></script>
 <div id="app"><div class="cab"><div class="w ini"><div><h1>Rioja Baja</h1><p>Cargando…</p></div></div></div><div class="gal"></div></div>
@@ -149,8 +155,8 @@ $("res").innerHTML=r.length?r.slice(0,40).map(d=>item(d,1)).join("")+(r.length>4
 function nav(){const S=SEC[E.c==="emp"?"emp":"cen"],l=D.filter(d=>d.c===E.c&&d.m===E.m);
 $("nav").innerHTML=`<div class="tip" role="group" aria-label="Qué buscas">${Object.keys(TIPO).map(c=>`<button type="button" id="t-${c}" data-c="${c}" aria-pressed="${c===E.c}">${ic(TIPO[c][1],42)}${TIPO[c][0]}<small>${D.filter(d=>d.c===c).length}</small></button>`).join("")}</div>
 <div class="par" role="group" aria-label="Parque">${Object.keys(PQ).map(m=>`<button type="button" id="p-${m}" data-m="${m}" aria-pressed="${m===E.m}">${PQ[m]}</button>`).join("")}</div>
-${Object.keys(S).map(k=>{const i=l.filter(d=>d.zo===k).sort((a,b)=>ORD.indexOf(a.s)-ORD.indexOf(b.s)||a.n.localeCompare(b.n,"es"));if(!i.length)return"";const o=E.s===k;
-return `<div class="sec"><button type="button" id="z-${k}" data-s="${k}" aria-expanded="${o}"><span><span class="t">${esc(S[k][0])}</span><small>${esc(S[k][1])}</small></span><span class="ro-n">${i.length}</span>${ic("ga")}</button>${o?`<div class="lis">${i.map(d=>item(d)).join("")}</div>`:""}</div>`}).join("")}`}
+<div class="cua">${Object.keys(S).map(k=>{const i=l.filter(d=>d.zo===k).sort((a,b)=>ORD.indexOf(a.s)-ORD.indexOf(b.s)||a.n.localeCompare(b.n,"es"));if(!i.length)return"";const o=E.s===k;
+const rj=i.filter(d=>d.s==="ROJO").length;return `<div class="sec"><button type="button" id="z-${k}" data-s="${k}" aria-expanded="${o}"><span class="t">${esc(S[k][0])}</span><small>${esc(S[k][1])}</small><span class="cu${E.c==="emp"?" ap":""}"><span><b>${i.length}</b></span>${rj?`<i aria-label="${rj} ${E.c==="emp"?"de riesgo alto":"no salen solos"}">${ic(E.c==="emp"?"fue":"per",17)}${rj}${E.c==="emp"?" riesgo alto":""}</i>`:""}</span></button>${o?`<div class="lis">${i.map(d=>item(d)).join("")}</div>`:""}</div>`}).join("")}</div>`}
 function ficha(d){const tel=(d.t.match(/\d[\d\s]{7,}\d/)||[""])[0].replace(/\s/g,""),pr=d.r.filter(r=>/^desde/.test(r.l)),rs=pr.length?pr:d.r,ot=d.r.filter(r=>!rs.includes(r));
 const web=`${APP[d.c==="emp"?"emp":"cen"]}#/e/${d.id}`,P=PAUTAS[d.tp]||[],em=d.c==="emp",col=d.c==="col";
 const int=(u,t)=>`<a class="b" href="${esc(u)}">${t}</a>`,ext=(u,t)=>`<a class="b" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`,det=(t,h)=>`<details><summary><span>${t}</span>${ic("ga")}</summary><div class="in">${h}</div></details>`;

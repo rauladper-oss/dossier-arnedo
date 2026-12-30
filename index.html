@@ -113,8 +113,13 @@ details{border-bottom:1px solid var(--ln)}summary{display:flex;align-items:cente
 .sec>button{position:relative;overflow:hidden;isolation:isolate}
 .pln{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;fill:rgba(245,197,24,.1);stroke:#f5c518;stroke-width:1.5;opacity:.52;-webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.22) 25%,#000 80%);mask-image:linear-gradient(100deg,rgba(0,0,0,.22) 25%,#000 80%)}
 .sec>button:has(.pln) small{color:#d3deef}
+/* colegios y mayores: calles en azul claro y el centro en amarillo */
+.pln.ce{fill:rgba(150,190,245,.13);stroke:#9dc0f2;stroke-width:1.1;opacity:.5}
+.pln.ce{-webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.25) 20%,#000 62%);mask-image:linear-gradient(100deg,rgba(0,0,0,.25) 20%,#000 62%)}
+.pln.yo2{fill:#e2f01f;stroke:#fff;stroke-width:1.2;opacity:.7;-webkit-mask-image:linear-gradient(90deg,transparent 38%,#000 74%);mask-image:linear-gradient(90deg,transparent 38%,#000 74%)}
+.sec>button:has(.pln) .t,.sec>button:has(.pln) small{text-shadow:0 0 4px #17325f,0 0 8px #17325f,0 1px 2px #061329}
 </style></head><body>
-<script src="planos.js"></script><script src="mapas.js"></script><script src="onu.js"></script>
+<script src="planos-centros.js"></script><script src="planos.js"></script><script src="mapas.js"></script><script src="onu.js"></script>
 <div id="app"><div class="cab"><div class="w ini"><div><h1>Rioja Baja</h1><p>Cargando…</p></div></div></div><div class="gal"></div></div>
 <script>
 {
@@ -160,7 +165,7 @@ function nav(){const S=SEC[E.c==="emp"?"emp":"cen"],l=D.filter(d=>d.c===E.c&&d.m
 $("nav").innerHTML=`<div class="tip" role="group" aria-label="Qué buscas">${Object.keys(TIPO).map(c=>`<button type="button" id="t-${c}" data-c="${c}" aria-pressed="${c===E.c}">${ic(TIPO[c][1],42)}${TIPO[c][0]}<small>${D.filter(d=>d.c===c).length}</small></button>`).join("")}</div>
 <div class="par" role="group" aria-label="Parque">${Object.keys(PQ).map(m=>`<button type="button" id="p-${m}" data-m="${m}" aria-pressed="${m===E.m}">${PQ[m]}</button>`).join("")}</div>
 <div class="cua">${Object.keys(S).map(k=>{const i=l.filter(d=>d.zo===k).sort((a,b)=>ORD.indexOf(a.s)-ORD.indexOf(b.s)||a.n.localeCompare(b.n,"es"));if(!i.length)return"";const o=E.s===k;
-const rj=i.filter(d=>d.s==="ROJO").length;return `<div class="sec"><button type="button" id="z-${k}" data-s="${k}" aria-expanded="${o}">${E.c==="emp"&&PLANO[k]?`<svg class="pln" viewBox="${PLANO_XY[k]||"0 0"} 360 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="${PLANO[k]}"/></svg>`:""}<span class="t">${esc(S[k][0])}</span><small>${esc(S[k][1])}</small><span class="cu${E.c==="emp"?" ap":""}"><span><b>${i.length}</b></span>${rj?`<i aria-label="${rj} ${E.c==="emp"?"de riesgo alto":"no salen solos"}">${ic(E.c==="emp"?"fue":"per",17)}${rj}${E.c==="emp"?" riesgo alto":""}</i>`:""}</span></button>${o?`<div class="lis">${i.map(d=>item(d)).join("")}</div>`:""}</div>`}).join("")}</div>`}
+const rj=i.filter(d=>d.s==="ROJO").length;return `<div class="sec"><button type="button" id="z-${k}" data-s="${k}" aria-expanded="${o}">${E.c==="emp"&&PLANO[k]?`<svg class="pln" viewBox="${PLANO_XY[k]||"0 0"} 360 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="${PLANO[k]}"/></svg>`:E.c!=="emp"&&(PLANOC[E.c]||{})[k]?PLANOC[E.c][k].map((p,n)=>p?`<svg class="pln ${n?"yo2":"ce"}" viewBox="0 0 270 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="${p}"/></svg>`:"").join(""):""}<span class="t">${esc(S[k][0])}</span><small>${esc(S[k][1])}</small><span class="cu${E.c==="emp"?" ap":""}"><span><b>${i.length}</b></span>${rj?`<i aria-label="${rj} ${E.c==="emp"?"de riesgo alto":"no salen solos"}">${ic(E.c==="emp"?"fue":"per",17)}${rj}${E.c==="emp"?" riesgo alto":""}</i>`:""}</span></button>${o?`<div class="lis">${i.map(d=>item(d)).join("")}</div>`:""}</div>`}).join("")}</div>`}
 function ficha(d){const tel=(d.t.match(/\d[\d\s]{7,}\d/)||[""])[0].replace(/\s/g,""),pr=d.r.filter(r=>/^desde/.test(r.l)),rs=pr.length?pr:d.r,ot=d.r.filter(r=>!rs.includes(r));
 const web=`${APP[d.c==="emp"?"emp":"cen"]}#/e/${d.id}`,P=PAUTAS[d.tp]||[],em=d.c==="emp",col=d.c==="col";
 const int=(u,t)=>`<a class="b" href="${esc(u)}">${t}</a>`,ext=(u,t)=>`<a class="b" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`,det=(t,h)=>`<details><summary><span>${t}</span>${ic("ga")}</summary><div class="in">${h}</div></details>`;
